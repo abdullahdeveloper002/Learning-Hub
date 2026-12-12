@@ -53,8 +53,10 @@ function Cells({ cells, mark = [], under = cells.map((_, i) => i), labels = {}, 
             >
               {cell}
             </span>
-            <span className="w-14 text-xs text-fg-subtle">{under[i]}</span>
-            {labels[i] && <Pill text={labels[i]} side />}
+            <span className="flex min-w-16 items-center gap-2 text-xs text-fg-subtle">
+              {labels[i] && <Pill text={labels[i]} side />}
+              {under[i]}
+            </span>
           </li>
         ))}
       </ol>

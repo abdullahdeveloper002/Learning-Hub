@@ -16,9 +16,7 @@ const lesson = {
         ["Render again", "a new screen"]
       ],
       via: ["the user acts", "you call the setter", "React renders"],
-      mark: [
-        2
-      ],
+      mark: [2],
       caption: "Calling the setter is what makes React render again."
     },
 

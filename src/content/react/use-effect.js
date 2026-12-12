@@ -16,9 +16,7 @@ const lesson = {
         ["Cleanup runs", "undoes the old work"],
         ["Effect runs again", "starts it with new values"]
       ],
-      mark: [
-        3
-      ],
+      mark: [3],
       caption: "Cleanup runs before the effect runs again, and when the component leaves the screen."
     },
 
