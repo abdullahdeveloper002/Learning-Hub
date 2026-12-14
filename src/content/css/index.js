@@ -30,6 +30,15 @@ import listsAndTablesLesson from "@/content/css/lists-and-tables";
 import dropdownsLesson from "@/content/css/dropdowns";
 import tooltipsLesson from "@/content/css/tooltips";
 import domIdClassLesson from "@/content/css/dom-id-class";
+import nestingLesson from "@/content/css/nesting";
+import cascadeLayersLesson from "@/content/css/cascade-layers";
+import modernSelectorsLesson from "@/content/css/modern-selectors";
+import modernSizingLesson from "@/content/css/modern-sizing";
+import containerQueriesLesson from "@/content/css/container-queries";
+import gridAdvancedLesson from "@/content/css/grid-advanced";
+import filtersAndBlendLesson from "@/content/css/filters-and-blend";
+import scrollSnapAndStickyLesson from "@/content/css/scroll-snap-and-sticky";
+import cssArchitectureLesson from "@/content/css/css-architecture";
 import projectShopLesson from "@/content/css/project-shop";
 
 // The CSS course: its topics, in order, under their headings. To add a topic,
@@ -71,6 +80,10 @@ const course = {
     {
       title: "More styling",
       lessons: [pseudoClassesLesson, pseudoElementsLesson, stylingLinksLesson, buttonsFormsLesson, dropdownsLesson, tooltipsLesson, variablesLesson],
+    },
+    {
+      title: "Advanced",
+      lessons: [nestingLesson, cascadeLayersLesson, modernSelectorsLesson, modernSizingLesson, containerQueriesLesson, gridAdvancedLesson, filtersAndBlendLesson, scrollSnapAndStickyLesson, cssArchitectureLesson],
     },
     {
       title: "Projects",

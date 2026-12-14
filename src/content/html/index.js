@@ -35,6 +35,12 @@ import projectArticleLesson from "@/content/html/project-article";
 import projectBookmarksLesson from "@/content/html/project-bookmarks";
 import projectScoreboardLesson from "@/content/html/project-scoreboard";
 import projectTravelFormLesson from "@/content/html/project-travel-form";
+import dialogAndPopoverLesson from "@/content/html/dialog-and-popover";
+import responsiveImagesLesson from "@/content/html/responsive-images";
+import socialPreviewsLesson from "@/content/html/social-previews";
+import templateElementLesson from "@/content/html/template-element";
+import webComponentsLesson from "@/content/html/web-components";
+import htmlApisLesson from "@/content/html/html-apis";
 
 // The HTML course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -79,6 +85,10 @@ const course = {
     {
       title: "Good practice",
       lessons: [accessibilityLesson],
+    },
+    {
+      title: "Advanced",
+      lessons: [dialogAndPopoverLesson, responsiveImagesLesson, socialPreviewsLesson, templateElementLesson, webComponentsLesson, htmlApisLesson],
     },
     {
       title: "Projects",

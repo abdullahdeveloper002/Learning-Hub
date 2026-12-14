@@ -22,6 +22,14 @@ import teamworkLesson from "@/content/git/teamwork";
 import forkingLesson from "@/content/git/forking";
 import githubDesktopLesson from "@/content/git/github-desktop";
 import gitInVscodeLesson from "@/content/git/git-in-vscode";
+import reflogLesson from "@/content/git/reflog";
+import cherryPickLesson from "@/content/git/cherry-pick";
+import bisectLesson from "@/content/git/bisect";
+import troubleshootingLesson from "@/content/git/troubleshooting";
+import gitHooksLesson from "@/content/git/git-hooks";
+import submodulesAndWorktreesLesson from "@/content/git/submodules-and-worktrees";
+import pullRequestReviewsLesson from "@/content/git/pull-request-reviews";
+import githubActionsLesson from "@/content/git/github-actions";
 import gitWithAiLesson from "@/content/git/git-with-ai";
 import bestPracticesLesson from "@/content/git/best-practices";
 import cheatSheetLesson from "@/content/git/cheat-sheet";
@@ -57,7 +65,11 @@ const course = {
     },
     {
       title: "GitHub and teamwork",
-      lessons: [githubEssentialsLesson, cloningLesson, teamworkLesson, forkingLesson, githubDesktopLesson, gitInVscodeLesson],
+      lessons: [githubEssentialsLesson, cloningLesson, teamworkLesson, forkingLesson, githubDesktopLesson, gitInVscodeLesson, pullRequestReviewsLesson, githubActionsLesson],
+    },
+    {
+      title: "Advanced Git",
+      lessons: [reflogLesson, cherryPickLesson, bisectLesson, troubleshootingLesson, gitHooksLesson, submodulesAndWorktreesLesson],
     },
     {
       title: "Professional habits",

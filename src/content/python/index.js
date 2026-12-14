@@ -34,6 +34,14 @@ import regularExpressionsLesson from "@/content/python/regular-expressions";
 import snakeWaterGunLesson from "@/content/python/snake-water-gun";
 import perfectGuessLesson from "@/content/python/perfect-guess";
 import studentLibraryLesson from "@/content/python/student-library";
+import typeHintsLesson from "@/content/python/type-hints";
+import decoratorsLesson from "@/content/python/decorators";
+import contextManagersLesson from "@/content/python/context-managers";
+import dataclassesEnumsLesson from "@/content/python/dataclasses-enums";
+import testingLesson from "@/content/python/testing";
+import concurrencyLesson from "@/content/python/concurrency";
+import packagesPipLesson from "@/content/python/packages-pip";
+import loggingLesson from "@/content/python/logging";
 
 // The Python course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -74,6 +82,10 @@ const course = {
     {
       title: "Working with data",
       lessons: [datesLesson, jsonLesson, regularExpressionsLesson],
+    },
+    {
+      title: "Going further",
+      lessons: [typeHintsLesson, decoratorsLesson, contextManagersLesson, dataclassesEnumsLesson, testingLesson, concurrencyLesson, packagesPipLesson, loggingLesson],
     },
     {
       title: "Projects",

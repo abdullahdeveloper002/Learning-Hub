@@ -21,6 +21,14 @@ import customHooksLesson from "@/content/react/custom-hooks";
 import fragmentsPortalsLesson from "@/content/react/fragments-portals";
 import errorBoundariesLesson from "@/content/react/error-boundaries";
 import routerLesson from "@/content/react/router";
+import performanceLesson from "@/content/react/performance";
+import transitionsLesson from "@/content/react/transitions";
+import suspenseLazyLesson from "@/content/react/suspense-lazy";
+import react19ActionsLesson from "@/content/react/react-19-actions";
+import stateLibrariesLesson from "@/content/react/state-libraries";
+import typescriptWithReactLesson from "@/content/react/typescript-with-react";
+import testingReactLesson from "@/content/react/testing-react";
+import nextjsIntroLesson from "@/content/react/nextjs-intro";
 
 // The React course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -28,7 +36,7 @@ const course = {
   id: "react",
   name: "React",
   tagline: "Build apps from components",
-  description: "From JSX and props to state, effects, hooks and routing.",
+  description: "From JSX and props to state, hooks, routing, React 19 and Next.js.",
   sections: [
     {
       title: "Basics",
@@ -53,6 +61,10 @@ const course = {
     {
       title: "More tools",
       lessons: [fragmentsPortalsLesson, errorBoundariesLesson, routerLesson],
+    },
+    {
+      title: "Advanced",
+      lessons: [performanceLesson, transitionsLesson, suspenseLazyLesson, react19ActionsLesson, stateLibrariesLesson, typescriptWithReactLesson, testingReactLesson, nextjsIntroLesson],
     },
   ],
 };

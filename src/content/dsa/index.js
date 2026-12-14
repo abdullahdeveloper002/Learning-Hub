@@ -37,6 +37,15 @@ import insertionSortLesson from "@/content/dsa/insertion-sort";
 import countingSortLesson from "@/content/dsa/counting-sort";
 import avlTreesLesson from "@/content/dsa/avl-trees";
 import dijkstraLesson from "@/content/dsa/dijkstra";
+import heapSortLesson from "@/content/dsa/heap-sort";
+import stringSearchLesson from "@/content/dsa/string-search";
+import triesLesson from "@/content/dsa/tries";
+import unionFindLesson from "@/content/dsa/union-find";
+import topologicalSortLesson from "@/content/dsa/topological-sort";
+import minimumSpanningTreeLesson from "@/content/dsa/minimum-spanning-tree";
+import bellmanFordLesson from "@/content/dsa/bellman-ford";
+import bitManipulationLesson from "@/content/dsa/bit-manipulation";
+import interviewPatternsLesson from "@/content/dsa/interview-patterns";
 
 // The DSA course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -73,6 +82,8 @@ const course = {
         mergeSortLesson,
         quickSortLesson,
         countingSortLesson,
+        heapSortLesson,
+        stringSearchLesson,
       ],
     },
     {
@@ -87,16 +98,35 @@ const course = {
         queuesLesson,
         hashMapsLesson,
         heapsLesson,
+        triesLesson,
         graphsLesson,
       ],
     },
     {
       title: "Trees and graphs",
-      lessons: [treesLesson, treeTraversalLesson, avlTreesLesson, bfsLesson, dfsLesson, dijkstraLesson],
+      lessons: [
+        treesLesson,
+        treeTraversalLesson,
+        avlTreesLesson,
+        bfsLesson,
+        dfsLesson,
+        topologicalSortLesson,
+        dijkstraLesson,
+        bellmanFordLesson,
+        minimumSpanningTreeLesson,
+        unionFindLesson,
+      ],
     },
     {
       title: "Techniques",
-      lessons: [recursionLesson, backtrackingLesson, dynamicProgrammingLesson, greedyLesson],
+      lessons: [
+        recursionLesson,
+        backtrackingLesson,
+        dynamicProgrammingLesson,
+        greedyLesson,
+        bitManipulationLesson,
+        interviewPatternsLesson,
+      ],
     },
   ],
 };

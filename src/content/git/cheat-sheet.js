@@ -86,6 +86,22 @@ const lesson = {
     },
     "Prefer `git revert` over `git reset --hard` once a commit has been pushed and shared with others.",
 
+    { heading: "Advanced" },
+    {
+      table: [
+        ["Command", "What it does"],
+        ["`git reflog`", "Shows where HEAD has been, to recover lost commits"],
+        ["`git cherry-pick <commit>`", "Copies one commit onto the current branch"],
+        ["`git bisect start`", "Begins a search for the commit that broke something"],
+        ["`git commit --amend`", "Changes the last commit before you push it"],
+        ["`git rebase --abort`", "Cancels a rebase that went wrong"],
+        ["`git worktree add -b <branch> <folder> <base>`", "Opens another branch in a second folder"],
+        ["`git submodule update --init --recursive`", "Fills in the submodules of a cloned project"],
+        ["`git commit --no-verify`", "Skips the hooks for one commit"],
+      ],
+    },
+    "Each of these has its own lesson in the Advanced Git section.",
+
     { heading: "The quick workflow" },
     {
       flow: [["git status", "look"], ["git add", "stage"], ["git commit", "save"], ["git push", "share"]],

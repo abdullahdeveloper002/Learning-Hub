@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, Check, X } from "lucide-react";
 import { Fragment, useId } from "react";
 import LineChart from "@/modules/learn/components/LineChart";
 import Rich from "@/modules/learn/components/Rich";
+import Scroller from "@/modules/learn/components/Scroller";
 import { LANE_COLOURS, layoutCommits, layoutGraph, layoutSequence, layoutTree } from "@/modules/learn/lib/diagram";
 
 // The pictures inside a lesson (the block kinds are described in content/index.js).
@@ -65,8 +66,11 @@ function Cells({ cells, mark = [], under = cells.map((_, i) => i), labels = {}, 
   const hasLabels = Object.keys(labels).length > 0;
   const rowOf = (n) => ({ gridRow: n });
   return (
-    <div className="overflow-x-auto">
-      <ol className="mx-auto grid w-max gap-x-1 gap-y-1" style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(2.75rem, auto))` }}>
+    <Scroller>
+      <ol
+        className="mx-auto grid w-max gap-x-1 gap-y-1 [--cell:2.25rem] sm:[--cell:2.75rem]"
+        style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(var(--cell), auto))` }}
+      >
         {cells.map((cell, i) => (
           <Fragment key={i}>
             {hasLabels && (
@@ -75,7 +79,7 @@ function Cells({ cells, mark = [], under = cells.map((_, i) => i), labels = {}, 
               </li>
             )}
             <li
-              className={`flex h-11 items-center justify-center rounded-md border px-2 font-mono text-sm ${mark.includes(i) ? MARKED : PLAIN}`}
+              className={`flex h-11 items-center justify-center rounded-md border px-1.5 font-mono text-sm sm:px-2 ${mark.includes(i) ? MARKED : PLAIN}`}
               style={{ gridColumn: i + 1, ...rowOf(2) }}
             >
               {cell}
@@ -92,7 +96,7 @@ function Cells({ cells, mark = [], under = cells.map((_, i) => i), labels = {}, 
           </li>
         ))}
       </ol>
-    </div>
+    </Scroller>
   );
 }
 
@@ -179,7 +183,7 @@ const spoken = (caption) => caption?.replaceAll("`", "");
 // An SVG that shrinks to fit, and scrolls sideways before it gets too small to read.
 function Drawing({ width, height, label, children }) {
   return (
-    <div className="overflow-x-auto">
+    <Scroller>
       <svg
         role="img"
         aria-label={label}
@@ -189,7 +193,7 @@ function Drawing({ width, height, label, children }) {
       >
         {children}
       </svg>
-    </div>
+    </Scroller>
   );
 }
 
@@ -207,9 +211,35 @@ function Node({ x, y, width, label, marked, round }) {
   );
 }
 
+// The same tree as an indented list, like a file browser: it fits a phone.
+function TreeList({ node, mark }) {
+  const [value, ...children] = Array.isArray(node) ? node : [node];
+  const kids = children.filter((child) => child !== null);
+  return (
+    <li>
+      <span className={`inline-block rounded-md border px-2 py-0.5 font-mono text-sm ${mark.includes(String(value)) ? MARKED : PLAIN}`}>{String(value)}</span>
+      {kids.length > 0 && (
+        <ul className="mt-1.5 ml-3 flex flex-col gap-1.5 border-l border-border-strong pl-3">
+          {kids.map((child, i) => (
+            <TreeList key={i} node={child} mark={mark} />
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+function hasGaps(node) {
+  if (node === null) return true;
+  return Array.isArray(node) && node.slice(1).some(hasGaps);
+}
+
 function Tree({ tree, mark = [], caption }) {
   const { nodes, lines, width, height } = layoutTree(tree);
-  return (
+  // A wide tree (folders with long names) becomes a list on a phone. A tree with
+  // empty slots (a binary tree) stays a drawing, because the shape matters.
+  const asList = width > 440 && !hasGaps(tree);
+  const drawing = (
     <Drawing width={width} height={height} label={spoken(caption) ?? "Tree diagram"}>
       {lines.map(([x1, y1, x2, y2], i) => (
         <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} className="stroke-fg-faint" />
@@ -218,6 +248,15 @@ function Tree({ tree, mark = [], caption }) {
         <Node key={i} {...node} marked={mark.includes(node.label)} />
       ))}
     </Drawing>
+  );
+  if (!asList) return drawing;
+  return (
+    <>
+      <div className="hidden sm:block">{drawing}</div>
+      <ul role="img" aria-label={spoken(caption) ?? "Tree diagram"} className="flex flex-col sm:hidden">
+        <TreeList node={tree} mark={mark} />
+      </ul>
+    </>
   );
 }
 

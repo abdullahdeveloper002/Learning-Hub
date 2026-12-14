@@ -39,6 +39,14 @@ import timersLesson from "@/content/javascript/timers";
 import callbacksLesson from "@/content/javascript/callbacks";
 import fetchLesson from "@/content/javascript/fetch";
 import prototypesLesson from "@/content/javascript/prototypes";
+import eventLoopLesson from "@/content/javascript/event-loop";
+import iteratorsSymbolsLesson from "@/content/javascript/iterators-symbols";
+import proxyReflectLesson from "@/content/javascript/proxy-reflect";
+import weakCollectionsLesson from "@/content/javascript/weak-collections";
+import observersLesson from "@/content/javascript/observers";
+import npmToolingLesson from "@/content/javascript/npm-tooling";
+import typescriptIntroLesson from "@/content/javascript/typescript-intro";
+import testingIntroLesson from "@/content/javascript/testing-intro";
 import guessNumberProject from "@/content/javascript/project-guess-number";
 import snakeWaterGunProject from "@/content/javascript/project-snake-water-gun";
 import jokeProject from "@/content/javascript/project-joke";
@@ -79,6 +87,10 @@ const course = {
     {
       title: "Going deeper",
       lessons: [scopeLesson, hoistingLesson, closuresLesson, generatorsLesson, debuggingLesson, modulesLesson],
+    },
+    {
+      title: "Advanced",
+      lessons: [eventLoopLesson, iteratorsSymbolsLesson, proxyReflectLesson, weakCollectionsLesson, observersLesson, npmToolingLesson, typescriptIntroLesson, testingIntroLesson],
     },
     {
       title: "Projects",
