@@ -9,6 +9,20 @@ const lesson = {
     "Scope is where a name can be used. `let` and `const` live inside the nearest `{ }` block.",
     "Inner code can see outer names, but outer code cannot see inner ones.",
 
+    "Watch the scopes open and close while `g + a + b` is worked out.",
+    {
+      steps: {
+        lanes: ["Global", "Function f", "Block if"],
+        frames: [
+          { lanes: [["g", "f"], [], []], note: "Names declared outside everything are global: `g` and `f`." },
+          { lanes: [["g", "f"], ["a"], []], note: "`f()` runs. Its own scope holds `a`." },
+          { lanes: [["g", "f"], ["a"], ["b"]], note: "The `if` block has its own scope, and it holds `b`." },
+          { lanes: [["g", "f"], ["a"], ["b"]], mark: ["b", "a", "g"], note: "`g + a + b` looks for each name, starting in the nearest scope and going outwards. It finds `b` here, `a` one level out and `g` outside. The result is 6." },
+          { lanes: [["g", "f"], ["a"], []], note: "The block ends and `b` is gone. Code outside the block cannot use `b`." },
+          { lanes: [["g", "f"], [], []], note: "The function ends and `a` is gone too. Only the global names are left." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "const globalName = 1;\n\nfunction example() {\n  const functionName = 2;\n\n  if (true) {\n    const blockName = 3;\n  }\n}" },
     {

@@ -11,6 +11,18 @@ const lesson = {
     "`<html>` is the root, and `<head>` and `<body>` are its children. A text node never has children of its own.",
     { tree: ["html", ["head", "title"], ["body", "h1", "p"]], mark: ["body"], caption: "head and body are siblings. h1 and p are children of body" },
 
+    "Watch a variable move between the `li` elements of a list.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["li A", "li B", "li C"], labels: { item: 1 }, mark: ["li B"], note: "`item` is the second `li`, B." },
+          { cells: ["li A", "li B", "li C"], labels: { item: 2 }, mark: ["li C"], done: ["li B"], note: "`item.nextElementSibling` is the next element at the same level: `li C`." },
+          { cells: ["li A", "li B", "li C"], done: ["li C"], note: "`li C` is the last one. Its `nextElementSibling` is `null`, so there is no element to move to." },
+          { cells: ["li A", "li B", "li C"], labels: { item: 1 }, mark: ["li B"], done: ["li C"], note: "`previousElementSibling` goes the other way. From `li C` it gives `li B`." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "document.documentElement   // <html>\ndocument.head\ndocument.body\n\nelement.parentElement\nelement.children\nelement.firstElementChild\nelement.nextElementSibling" },
     {

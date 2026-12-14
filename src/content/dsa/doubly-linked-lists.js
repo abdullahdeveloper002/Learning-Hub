@@ -26,6 +26,18 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        lanes: ["List", "Removed"],
+        frames: [
+          { lanes: [[4, 7, 9], []], mark: [7], note: "A doubly linked list 4, 7, 9. We hold the node 7 and want to delete it. Each node knows its previous and next node." },
+          { lanes: [[4, 7, 9], []], mark: [4, 9], note: "Step 1: set 7.prev.next = 7.next. The node 4 now points forward to 9." },
+          { lanes: [[4, 7, 9], []], mark: [9, 4], note: "Step 2: set 7.next.prev = 7.prev. The node 9 now points back to 4." },
+          { lanes: [[4, 9], [7]], done: [7], note: "Nothing points to 7 in either direction, so it is out. No walking was needed: this took O(1) time." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `const node = { value, prev: null, next: null };
 

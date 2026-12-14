@@ -23,6 +23,20 @@ const lesson = {
     },
     "The playground on this page runs in a sandbox that has no `localStorage`. So its code makes a small stand-in with the same method names. The stand-in forgets everything after each run.",
 
+    "Watch data survive a page reload.",
+    {
+      steps: {
+        lanes: ["Your variables", "localStorage"],
+        frames: [
+          { lanes: [[], []], note: "`localStorage` starts empty for this website." },
+          { lanes: [[], ["theme: dark"]], mark: ["theme: dark"], note: "`localStorage.setItem(\"theme\", \"dark\")` saves a key and a value." },
+          { lanes: [[], ["theme: dark", "lang: en"]], mark: ["lang: en"], note: "`setItem(\"lang\", \"en\")` saves a second pair." },
+          { lanes: [["dark"], ["theme: dark", "lang: en"]], mark: ["dark"], note: "`getItem(\"theme\")` gives back \"dark\". You can keep it in a variable." },
+          { lanes: [[], ["theme: dark", "lang: en"]], note: "The page reloads. Your variables are gone, but the saved pairs are still in `localStorage`." },
+          { lanes: [[], ["lang: en"]], note: "`removeItem(\"theme\")` deletes one pair." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "localStorage.setItem(key, value);\nlocalStorage.getItem(key);\nlocalStorage.removeItem(key);\nlocalStorage.clear();" },
     {

@@ -8,6 +8,18 @@ const lesson = {
     { definition: "Git is the version control tool that runs on your computer. GitHub is a website that hosts Git repositories online and adds tools for working together." },
     "People often say the two names as if they mean one thing. They do not. You can use Git for years without ever opening GitHub, but GitHub cannot work without Git.",
 
+    {
+      steps: {
+        lanes: ["Your computer (Git)", "GitHub (online)"],
+        frames: [
+          { lanes: [["C1", "C2"], []], note: "Git runs on your computer and keeps two commits, C1 and C2. GitHub has nothing yet." },
+          { lanes: [["C1", "C2"], ["C1​", "C2​"]], mark: ["C1​", "C2​"], note: "You push. GitHub stores a copy of your commits online." },
+          { lanes: [["C1", "C2"], ["C1​", "C2​", "C3​"]], mark: ["C3​"], note: "A teammate pushes a new commit, C3, to GitHub. Your computer does not have it yet." },
+          { lanes: [["C1", "C2", "C3"], ["C1​", "C2​", "C3​"]], mark: ["C3"], note: "You pull. Git on your computer gets C3. Git does the work. GitHub is the place where people meet." },
+        ],
+      },
+    },
+
     { heading: "What each one does" },
     "Git lives on your machine. It tracks changes, creates commits and manages branches, even when you have no internet.",
     "GitHub is a service on the web. It keeps a shared copy of your project and adds team features such as pull requests, issues and code review.",

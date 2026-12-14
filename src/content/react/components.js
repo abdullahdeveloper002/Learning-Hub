@@ -18,6 +18,18 @@ const lesson = {
       caption: "An app is a tree of components. `App` is at the top and uses the others."
     },
 
+    {
+      steps: {
+        lanes: ["Your function", "You use it", "On the screen"],
+        frames: [
+          { lanes: [["Card"], [], []], mark: ["Card"], note: "You write one component, Card. It is just a function that returns markup." },
+          { lanes: [["Card"], ["Card: A"], []], mark: ["Card: A"], note: "You use it like a tag and give it a title. Here the title is A." },
+          { lanes: [["Card"], ["Card: A", "Card: B"], []], mark: ["Card: B"], note: "You use it again with the title B. You did not write Card a second time." },
+          { lanes: [["Card"], ["Card: A", "Card: B"], ["Card A", "Card B"]], mark: ["Card A", "Card B"], note: "React calls Card once for each tag. Two cards appear, each with its own title." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "function ComponentName() {\n  return <div>...</div>;\n}\n\n<ComponentName />" },
     {

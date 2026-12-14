@@ -8,6 +8,22 @@ const lesson = {
     { definition: "A Boolean is a value that is either `True` or `False`. Comparisons give Booleans." },
     "Programs use Booleans to make choices. You can join several of them with `and`, `or` and `not`.",
 
+    "Watch Python work out `age > 12 and age < 20`, first for 15 and then for 25.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["15 > 12", "and", "15 < 20"], note: "`age` is 15. Python works out each side of `and`." },
+          { cells: ["True", "and", "15 < 20"], mark: ["True"], note: "15 > 12 is `True`." },
+          { cells: ["True", "and", "True"], mark: ["and"], note: "15 < 20 is `True` too." },
+          { cells: ["True"], mark: ["True"], note: "`and` needs both sides to be `True`. They are, so the answer is `True`." },
+          { cells: ["25 > 12", "and", "25 < 20"], note: "Now `age` is 25." },
+          { cells: ["True", "and", "False"], mark: ["False"], note: "25 > 12 is `True`, but 25 < 20 is `False`." },
+          { cells: ["False"], mark: ["False"], note: "One side is `False`, so `and` gives `False`." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "value1 == value2\ncondition1 and condition2\nnot condition" },
     {

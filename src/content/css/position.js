@@ -47,6 +47,28 @@ const lesson = {
     ] },
     "A positioned element is one whose `position` is not `static`. If an `absolute` box has no positioned ancestor, it is placed against the start of the page and scrolls with it.",
 
+    "Box B can be moved with `top` and `left`. With `relative`, it moves from its own place and still keeps its space. With `absolute`, it leaves the flow, so C moves up next to A, and the numbers count from the corner of the parent. With `static`, `top` and `left` do nothing.",
+    {
+      live: {
+        label: "Three boxes, one of them positioned",
+        parent: "position:relative; display:flex; align-items:flex-start; gap:8px; height:140px; border:1px dashed var(--border-strong); background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          ["A", ""],
+          [
+            "B",
+            "position:{pos}; top:{top}px; left:{left}px; background:var(--chart-2); color:#fff; border-color:var(--chart-2)",
+          ],
+          ["C", ""],
+        ],
+        controls: [
+          { key: "pos", label: "position", options: ["relative", "absolute", "static"] },
+          { key: "top", label: "top", min: 0, max: 80, step: 5, value: 20, unit: "px" },
+          { key: "left", label: "left", min: 0, max: 160, step: 5, value: 20, unit: "px" },
+        ],
+        code: ".b {\n  position: {pos};\n  top: {top}px;\n  left: {left}px;\n}",
+      },
+    },
+
     { heading: "Stacking with z-index" },
     "A screen has a width (the x axis) and a height (the y axis). When boxes overlap, there is also a third direction, the z axis, which points out of the screen towards you. `z-index` sets the order along it: the higher number is on top.",
     "Change the numbers below. If two boxes have the same `z-index`, the one that comes later in the HTML is on top.",

@@ -15,6 +15,26 @@ const lesson = {
       caption: "Use `opacity` to fade a whole element. Use an alpha colour to fade only its background.",
     },
 
+    "Move the slider. Both boxes use the same number, but `opacity` fades the text with the box, while the alpha colour fades only the background.",
+    {
+      live: {
+        label: "A faded box and a box with a see-through background",
+        parent: "display:flex; gap:12px; justify-content:center; padding:16px; border-radius:6px; background:repeating-linear-gradient(45deg, var(--muted) 0 10px, var(--border) 10px 20px)",
+        items: [
+          [
+            "opacity",
+            "width:120px; height:64px; opacity:{o}; background:#2f6b4f; color:#fff; border-color:#2f6b4f",
+          ],
+          [
+            "alpha colour",
+            "width:120px; height:64px; background:rgb(47 107 79 / {o}); color:#fff; border-color:#2f6b4f",
+          ],
+        ],
+        controls: [{ key: "o", label: "number", min: 0, max: 1, step: 0.05, value: 0.5, unit: "" }],
+        code: ".fade  { opacity: {o}; }\n.alpha { background: rgb(47 107 79 / {o}); }",
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "selector {\n  opacity: number;\n}\n\nselector {\n  background-color: rgb(red green blue / alpha);\n}" },
     { table: [

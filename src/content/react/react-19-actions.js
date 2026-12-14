@@ -19,6 +19,19 @@ const lesson = {
       caption: "You write the action. React tracks the state around it."
     },
 
+    {
+      steps: {
+        lanes: ["Form", "Screen", "Server"],
+        frames: [
+          { lanes: [["Like button"], ["Likes: 5"], []], note: "A like button in a form. The screen shows Likes: 5." },
+          { lanes: [["submit"], ["Likes: 5"], []], mark: ["submit"], note: "The user submits the form. React calls your action function." },
+          { lanes: [["submit"], ["Likes: 6"], ["saving..."]], mark: ["Likes: 6"], note: "useOptimistic shows the expected result at once, Likes: 6, while the server saves." },
+          { lanes: [[], ["Likes: 6"], ["saved"]], mark: ["saved"], note: "The server answers: saved." },
+          { lanes: [["Like button"], ["Likes: 6"], []], mark: ["Likes: 6"], note: "The real state now says 6, the same as the guess. If the save had failed, React would show 5 again." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "const [state, formAction, isPending] = useActionState(action, initialState);\n\nasync function action(previousState, formData) {\n  return nextState;\n}\n\n<form action={formAction}>...</form>\n\nconst [shown, addOptimistic] = useOptimistic(realValue, (current, change) => next);\n\nconst value = use(promise);" },
     {

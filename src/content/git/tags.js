@@ -8,6 +8,18 @@ const lesson = {
     { definition: "A tag is a fixed label on one commit. It marks an important point in history, usually a release such as `v1.0.0`." },
     "A branch moves forward every time you commit. A tag never moves. That is what makes it useful: `v1.0.0` always points to exactly the code you released.",
 
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["C1", "C2", "C3"], mark: ["C3"], labels: { main: 2 }, note: "main points at the newest commit, C3. This is the version you are about to release." },
+          { cells: ["C1", "C2", "C3"], mark: ["C3"], labels: { main: 2, "v1.0": 2 }, note: "You tag C3 as v1.0. A tag is a fixed name for one commit." },
+          { cells: ["C1", "C2", "C3", "C4", "C5"], mark: ["C4", "C5"], labels: { "v1.0": 2, main: 4 }, note: "You keep working. The main label moves forward to C5." },
+          { cells: ["C1", "C2", "C3", "C4", "C5"], mark: ["C3"], labels: { "v1.0": 2, main: 4 }, note: "The tag stays on C3. You can always return to exactly what you released." },
+        ],
+      },
+    },
+
     { heading: "Why tags exist" },
     {
       list: [

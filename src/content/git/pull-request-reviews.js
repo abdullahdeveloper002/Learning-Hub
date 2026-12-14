@@ -23,6 +23,20 @@ const lesson = {
       caption: "A pull request is a conversation. Fixes go onto the same branch, and the PR updates itself.",
     },
 
+    {
+      steps: {
+        lanes: ["Your branch", "Pull request", "main"],
+        frames: [
+          { lanes: [["C1"], [], ["A", "B"]], note: "You have a fix, C1, on your branch. main has A and B." },
+          { lanes: [["C1"], ["opened"], ["A", "B"]], mark: ["opened"], note: "You open a pull request so others can review it." },
+          { lanes: [["C1"], ["opened", "changes asked"], ["A", "B"]], mark: ["changes asked"], note: "A reviewer asks for a change." },
+          { lanes: [["C1", "C2"], ["opened", "changes asked"], ["A", "B"]], mark: ["C2"], note: "You add another commit, C2, to the same branch. The pull request updates by itself." },
+          { lanes: [["C1", "C2"], ["opened", "approved"], ["A", "B"]], mark: ["approved"], note: "The reviewer is happy and approves." },
+          { lanes: [[], ["merged"], ["A", "B", "C1", "C2"]], mark: ["merged"], note: "The pull request is merged. The commits are now on main." },
+        ],
+      },
+    },
+
     { heading: "A good pull request" },
     {
       compare: [

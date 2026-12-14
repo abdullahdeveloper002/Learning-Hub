@@ -10,6 +10,21 @@ const lesson = {
     "A callback is the oldest way to say: when you are done, run this.",
     { flow: ["Start the task", "Other code runs", "Task finishes", "Callback runs"], caption: "An asynchronous task with a callback" },
 
+    "Watch a callback wait while the rest of the script carries on.",
+    {
+      steps: {
+        lanes: ["Running now", "Waiting", "Output"],
+        frames: [
+          { lanes: [["script"], [], []], note: "The script starts." },
+          { lanes: [["script"], [], ["start"]], mark: ["start"], note: "`console.log(\"start\")` prints start." },
+          { lanes: [["script"], ["callback"], ["start"]], mark: ["callback"], note: "`load(...)` starts a slow task. The callback is kept in a waiting place. The script does not wait for it." },
+          { lanes: [["script"], ["callback"], ["start", "end"]], mark: ["end"], note: "The script carries on and prints end." },
+          { lanes: [[], ["callback"], ["start", "end"]], note: "The script ends. Nothing is running now, but the callback is still waiting." },
+          { lanes: [["callback"], [], ["start", "end"]], mark: ["callback"], note: "The slow task is finished. The saved callback is called." },
+          { lanes: [["callback"], [], ["start", "end", "done"]], mark: ["done"], note: "The callback prints done. The order was start, end, done." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "function doTask(callback) {\n  // when the work is done:\n  callback(null, result);   // success\n  // or: callback(error);    // failure\n}\n\ndoTask((error, result) => { });" },
     {

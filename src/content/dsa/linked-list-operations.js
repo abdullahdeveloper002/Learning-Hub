@@ -29,6 +29,19 @@ const lesson = {
       caption: "Inserting 10: it points to 9, then 8 points to it.",
     },
 
+    {
+      steps: {
+        lanes: ["List", "New node"],
+        frames: [
+          { lanes: [[8, 9, 11], []], note: "A list 8, 9, 11. We want to put a new node 10 after 8." },
+          { lanes: [[8, 9, 11], []], mark: [8], note: "Walk to the node before the place. p is 8." },
+          { lanes: [[8, 9, 11], [10]], mark: [10], note: "Make a new node, 10. It is not in the list yet." },
+          { lanes: [[8, 9, 11], [10]], mark: [10, 9], note: "First point the new node at what p points to: new.next = 9." },
+          { lanes: [[8, 10, 9, 11], []], mark: [8, 10], note: "Then point p at the new node: p.next = new. Now 10 is in the list." },
+        ],
+      },
+    },
+
     { heading: "Four ways to delete" },
     {
       table: [
@@ -47,6 +60,19 @@ const lesson = {
         mark: ["9"],
       },
       caption: "Deleting 9: 8 now points past it to 11.",
+    },
+
+    {
+      steps: {
+        lanes: ["List", "Removed"],
+        frames: [
+          { lanes: [[8, 9, 11], []], note: "A list 8, 9, 11. We want to delete 9." },
+          { lanes: [[8, 9, 11], []], mark: [8, 9], note: "Walk to the node before it. p is 8, and q is the node to remove, 9." },
+          { lanes: [[8, 9, 11], []], mark: [8, 11], note: "Set p.next = q.next. 8 now points past 9 to 11." },
+          { lanes: [[8, 11], [9]], done: [9], note: "Nothing points to 9 any more, so it is out of the list." },
+          { lanes: [[8, 11], []], note: "In JavaScript the garbage collector frees 9. Only one link changed." },
+        ],
+      },
     },
 
     { heading: "How to delete a node in the middle" },

@@ -22,6 +22,18 @@ const lesson = {
       caption: "The generator runs only when you call `next()`. It pauses at each `yield` and waits.",
     },
 
+    "Watch a generator pause and continue.",
+    {
+      steps: {
+        lanes: ["Generator", "You get"],
+        frames: [
+          { lanes: [["not started"], []], note: "`const g = gen()` does not run any of the code. It gives you a generator that waits." },
+          { lanes: [["at yield 1"], ["1"]], mark: ["at yield 1", "1"], note: "`g.next()` runs the code up to the first `yield`. It hands out 1 and pauses there." },
+          { lanes: [["at yield 2"], ["1", "2"]], mark: ["at yield 2", "2"], note: "`g.next()` again continues from the same place. It runs to the next `yield` and hands out 2." },
+          { lanes: [["finished"], ["1", "2", "3 (done)"]], mark: ["finished", "3 (done)"], note: "The next `g.next()` runs `return 3`. The result is 3 with `done: true`. The generator is finished." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "function* name() {\n  yield first;\n  yield second;\n}\n\nconst gen = name();\ngen.next(); // { value: first, done: false }" },
     {

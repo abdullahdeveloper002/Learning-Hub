@@ -83,6 +83,25 @@ const lesson = {
 h1 { color: green; }`,
     },
 
+    "This is the `style` attribute at work. Change the values and look at the line of HTML under the picture.",
+    {
+      live: {
+        label: "A paragraph styled with the style attribute",
+        parent: "padding:12px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          [
+            "Hello, this is my paragraph.",
+            "display:block; border:none; background:transparent; color:inherit; font-family:inherit; font-size:inherit; min-height:0; padding:0; place-items:normal; text-align:inherit; color:{color}; font-size:{size}px",
+          ],
+        ],
+        controls: [
+          { key: "color", label: "color", options: ["seagreen", "tomato", "royalblue", "goldenrod", "black"] },
+          { key: "size", label: "font-size", min: 12, max: 36, step: 1, value: 20, unit: "px" },
+        ],
+        code: "<p style=\"color: {color}; font-size: {size}px;\">\n  Hello, this is my paragraph.\n</p>",
+      },
+    },
+
     { heading: "Common CSS properties" },
     {
       table: [

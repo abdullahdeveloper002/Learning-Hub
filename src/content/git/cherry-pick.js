@@ -30,6 +30,17 @@ const lesson = {
     },
     "D' is a new commit with the same changes but a different ID, because its parent is different. This is the same idea as rebase.",
 
+    {
+      steps: {
+        lanes: ["main", "feature"],
+        frames: [
+          { lanes: [["A", "B"], ["X", "Y", "Z"]], note: "feature has three commits: X, Y and Z. main does not have them." },
+          { lanes: [["A", "B"], ["X", "Y", "Z"]], mark: ["Y"], note: "You want only the fix in Y, not X or Z." },
+          { lanes: [["A", "B", "Y'"], ["X", "Y", "Z"]], mark: ["Y'"], note: "`git cherry-pick Y` copies Y onto main as a new commit, Y'. X and Z stay on feature." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `git switch <target-branch>
 git cherry-pick <commit>` },

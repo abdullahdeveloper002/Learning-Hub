@@ -10,6 +10,19 @@ const lesson = {
     "In the language rules the hidden link is written `[[Prototype]]`. It points to another object or is `null`.",
     { flow: ["rabbit", "animal", "Object.prototype", "null"], caption: "The prototype chain: JavaScript searches from the first to the last" },
 
+    "Watch how JavaScript searches the chain for a property.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["rabbit", "animal", "Object", "null"], labels: { look: 0 }, mark: ["rabbit"], note: "`rabbit.jumps`: JavaScript looks at `rabbit` first. It has `jumps`, so the search ends." },
+          { cells: ["rabbit", "animal", "Object", "null"], labels: { look: 0 }, mark: ["rabbit"], note: "`rabbit.eats`: `rabbit` has no `eats` of its own. JavaScript follows the hidden link to the next object." },
+          { cells: ["rabbit", "animal", "Object", "null"], labels: { look: 1 }, mark: ["animal"], done: ["rabbit"], note: "`animal` has `eats`, so the search ends and the answer is true." },
+          { cells: ["rabbit", "animal", "Object", "null"], labels: { look: 2 }, mark: ["Object"], done: ["rabbit", "animal"], note: "`rabbit.fly`: not on `rabbit`, not on `animal`. Next is `Object.prototype` (shown here as Object). It is not there either." },
+          { cells: ["rabbit", "animal", "Object", "null"], labels: { look: 3 }, mark: ["null"], done: ["rabbit", "animal", "Object"], note: "The chain ends at `null`. The property was not found anywhere, so the answer is `undefined`." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "const child = Object.create(parent);\nconst child2 = { __proto__: parent, extra: 1 };\n\nObject.getPrototypeOf(child);" },
     {

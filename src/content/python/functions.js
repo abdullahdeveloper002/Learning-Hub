@@ -8,6 +8,21 @@ const lesson = {
     { definition: "A function is a named block of code that you can run whenever you need it." },
     "You define it once with `def`, then call it by its name. It can take values in, and it can give a result back with `return`.",
 
+    "Watch the call stack while Python runs `total = add(2, 3)`.",
+    {
+      steps: {
+        lanes: ["Call stack", "Result"],
+        stack: [0],
+        frames: [
+          { lanes: [["module"], []], note: "The program starts. `module` is the main file." },
+          { lanes: [["module", "add(2, 3)"], []], mark: ["add(2, 3)"], note: "Calling `add(2, 3)` puts a new call on top of the stack. `a` is 2 and `b` is 3." },
+          { lanes: [["module", "add(2, 3)"], []], mark: ["add(2, 3)"], note: "Inside `add`, the line `return a + b` works out 2 + 3." },
+          { lanes: [["module"], ["5"]], mark: ["5"], note: "The call ends and leaves the stack. It hands back 5." },
+          { lanes: [["module"], ["total = 5"]], mark: ["total = 5"], note: "The answer is stored: `total` now refers to 5." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "def name(parameter, other=default):\n    block\n    return result\n\nname(argument)" },
     {

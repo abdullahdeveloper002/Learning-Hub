@@ -8,6 +8,20 @@ const lesson = {
     { definition: "A data type tells Python what kind of value something is, and so what you can do with it." },
     "You can add two numbers, and you can join two pieces of text, but you cannot add a number to text. Python knows the type of every value without you writing it.",
 
+    "Every value has a type. Watch Python name the type of four values.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["42", "3.14", "\"hi\"", "True"], note: "Four values. Python knows the type of each one." },
+          { cells: ["42", "3.14", "\"hi\"", "True"], mark: ["42"], labels: { int: 0 }, note: "`type(42)` is `int`: a whole number." },
+          { cells: ["42", "3.14", "\"hi\"", "True"], mark: ["3.14"], labels: { int: 0, float: 1 }, note: "`type(3.14)` is `float`: a number with a decimal point." },
+          { cells: ["42", "3.14", "\"hi\"", "True"], mark: ["\"hi\""], labels: { int: 0, float: 1, str: 2 }, note: "`type(\"hi\")` is `str`: text." },
+          { cells: ["42", "3.14", "\"hi\"", "True"], mark: ["True"], labels: { int: 0, float: 1, str: 2, bool: 3 }, note: "`type(True)` is `bool`: either `True` or `False`." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "type(value)\nint(value)\nstr(value)" },
     {

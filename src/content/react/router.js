@@ -18,6 +18,19 @@ const lesson = {
       caption: "The page changes without reloading, because React swaps the component."
     },
 
+    {
+      steps: {
+        lanes: ["Address bar", "Router", "Screen"],
+        frames: [
+          { lanes: [["/"], ["match: Home"], ["<Home />"]], note: "The address is /. The router finds the matching route and shows Home." },
+          { lanes: [["/"], ["match: Home"], ["<Home />"]], mark: ["/"], note: "The user clicks a Link to /about. Nothing is sent to the server for a new page." },
+          { lanes: [["/about"], ["match: Home"], ["<Home />"]], mark: ["/about"], note: "The address bar changes to /about, without a page reload." },
+          { lanes: [["/about"], ["match: About"], ["<Home />"]], mark: ["match: About"], note: "The router looks through its routes and finds the one for /about." },
+          { lanes: [["/about"], ["match: About"], ["<About />"]], mark: ["<About />"], note: "React swaps the component. The page changes, but the app never reloaded." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "<BrowserRouter>\n  <Link to=\"/about\">About</Link>\n  <Routes>\n    <Route path=\"/\" element={<Home />} />\n    <Route path=\"/about\" element={<About />} />\n  </Routes>\n</BrowserRouter>" },
     {

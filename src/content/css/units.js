@@ -21,6 +21,20 @@ const lesson = {
     "A CSS pixel does not change with the size of the box around it or with the reader's font setting. A layout built only in `px` can be too wide on a phone and too small for someone who needs big text. Relative units depend on something else, so they adapt.",
     "The common relative units are `em`, `rem`, `%`, `vw` and `vh`. For text, `rem` follows the root element, while `em` follows the parent:",
     { bars: [["font-size: 2rem", 32], ["font-size: 2em", 40]], unit: "px", caption: "The text size when html uses 16px and the parent uses 20px." },
+    "Pick a unit and a number. This box has `font-size: 20px`, so `1em` is 20px, but `1rem` is still the root size of 16px. `%` follows the width of the box around it, and `vw` follows the width of the window.",
+    {
+      live: {
+        label: "A box whose width uses the unit you choose",
+        parent: "font-size:16px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [["box", "width:{n}{unit}; height:40px; font-size:20px"]],
+        controls: [
+          { key: "n", label: "number", min: 1, max: 40, step: 1, value: 10, unit: "" },
+          { key: "unit", label: "unit", options: ["px", "%", "rem", "em", "vw"], value: "rem" },
+        ],
+        code: ".box {\n  width: {n}{unit};\n  font-size: 20px;\n}",
+      },
+    },
+
     { heading: "Which unit to use" },
     { list: [
         "`rem` for text size and most spacing.",

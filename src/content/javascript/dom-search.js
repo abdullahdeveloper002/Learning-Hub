@@ -9,6 +9,19 @@ const lesson = {
     { definition: "Searching the DOM means finding elements anywhere on the page, by id, class, tag, name or CSS selector." },
     "Walking the tree is handy for elements that are close together. For anything further away, ask the browser to search for it.",
 
+    "Watch which elements each search finds.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["h1", "p.intro", "p", "a"], note: "The page has four elements: an `h1`, a `p` with the class `intro`, a plain `p` and an `a`." },
+          { cells: ["h1", "p.intro", "p", "a"], mark: ["p.intro"], note: "`document.querySelector(\"p\")` returns only the first match: `p.intro`." },
+          { cells: ["h1", "p.intro", "p", "a"], mark: ["p.intro", "p"], note: "`document.querySelectorAll(\"p\")` returns every match, here a list of two." },
+          { cells: ["h1", "p.intro", "p", "a"], mark: ["p.intro"], note: "`document.querySelector(\".intro\")` finds the element with the class `intro`." },
+          { cells: ["h1", "p.intro", "p", "a"], note: "`document.querySelector(\"h2\")` finds nothing, because the page has no `h2`. The answer is `null`." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "document.getElementById(\"id\");\ndocument.querySelector(\"css\");\ndocument.querySelectorAll(\"css\");\n\nelement.matches(\"css\");\nelement.closest(\"css\");\nelementA.contains(elementB);" },
     {

@@ -55,6 +55,29 @@ const lesson = {
     { code: ".box {\n  background: red url(\"star.png\") no-repeat fixed right top;\n}" },
     { flow: ["colour: red", "image: url()", "repeat: no-repeat", "attachment: fixed", "position: right top"], caption: "The five parts of the shorthand above." },
     "You can leave parts out, and they go back to their default values. The parts may come in almost any order. The one rule is that a size must follow the position with a `/`, as in `center / cover`.",
+    "The picture here is a small circle. Change how it repeats, where it sits and how big it is drawn.",
+    {
+      live: {
+        label: "A box with a small picture as its background",
+        parent: "height:150px; border-radius:6px; background-color:var(--brand-soft); background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='14' fill='%232f6b4f'/%3E%3C/svg%3E\"); background-repeat:{repeat}; background-position:{pos}; background-size:{size}",
+        items: [],
+        controls: [
+          {
+            key: "repeat",
+            label: "background-repeat",
+            options: ["repeat", "no-repeat", "repeat-x", "repeat-y", "space", "round"],
+          },
+          {
+            key: "pos",
+            label: "background-position",
+            options: ["center", "top left", "top right", "bottom left", "bottom right"],
+          },
+          { key: "size", label: "background-size", options: ["auto", "cover", "contain", "20px", "80px"] },
+        ],
+        code: ".box {\n  background-image: url(\"circle.svg\");\n  background-repeat: {repeat};\n  background-position: {pos};\n  background-size: {size};\n}",
+      },
+    },
+
     { heading: "Properties and values" },
     { table: [
         ["Property", "Common values", "What it does"],

@@ -12,6 +12,20 @@ const lesson = {
     { tree: ["value", ["primitive", "\"hi\"", "42"], ["object", "[1, 2]", "{ }"]], caption: "Every value is either a primitive or an object" },
     "There are seven primitive types: `string`, `number`, `boolean`, `undefined`, `null`, `bigint` and `symbol`.",
 
+    "Watch `typeof` answer for six values.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["42", "'hi'", "true", "null", "[]", "{}"], labels: { typeof: 0 }, mark: ["42"], note: "`typeof 42` is \"number\"." },
+          { cells: ["42", "'hi'", "true", "null", "[]", "{}"], labels: { typeof: 1 }, mark: ["'hi'"], done: ["42"], note: "`typeof 'hi'` is \"string\"." },
+          { cells: ["42", "'hi'", "true", "null", "[]", "{}"], labels: { typeof: 2 }, mark: ["true"], done: ["42", "'hi'"], note: "`typeof true` is \"boolean\"." },
+          { cells: ["42", "'hi'", "true", "null", "[]", "{}"], labels: { typeof: 3 }, mark: ["null"], done: ["42", "'hi'", "true"], note: "`typeof null` is \"object\". This is an old mistake in the language. `null` is not really an object." },
+          { cells: ["42", "'hi'", "true", "null", "[]", "{}"], labels: { typeof: 4 }, mark: ["[]"], done: ["42", "'hi'", "true", "null"], note: "`typeof []` is \"object\". Arrays are objects. Use `Array.isArray` to tell them apart." },
+          { cells: ["42", "'hi'", "true", "null", "[]", "{}"], labels: { typeof: 5 }, mark: ["{}"], done: ["42", "'hi'", "true", "null", "[]"], note: "`typeof {}` is \"object\"." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "typeof value\n\nNumber(value)\nString(value)\nBoolean(value)" },
     {

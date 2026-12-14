@@ -24,6 +24,20 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        frames: [
+          { cells: ["0:0", "1:?", "2:?", "3:?", "4:?", "5:?", "6:?"], mark: ["0:0"], note: "The fewest coins for each amount, with coins 1, 3 and 4. Each box is amount:answer. 0 needs 0 coins." },
+          { cells: ["0:0", "1:1", "2:?", "3:?", "4:?", "5:?", "6:?"], mark: ["1:1", "0:0"], note: "Amount 1: coin 1: 0 + 1 = 1. The best is 1." },
+          { cells: ["0:0", "1:1", "2:2", "3:?", "4:?", "5:?", "6:?"], mark: ["2:2", "1:1"], note: "Amount 2: coin 1: 1 + 1 = 2. The best is 2." },
+          { cells: ["0:0", "1:1", "2:2", "3:1", "4:?", "5:?", "6:?"], mark: ["3:1", "0:0"], note: "Amount 3: coin 1: 2 + 1 = 3; coin 3: 0 + 1 = 1. The best is 1." },
+          { cells: ["0:0", "1:1", "2:2", "3:1", "4:1", "5:?", "6:?"], mark: ["4:1", "0:0"], note: "Amount 4: coin 1: 1 + 1 = 2; coin 3: 1 + 1 = 2; coin 4: 0 + 1 = 1. The best is 1." },
+          { cells: ["0:0", "1:1", "2:2", "3:1", "4:1", "5:2", "6:?"], mark: ["5:2", "4:1"], note: "Amount 5: coin 1: 1 + 1 = 2; coin 3: 2 + 1 = 3; coin 4: 1 + 1 = 2. The best is 2." },
+          { cells: ["0:0", "1:1", "2:2", "3:1", "4:1", "5:2", "6:2"], mark: ["6:2", "3:1"], note: "Amount 6: coin 1: 2 + 1 = 3; coin 3: 1 + 1 = 2; coin 4: 2 + 1 = 3. The best is 2." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `// Memoization (top-down)
 function solve(n, memo = new Map()) {

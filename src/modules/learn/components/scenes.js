@@ -347,7 +347,7 @@ const cube = {
       const tones = [current.brandHex, current.c1Hex, current.c2Hex, current.c3Hex, current.c4Hex, current.c5Hex];
       // The six faces of a BoxGeometry are: right, left, top, bottom, front, back.
       const faces = ["3", "4", "5", "6", "1", "2"].map(
-        (n, i) => new MeshStandardMaterial({ map: faceTexture(n, tones[["3", "4", "5", "6", "1", "2"].indexOf(n) === -1 ? 0 : i], current.contrastHex, false, true), roughness: 0.7 }),
+        (n) => new MeshStandardMaterial({ map: faceTexture(n, tones[Number(n) - 1], current.contrastHex, false, true), roughness: 0.7 }),
       );
       box = new Mesh(new BoxGeometry(2, 2, 2), faces);
       group.add(box, outline(box.geometry, current));

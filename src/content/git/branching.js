@@ -19,6 +19,18 @@ const lesson = {
       caption: "`main` holds A, B and C. A branch `feature/search` split off at B and holds D and E. Each letter is a commit, and time flows left to right.",
     },
 
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["C1", "C2", "C3"], mark: ["C3"], labels: { main: 2 }, note: "main is a label on the newest commit, C3. A branch is nothing more than a label like this." },
+          { cells: ["C1", "C2", "C3"], mark: ["C3"], labels: { main: 2, dev: 2 }, note: "`git branch dev` adds a second label on the same commit. No files are copied, so it is instant." },
+          { cells: ["C1", "C2", "C3", "C4"], mark: ["C4"], labels: { main: 2, dev: 3 }, note: "You switch to dev and make a commit. Only the label of the branch you are on moves forward." },
+          { cells: ["C1", "C2", "C3", "C4"], mark: ["C3", "C4"], labels: { main: 2, dev: 3 }, note: "main still points to C3. The two lines of work are separate until you merge them." },
+        ],
+      },
+    },
+
     { heading: "Why branches exist" },
     {
       list: [

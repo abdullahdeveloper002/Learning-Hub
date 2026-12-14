@@ -32,6 +32,20 @@ const lesson = {
     "Use `min(150px, 100%)` in `minmax()` so that a column can never be wider than a very small box.",
     { code: ".gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));\n  gap: 12px;\n}" },
 
+    "Here are three boxes in a wide box. With `auto-fit`, the empty columns shrink to nothing and the boxes grow to fill the row. With `auto-fill`, the empty columns stay, so the boxes keep their size.",
+    {
+      live: {
+        label: "Three boxes in a grid made with auto-fit or auto-fill",
+        parent: "display:grid; grid-template-columns:repeat({mode}, minmax({min}px, 1fr)); gap:8px; background:var(--surface); border-radius:6px; padding:6px",
+        items: ["1", "2", "3"],
+        controls: [
+          { key: "mode", label: "repeat(...)", options: ["auto-fit", "auto-fill"] },
+          { key: "min", label: "smallest width", min: 60, max: 200, step: 10, value: 100, unit: "px" },
+        ],
+        code: ".grid {\n  display: grid;\n  grid-template-columns: repeat({mode}, minmax({min}px, 1fr));\n  gap: 8px;\n}",
+      },
+    },
+
     { heading: "Named lines" },
     "Lines can have names, just as areas do. Then an item says where it starts and ends in words, and the layout is easy to read.",
     { code: ".page {\n  display: grid;\n  grid-template-columns:\n    [full-start] 1fr\n    [content-start] minmax(0, 40rem) [content-end]\n    1fr [full-end];\n}\n\n.page > * { grid-column: content; }\n.page > .wide { grid-column: full; }" },

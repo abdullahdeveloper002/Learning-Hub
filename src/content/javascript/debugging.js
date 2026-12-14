@@ -15,6 +15,20 @@ const lesson = {
       caption: "Work through the steps in order. Finding the first wrong value is where most time is saved.",
     },
 
+    "Watch a debugger step through a loop one line at a time.",
+    {
+      steps: {
+        lanes: ["Paused at", "Variables"],
+        frames: [
+          { lanes: [["line 1"], []], note: "The debugger stops before line 1, `let total = 0`. Nothing exists yet." },
+          { lanes: [["line 2"], ["total: 0"]], mark: ["total: 0"], note: "Step over line 1. Now `total` is 0, and the debugger waits at line 2, the `for` loop." },
+          { lanes: [["line 3"], ["total: 0", "n: 5"]], mark: ["n: 5"], note: "The loop gives `n` the value 5. The debugger waits at line 3, `total += n`." },
+          { lanes: [["line 2"], ["total: 5", "n: 5"]], mark: ["total: 5"], note: "Line 3 ran. `total` is 5. The loop goes back to line 2 to get the next item." },
+          { lanes: [["line 3"], ["total: 5", "n: 10"]], mark: ["n: 10"], note: "`n` is now 10. The debugger waits at line 3 again." },
+          { lanes: [[], ["total: 15"]], mark: ["total: 15"], note: "Line 3 ran. `total` is 15. The loop is finished, so `n` is gone." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "console.log(\"label:\", value);\nconsole.table(rows);\nconsole.error(\"message\");\n\ndebugger;" },
     {

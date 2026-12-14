@@ -43,6 +43,26 @@ const lesson = {
     "These three lines work together. The title stays on one line and ends with `…` when it is too long.",
     { code: ".title {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}" },
 
+    "The box below is smaller than its text. Choose a value and change the height and the width to see where the extra text goes.",
+    {
+      live: {
+        label: "A small box with too much text",
+        parent: "overflow:{ov}; width:{w}px; max-width:100%; height:{h}px; margin-bottom:70px; padding:8px; border:2px solid var(--border-strong); background:var(--surface); color:var(--foreground)",
+        items: [
+          [
+            "A box can hold more than it has room for. When the content is bigger than the box, overflow decides what you see: all of it, only the part that fits, or a scrollbar so you can reach the rest.",
+            "display:block; border:none; background:transparent; color:inherit; font-family:inherit; font-size:inherit; min-height:0; padding:0; place-items:normal; text-align:inherit",
+          ],
+        ],
+        controls: [
+          { key: "ov", label: "overflow", options: ["visible", "hidden", "scroll", "auto"] },
+          { key: "h", label: "height", min: 40, max: 140, step: 10, value: 70, unit: "px" },
+          { key: "w", label: "width", min: 120, max: 400, step: 10, value: 240, unit: "px" },
+        ],
+        code: ".box {\n  width: {w}px;\n  height: {h}px;\n  overflow: {ov};\n}",
+      },
+    },
+
     { heading: "Values of overflow" },
     { table: [
         ["Value", "Extra content", "Scrollbar"],

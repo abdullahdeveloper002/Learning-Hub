@@ -26,6 +26,21 @@ const lesson = {
         ["`position: sticky`", "Scrolls normally, then sticks at the `top` you give"],
     ] },
 
+    "Scroll the row sideways. With `mandatory`, it always stops exactly on a box. With `proximity`, it only snaps when you stop close to one. Choose which edge of the box it snaps to.",
+    {
+      live: {
+        label: "A row of boxes you can scroll sideways",
+        parent: "display:flex; gap:8px; overflow-x:auto; scroll-snap-type:{snap}; background:var(--surface); border-radius:6px; padding:6px",
+        child: "flex:0 0 70%; height:80px; scroll-snap-align:{align}",
+        items: ["1", "2", "3", "4", "5"],
+        controls: [
+          { key: "snap", label: "scroll-snap-type", options: ["x mandatory", "x proximity", "none"] },
+          { key: "align", label: "scroll-snap-align", options: ["start", "center", "end"] },
+        ],
+        code: ".row {\n  overflow-x: auto;\n  scroll-snap-type: {snap};\n}\n\n.box {\n  scroll-snap-align: {align};\n}",
+      },
+    },
+
     { heading: "When to use them" },
     { list: [
         "For a row of cards or photos that you swipe.",

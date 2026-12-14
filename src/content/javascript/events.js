@@ -10,6 +10,18 @@ const lesson = {
     "An event is something that happens, like a click or typing. `addEventListener` runs your function when it does.",
     "The browser gives your function an event object with details about what happened.",
 
+    "Watch a click travel up from the button. Each of the three has a click handler.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["button", "div", "body"], labels: { click: 0 }, mark: ["button"], note: "You click the button. The event starts there, and the button's handler runs first." },
+          { cells: ["button", "div", "body"], labels: { click: 1 }, mark: ["div"], done: ["button"], note: "Then the event bubbles up to the `div`, and the `div` handler runs." },
+          { cells: ["button", "div", "body"], labels: { click: 2 }, mark: ["body"], done: ["button", "div"], note: "Then it reaches `body`. Every parent that has a click handler runs, from the inside out." },
+          { cells: ["button", "div", "body"], labels: { click: 1 }, mark: ["div"], done: ["button"], note: "If the `div` handler calls `event.stopPropagation()`, the event stops here. The `body` handler never runs." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "element.addEventListener(\"type\", (event) => {\n  // react here\n});\n\nelement.removeEventListener(\"type\", handler);" },
     {

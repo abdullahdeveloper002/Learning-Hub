@@ -8,6 +8,19 @@ const lesson = {
     { definition: "A virtual environment is a private copy of Python for one project, with its own installed packages." },
     "Two projects may need different versions of the same package. With one environment for each project, they do not disturb each other.",
 
+    "Watch an environment keep a project's packages apart from your system Python.",
+    {
+      steps: {
+        lanes: ["System Python", "Project .venv"],
+        frames: [
+          { lanes: [["python"], []], note: "Your computer has one system Python. Packages installed there are shared by every project." },
+          { lanes: [["python"], ["my python"]], mark: ["my python"], note: "`python -m venv .venv` makes a private copy of Python inside the project folder." },
+          { lanes: [["python"], ["my python", "requests"]], mark: ["requests"], note: "With the environment active, `pip install requests` installs into `.venv` only." },
+          { lanes: [["python"], ["my python", "requests"]], mark: ["python"], note: "The system Python stays clean. Another project can use another version of `requests`." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     "These lines are typed in a terminal, not in Python.",
     { syntax: "python -m venv myenv\nmyenv\\Scripts\\activate          (Windows)\nsource myenv/bin/activate       (macOS, Linux)\npip install flask\npip freeze > requirements.txt\npip install -r requirements.txt\ndeactivate" },

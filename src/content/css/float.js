@@ -49,6 +49,26 @@ const lesson = {
       caption: "`flow-root` makes a parent contain its floated children.",
     },
 
+    "Move the box to the left or to the right, and make it bigger or smaller. The text wraps around it. With `none`, the box is a normal block again.",
+    {
+      live: {
+        label: "A box floated beside a paragraph",
+        parent: "color:var(--foreground); padding:8px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          ["box", "float:{float}; width:{size}px; height:{size}px; margin:0 10px 6px 10px"],
+          [
+            "Text flows around a floated box, like words around a picture in a magazine. Change the side or the size of the box and watch the lines move. When float is none, the box is a normal block and the text starts below it.",
+            "display:block; border:none; background:transparent; color:inherit; font-family:inherit; font-size:inherit; min-height:0; padding:0; place-items:normal; text-align:inherit",
+          ],
+        ],
+        controls: [
+          { key: "float", label: "float", options: ["left", "right", "none"] },
+          { key: "size", label: "box size", min: 40, max: 120, step: 10, value: 70, unit: "px" },
+        ],
+        code: ".box {\n  float: {float};\n  width: {size}px;\n  height: {size}px;\n}",
+      },
+    },
+
     { heading: "Properties and values" },
     { table: [
         ["Written", "Result"],

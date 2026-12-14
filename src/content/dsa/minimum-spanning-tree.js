@@ -36,6 +36,20 @@ const lesson = {
       caption: "Prim's algorithm on the same graph: the tree grows by one node each step. The total is 2 + 1 + 5 = 8.",
     },
 
+    {
+      steps: {
+        lanes: ["Edges to look at", "Taken", "Skipped"],
+        frames: [
+          { lanes: [["B-C 1", "A-C 2", "A-B 4", "B-D 5", "C-D 8"], [], []], note: "The edges are sorted from the lightest to the heaviest. Each box is an edge and its weight." },
+          { lanes: [["A-C 2", "A-B 4", "B-D 5", "C-D 8"], ["B-C 1"], []], mark: ["B-C 1"], note: "B-C joins two different groups, so keep it." },
+          { lanes: [["A-B 4", "B-D 5", "C-D 8"], ["B-C 1", "A-C 2"], []], mark: ["A-C 2"], note: "A-C joins two different groups, so keep it." },
+          { lanes: [["B-D 5", "C-D 8"], ["B-C 1", "A-C 2"], ["A-B 4"]], mark: ["A-B 4"], note: "A and B are already joined, so A-B would make a loop. Skip it." },
+          { lanes: [["C-D 8"], ["B-C 1", "A-C 2", "B-D 5"], ["A-B 4"]], mark: ["B-D 5"], note: "B-D joins two different groups, so keep it." },
+          { lanes: [["C-D 8"], ["B-C 1", "A-C 2", "B-D 5"], ["A-B 4"]], done: ["B-C 1", "A-C 2", "B-D 5"], note: "4 nodes need 3 edges, and we have 3. Stop. The total is 1 + 2 + 5 = 8." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `// Kruskal: edges are [a, b, weight]
 edges.sort((x, y) => x[2] - y[2]);

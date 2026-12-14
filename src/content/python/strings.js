@@ -8,6 +8,20 @@ const lesson = {
     { definition: "A string is a piece of text: a row of characters inside quotes." },
     "Each character has a position, called an index. The first index is `0`, not `1`. A string cannot be changed after it is made, so string tools give you a new string.",
 
+    "Watch how an index picks one letter and how a slice picks several.",
+    {
+      steps: {
+        frames: [
+          { cells: ["P", "y", "t", "h", "o", "n"], note: "`text = \"Python\"`. Each letter has an index, starting at 0." },
+          { cells: ["P", "y", "t", "h", "o", "n"], mark: ["P"], labels: { "[0]": 0 }, note: "`text[0]` is `\"P\"`, the first letter." },
+          { cells: ["P", "y", "t", "h", "o", "n"], mark: ["n"], labels: { "[-1]": 5 }, note: "`text[-1]` counts from the end, so it is `\"n\"`." },
+          { cells: ["P", "y", "t", "h", "o", "n"], mark: ["y", "t", "h"], labels: { start: 1, stop: 4 }, note: "`text[1:4]` takes index 1, 2 and 3: `\"yth\"`. It stops before index 4." },
+          { cells: ["P", "y", "t", "h", "o", "n"], mark: ["P", "y"], labels: { stop: 2 }, note: "`text[:2]` starts at the beginning and stops before index 2: `\"Py\"`." },
+          { cells: ["P", "Y", "T", "H", "O", "N"], mark: ["Y", "T", "H", "O", "N"], note: "`text.upper()` does not change `text`. It gives back a new string in capitals." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "text[index]\ntext[start:stop]\ntext.method()" },
     {

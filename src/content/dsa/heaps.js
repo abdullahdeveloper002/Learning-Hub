@@ -24,6 +24,20 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        frames: [
+          { cells: [1, 4, 7, 9, 8], mark: [1], note: "A min-heap in an array. The smallest item, 1, is always first." },
+          { cells: [1, 4, 7, 9, 8, 2], mark: [2], note: "Add 2: put it at the end of the array." },
+          { cells: [1, 4, 2, 9, 8, 7], mark: [2, 7], note: "2 is smaller than its parent 7. Swap them. This is sifting up." },
+          { cells: [1, 4, 2, 9, 8, 7], mark: [1, 2], note: "2 is not smaller than its parent 1, so it stays. The heap is fixed." },
+          { cells: [7, 4, 2, 9, 8], mark: [7], note: "Remove the smallest, 1. Move the last item, 7, to the front." },
+          { cells: [2, 4, 7, 9, 8], mark: [7, 2], note: "7 is larger than its smaller child 2. Swap them. This is sifting down." },
+          { cells: [2, 4, 7, 9, 8], mark: [7], note: "7 is not larger than a child any more. The heap is fixed. The smallest, 2, is first again." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `const parent = Math.floor((i - 1) / 2);
 const left = 2 * i + 1;

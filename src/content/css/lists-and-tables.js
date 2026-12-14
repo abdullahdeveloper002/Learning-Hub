@@ -50,6 +50,25 @@ const lesson = {
         ["`inside`", "`list-style-position`"],
         ["`url(\"star.png\")`", "`list-style-image`"],
     ] },
+    "Change the marker and where it sits. With `inside`, the marker is part of the text. With `outside`, it hangs in the margin.",
+    {
+      live: {
+        label: "A list with a marker you can change",
+        parent: "color:var(--foreground); background:var(--surface); border-radius:6px; padding:6px",
+        child: "display:list-item; list-style-type:{type}; list-style-position:{pos}; margin-left:28px; border:none; background:transparent; color:inherit; font-family:inherit; font-size:inherit; min-height:0; padding:0; place-items:normal; text-align:inherit",
+        items: ["First item", "Second item", "Third item"],
+        controls: [
+          {
+            key: "type",
+            label: "list-style-type",
+            options: ["disc", "circle", "square", "decimal", "lower-alpha", "upper-roman", "none"],
+          },
+          { key: "pos", label: "list-style-position", options: ["outside", "inside"] },
+        ],
+        code: "ul {\n  list-style-type: {type};\n  list-style-position: {pos};\n}",
+      },
+    },
+
     { heading: "List and table properties" },
     { table: [
         ["Property", "Values", "What it does"],

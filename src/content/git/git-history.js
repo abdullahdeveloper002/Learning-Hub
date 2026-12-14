@@ -8,6 +8,17 @@ const lesson = {
     { definition: "Git history is the record of every commit in a repository. You can search it, compare its points and read what each commit changed." },
     "A commit is never just a number in a list. It stores who made it, when, why (the message) and exactly what changed. That makes the history a record you can ask questions, which is most of what a senior developer does when they need to understand old code.",
 
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["C3", "C2", "C1"], mark: ["C3"], labels: { log: 0 }, note: "git log starts at the newest commit, C3, and prints it." },
+          { cells: ["C3", "C2", "C1"], mark: ["C2"], labels: { log: 1 }, note: "Every commit remembers its parent, the commit before it. Git follows that link to C2." },
+          { cells: ["C3", "C2", "C1"], mark: ["C1"], labels: { log: 2 }, note: "Then to C1. C1 has no parent, so the list ends. You have read the whole history." },
+        ],
+      },
+    },
+
     { heading: "Commit IDs" },
     "Every commit gets a unique ID, called a hash or SHA. It is a long string of letters and digits. In day-to-day work, the first 7 characters are enough, and Git shows them for you in `git log --oneline`.",
     {

@@ -22,6 +22,19 @@ const lesson = {
       caption: "The fallback stands in until the file has arrived."
     },
 
+    {
+      steps: {
+        lanes: ["Browser", "Server", "Screen"],
+        frames: [
+          { lanes: [["open page"], [], ["Loading..."]], mark: ["Loading..."], note: "The page opens. The Chart code has not been downloaded yet, so Suspense shows its fallback: Loading..." },
+          { lanes: [["need Chart"], [], ["Loading..."]], mark: ["need Chart"], note: "React needs the Chart component for the first time and asks for its file." },
+          { lanes: [[], ["Chart file"], ["Loading..."]], mark: ["Chart file"], note: "The server sends the Chart file. It is a separate small file, not part of the main code." },
+          { lanes: [["Chart code"], [], ["Loading..."]], mark: ["Chart code"], note: "The browser has the code now." },
+          { lanes: [["Chart code"], [], ["Chart"]], mark: ["Chart"], note: "The fallback is replaced by the real Chart." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "import { lazy, Suspense } from \"react\";\n\nconst Chart = lazy(() => import(\"./Chart\"));\n\n<Suspense fallback={<p>Loading...</p>}>\n  <Chart />\n</Suspense>" },
     {

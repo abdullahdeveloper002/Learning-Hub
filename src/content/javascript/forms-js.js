@@ -23,6 +23,19 @@ const lesson = {
     },
     "Everything you read from a text field is a string, even when the user typed a number.",
 
+    "Watch a form submit without the page reloading.",
+    {
+      steps: {
+        lanes: ["Form", "Your code", "Page"],
+        frames: [
+          { lanes: [["name: Ana"], [], []], note: "The user types Ana into the form." },
+          { lanes: [["name: Ana"], ["submit"], []], mark: ["submit"], note: "Pressing Submit creates a `submit` event. Your listener receives it." },
+          { lanes: [["name: Ana"], ["submit", "preventDefault()"], []], mark: ["preventDefault()"], note: "You call `event.preventDefault()`. This stops the browser from sending the form and reloading the page." },
+          { lanes: [["name: Ana"], ["Ana"], []], mark: ["Ana"], note: "You read the field with `input.value`. It is \"Ana\"." },
+          { lanes: [["name: Ana"], ["Ana"], ["Hello Ana"]], mark: ["Hello Ana"], note: "You show a message on the page. The page never reloaded." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const text = input.value.trim();\n  // check it, then use it\n});" },
     {

@@ -49,6 +49,18 @@ const lesson = {
 </span>`,
     },
 
+    "The three boxes below all have a width and a height of `70px` by `36px`. Change `display` and watch which ones obey. An inline box ignores `width` and `height`.",
+    {
+      live: {
+        label: "Three boxes with the display value you choose",
+        parent: "line-height:2; background:var(--surface); border-radius:6px; padding:6px",
+        child: "display:{disp}; width:70px; height:36px; margin:2px",
+        items: ["A", "B", "C"],
+        controls: [{ key: "disp", label: "display", options: ["block", "inline-block", "inline"] }],
+        code: "div {\n  display: {disp};\n  width: 70px;\n  height: 36px;\n}",
+      },
+    },
+
     { heading: "Block and inline elements" },
     {
       table: [

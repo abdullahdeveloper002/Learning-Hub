@@ -9,6 +9,22 @@ const lesson = {
     "A function is a reusable piece of code. It takes parameters and can `return` a result.",
     "Arrow functions are a shorter way to write them: `(a, b) => a + b`.",
 
+    "Watch the call stack while `total = add(2, 3)` and `console.log(total)` run.",
+    {
+      steps: {
+        lanes: ["Call stack", "Output"],
+        stack: [0],
+        frames: [
+          { lanes: [["script"], []], note: "The script starts. It is the first box on the call stack." },
+          { lanes: [["script", "add(2, 3)"], []], mark: ["add(2, 3)"], note: "The script calls `add(2, 3)`. A new box goes on top of the stack. Inside it, `a` is 2 and `b` is 3." },
+          { lanes: [["script", "add(2, 3)"], []], mark: ["add(2, 3)"], note: "`add` runs `return a + b`. The result is 5." },
+          { lanes: [["script"], []], note: "`add` returns 5 and leaves the stack. `total` is now 5." },
+          { lanes: [["script", "log(5)"], []], mark: ["log(5)"], note: "`console.log(total)` is called. It goes on top of the stack." },
+          { lanes: [["script"], ["5"]], mark: ["5"], note: "`log` prints 5 and leaves the stack." },
+          { lanes: [[], ["5"]], note: "The script ends. The call stack is empty." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "function name(parameter1, parameter2) {\n  return result;\n}\n\nconst name = (parameter1, parameter2) => result;\n\nname(argument1, argument2);" },
     {

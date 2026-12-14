@@ -40,6 +40,22 @@ const lesson = {
     "A variable set on an element applies to it and everything inside it. The danger button is brown, and other buttons stay green.",
     { code: "button { background: var(--button-colour, #2f6b4f); }\n.danger { --button-colour: #8a3b12; }" },
 
+    "Change a variable once and every box that uses it changes. The three boxes below read the variables `--gap`, `--radius` and `--color`.",
+    {
+      live: {
+        label: "Three boxes that use CSS variables",
+        parent: "--gap:{gap}px; --radius:{radius}px; --color:{color}; display:flex; gap:var(--gap); background:var(--surface); border-radius:6px; padding:6px",
+        child: "background:var(--color); border-radius:var(--radius); border:none; color:#fff; width:60px; height:50px",
+        items: ["1", "2", "3"],
+        controls: [
+          { key: "gap", label: "--gap", min: 0, max: 30, step: 2, value: 8, unit: "px" },
+          { key: "radius", label: "--radius", min: 0, max: 30, step: 2, value: 6, unit: "px" },
+          { key: "color", label: "--color", options: ["seagreen", "tomato", "royalblue", "goldenrod"] },
+        ],
+        code: ":root {\n  --gap: {gap}px;\n  --radius: {radius}px;\n  --color: {color};\n}\n\n.box {\n  background: var(--color);\n  border-radius: var(--radius);\n}",
+      },
+    },
+
     { heading: "Ways to use variables" },
     { table: [
         ["Written", "What it does"],

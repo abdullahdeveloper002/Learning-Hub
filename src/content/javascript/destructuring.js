@@ -9,6 +9,18 @@ const lesson = {
     "Destructuring takes values out of arrays and objects into variables.",
     "The spread operator `...` copies items into a new array or object. On the left side of `=`, the same dots mean rest: they collect what is left over.",
 
+    "Watch values move out of an array into variables.",
+    {
+      steps: {
+        lanes: ["Array", "Variables"],
+        frames: [
+          { lanes: [[10, 20, 30, 40], []], note: "`const [first, second, ...rest] = [10, 20, 30, 40]`. The array has four values." },
+          { lanes: [[10, 20, 30, 40], ["first: 10"]], mark: [10, "first: 10"], note: "`first` takes the first value, 10." },
+          { lanes: [[10, 20, 30, 40], ["first: 10", "second: 20"]], mark: [20, "second: 20"], note: "`second` takes the next value, 20." },
+          { lanes: [[10, 20, 30, 40], ["first: 10", "second: 20", "rest: 30, 40"]], mark: [30, 40, "rest: 30, 40"], note: "`...rest` collects everything that is left into a new array: 30 and 40." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "const [first, second] = array;\nconst { key1, key2 } = object;\nconst { key: newName = fallback } = object;\n\nconst [head, ...others] = array;\nconst copy = [...array];\nconst merged = { ...object1, ...object2 };" },
     {

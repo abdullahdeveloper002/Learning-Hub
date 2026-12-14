@@ -10,6 +10,9 @@ const lesson = {
 
     "Turn the card with the sliders. CSS does the same with `rotateX`, `rotateY` and `rotateZ`. The thin lines are the three axes. Notice that y points down in CSS.",
     { scene: "transform-3d" },
+    "A cube makes the idea of `perspective` clear. Make the perspective small and the near face looks huge and the far face tiny. Make it large and the cube looks flat, like a drawing.",
+    { scene: "cube" },
+
 
     { heading: "Syntax" },
     { syntax: "selector {\n  transform: function(value) function(value);\n  transform-origin: x y;\n}" },
@@ -47,6 +50,29 @@ const lesson = {
         ["`rotateY(180deg)`", "Turns it around in 3D"],
     ] },
     "Modern browsers also have separate `translate`, `rotate` and `scale` properties, for example `scale: 1.1;`.",
+
+    "Move, turn, grow and tilt the box with the sliders. The origin is the point it turns around.",
+    {
+      live: {
+        label: "A box moved, turned, scaled and skewed",
+        parent: "display:flex; justify-content:center; align-items:center; height:170px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          [
+            "box",
+            "width:90px; height:56px; transform-origin:{origin}; transform:translate({tx}px, {ty}px) rotate({rot}deg) scale({sc}) skew({sk}deg)",
+          ],
+        ],
+        controls: [
+          { key: "tx", label: "translate x", min: -60, max: 60, step: 5, value: 0, unit: "px" },
+          { key: "ty", label: "translate y", min: -30, max: 30, step: 5, value: 0, unit: "px" },
+          { key: "rot", label: "rotate", min: -180, max: 180, step: 5, value: 0, unit: "deg" },
+          { key: "sc", label: "scale", min: 0.5, max: 1.5, step: 0.1, value: 1, unit: "" },
+          { key: "sk", label: "skew", min: -45, max: 45, step: 5, value: 0, unit: "deg" },
+          { key: "origin", label: "transform-origin", options: ["center", "top left", "bottom right"] },
+        ],
+        code: ".box {\n  transform-origin: {origin};\n  transform: translate({tx}px, {ty}px) rotate({rot}deg)\n             scale({sc}) skew({sk}deg);\n}",
+      },
+    },
 
     { heading: "2D and 3D" },
     "2D transforms work on the x axis (across) and the y axis (down). 3D transforms also use the z axis, which points towards you.",

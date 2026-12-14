@@ -9,6 +9,18 @@ const lesson = {
     "Some work takes time, such as loading data. JavaScript does not stop and wait; it carries on and comes back later.",
     "A promise stands for a result that will arrive. It starts as pending, then becomes either fulfilled (it worked) or rejected (it failed). `await` pauses an `async` function until the promise is finished.",
 
+    "Watch a promise change state.",
+    {
+      steps: {
+        lanes: ["Pending", "Fulfilled", "Rejected"],
+        frames: [
+          { lanes: [["promise"], [], []], mark: ["promise"], note: "`new Promise(...)` starts as pending. The work is not finished." },
+          { lanes: [["promise", "then()"], [], []], mark: ["then()"], note: "`.then(...)` saves a function to run later. The code after it keeps running." },
+          { lanes: [["then()"], ["promise"], []], mark: ["promise"], note: "The work succeeds and calls `resolve(value)`. The promise is now fulfilled." },
+          { lanes: [[], ["promise"], []], mark: ["promise"], note: "Now the `.then` function runs with the result. A promise changes state only once. A rejected promise would go to the third lane and run `.catch` instead." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "const promise = new Promise((resolve, reject) => {\n  // later: resolve(value) or reject(error)\n});\n\npromise\n  .then((value) => { })\n  .catch((error) => { })\n  .finally(() => { });" },
     {

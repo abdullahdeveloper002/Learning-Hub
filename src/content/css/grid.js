@@ -43,6 +43,21 @@ const lesson = {
       },
     },
 
+    "Change the number of columns and the gap, and the six boxes move to new places. `justify-items` decides how each box sits inside its own cell.",
+    {
+      live: {
+        label: "Six boxes in a grid",
+        parent: "display:grid; grid-template-columns:repeat({cols}, 1fr); gap:{gap}px; justify-items:{justify}; background:var(--surface); border-radius:6px; padding:6px",
+        items: ["1", "2", "3", "4", "5", "6"],
+        controls: [
+          { key: "cols", label: "columns", min: 1, max: 5, step: 1, value: 3, unit: "" },
+          { key: "gap", label: "gap", min: 0, max: 30, step: 2, value: 8, unit: "px" },
+          { key: "justify", label: "justify-items", options: ["stretch", "start", "center", "end"] },
+        ],
+        code: ".grid {\n  display: grid;\n  grid-template-columns: repeat({cols}, 1fr);\n  gap: {gap}px;\n  justify-items: {justify};\n}",
+      },
+    },
+
     { heading: "When to use Grid" },
     { list: [
         "Galleries and lists of cards in equal columns.",

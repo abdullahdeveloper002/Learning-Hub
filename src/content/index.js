@@ -45,10 +45,7 @@ import react from "@/content/react";
 //             child: "optional style for each box", items: ["1", "2", ["3", "height: 60px"]],
 //             controls: [{ key: "justify", label: "justify-content", options: ["flex-start", "center"] },
 //                        { key: "gap", label: "gap", min: 0, max: 40, step: 2, value: 8, unit: "px" }],
-//             code: ".parent {
-  display: flex;
-  justify-content: {justify};
-}" } }
+//             code: ".parent { display: flex; justify-content: {justify}; }" } }  (code can have several lines)
 //        a real piece of page with menus and sliders; {key} is replaced by the control's value.
 //        Good for CSS (flexbox, grid, borders, shadows, units, position, transitions of values).
 //   Graphs ({ graph }) are movable by themselves: you can drag the circles.

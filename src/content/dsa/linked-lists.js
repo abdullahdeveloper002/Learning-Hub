@@ -61,6 +61,19 @@ console.log(third.next);`,
       ],
     },
 
+    {
+      steps: {
+        frames: [
+          { cells: [7, 10, 11, "null"], labels: { head: 0 }, note: "A list of 7, 10 and 11. The variable head points to the first node." },
+          { cells: [7, 10, 11, "null"], mark: [7], labels: { "head/p": 0 }, note: "To read the list, put a pointer p on the head. Read 7." },
+          { cells: [7, 10, 11, "null"], mark: [10], labels: { head: 0, p: 1 }, note: "Follow next. p moves to 10. Read 10." },
+          { cells: [7, 10, 11, "null"], mark: [11], labels: { head: 0, p: 2 }, note: "Follow next again. p is on 11. Read 11." },
+          { cells: [7, 10, 11, "null"], mark: ["null"], labels: { head: 0, p: 3 }, note: "11 points to null. This is the end, so stop." },
+          { cells: [5, 7, 10, 11, "null"], mark: [5], labels: { head: 0 }, note: "Add 5 at the front: the new node points to the old head, then head moves to it." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `let head = null;
 

@@ -38,6 +38,27 @@ const lesson = {
     "`accent-color` colours checkboxes and radio buttons without rebuilding them.",
     { code: "input[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  accent-color: #2f6b4f;\n}" },
 
+    "A button is a box with a little padding, a border, round corners and a colour. Change the numbers and see how the look changes.",
+    {
+      live: {
+        label: "A button-like box with padding and round corners",
+        parent: "display:flex; justify-content:center; padding:16px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          [
+            "Save",
+            "padding:{py}px {px}px; border-radius:{radius}px; border:2px solid var(--brand); background:var(--brand); color:var(--brand-contrast); font-family:inherit; font-size:{size}px; font-weight:600",
+          ],
+        ],
+        controls: [
+          { key: "py", label: "padding top and bottom", min: 4, max: 24, step: 2, value: 10, unit: "px" },
+          { key: "px", label: "padding left and right", min: 8, max: 48, step: 2, value: 20, unit: "px" },
+          { key: "radius", label: "border-radius", min: 0, max: 30, step: 2, value: 6, unit: "px" },
+          { key: "size", label: "font-size", min: 12, max: 24, step: 1, value: 16, unit: "px" },
+        ],
+        code: ".button {\n  padding: {py}px {px}px;\n  border-radius: {radius}px;\n  font-size: {size}px;\n}",
+      },
+    },
+
     { heading: "Useful properties" },
     { table: [
         ["Property", "What it does"],

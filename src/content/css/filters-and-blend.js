@@ -37,6 +37,26 @@ const lesson = {
     ] },
     "You can list several filters in one line. They run from left to right.",
 
+    "These three boxes have a filter on the box around them. Slide the values and see how the filter changes everything inside.",
+    {
+      live: {
+        label: "Three coloured boxes with filters",
+        parent: "display:flex; gap:8px; justify-content:center; padding:12px; background:var(--surface); border-radius:6px; filter:blur({blur}px) grayscale({gray}%) hue-rotate({hue}deg) brightness({bright}%)",
+        items: [
+          ["A", "background:var(--chart-1); color:#fff; border-color:transparent; width:70px; height:60px"],
+          ["B", "background:var(--chart-2); color:#fff; border-color:transparent; width:70px; height:60px"],
+          ["C", "background:var(--chart-3); color:#fff; border-color:transparent; width:70px; height:60px"],
+        ],
+        controls: [
+          { key: "blur", label: "blur", min: 0, max: 10, step: 1, value: 0, unit: "px" },
+          { key: "gray", label: "grayscale", min: 0, max: 100, step: 5, value: 0, unit: "%" },
+          { key: "hue", label: "hue-rotate", min: 0, max: 360, step: 15, value: 0, unit: "deg" },
+          { key: "bright", label: "brightness", min: 50, max: 150, step: 5, value: 100, unit: "%" },
+        ],
+        code: ".boxes {\n  filter: blur({blur}px) grayscale({gray}%)\n          hue-rotate({hue}deg) brightness({bright}%);\n}",
+      },
+    },
+
     { heading: "When to use them" },
     { list: [
         "To make a picture grey until the mouse is over it.",

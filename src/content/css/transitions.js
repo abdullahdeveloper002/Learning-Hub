@@ -40,6 +40,25 @@ const lesson = {
     "The tooltip fades in after a short delay. The second time value is the delay.",
     { code: ".tip { opacity: 0; transition: opacity 0.2s linear 0.4s; }\n.help:hover .tip { opacity: 1; }" },
 
+    "Change the width below. The box does not jump: it slides to the new size over the time you choose, in the way you choose.",
+    {
+      live: {
+        label: "A box that slides to a new width",
+        parent: "background:var(--surface); border-radius:6px; padding:6px",
+        items: [["box", "width:{w}px; height:50px; transition:width {dur}ms {ease}"]],
+        controls: [
+          { key: "w", label: "width (px)", options: ["80", "240", "160"] },
+          { key: "dur", label: "duration", min: 100, max: 2000, step: 100, value: 600, unit: "ms" },
+          {
+            key: "ease",
+            label: "timing function",
+            options: ["ease", "linear", "ease-in", "ease-out", "ease-in-out"],
+          },
+        ],
+        code: ".box {\n  width: {w}px;\n  transition: width {dur}ms {ease};\n}",
+      },
+    },
+
     { heading: "Properties and values" },
     { table: [
         ["Property", "Values", "What it does"],

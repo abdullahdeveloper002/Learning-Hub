@@ -20,6 +20,20 @@ const lesson = {
       caption: "Most tests have three steps: arrange, act, assert",
     },
 
+    "Watch a test pass, and then catch a bug.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["Arrange", "Act", "Assert", "PASS"], mark: ["Arrange"], note: "Arrange: prepare the input. For `add`, the input is 2 and 3." },
+          { cells: ["Arrange", "Act", "Assert", "PASS"], mark: ["Act"], done: ["Arrange"], note: "Act: call the code. `add(2, 3)` returns 5." },
+          { cells: ["Arrange", "Act", "Assert", "PASS"], mark: ["Assert"], done: ["Arrange", "Act"], note: "Assert: compare the result with what you expect. 5 is what we expected." },
+          { cells: ["Arrange", "Act", "Assert", "PASS"], mark: ["PASS"], done: ["Arrange", "Act", "Assert"], note: "They match, so the test passes." },
+          { cells: ["Arrange", "Act", "Assert", "FAIL"], mark: ["Act"], done: ["Arrange"], note: "Now someone breaks `add` by mistake, and `add(2, 3)` returns 4. The test runs again." },
+          { cells: ["Arrange", "Act", "Assert", "FAIL"], mark: ["FAIL"], done: ["Arrange", "Act", "Assert"], note: "The assert compares 4 with the expected 5. They are different, so the test fails and shows you the bug at once." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "test(\"name of the test\", () => {\n  const result = add(2, 3);\n  expect(result).toBe(5);\n});" },
     {

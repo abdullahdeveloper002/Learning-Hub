@@ -18,6 +18,20 @@ const lesson = {
       ],
     },
 
+    "Watch the three steps of using a file, and then the shortcut with `with`.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["open", "read", "close"], note: "Working with a file has three steps: open it, use it, close it." },
+          { cells: ["open", "read", "close"], mark: ["open"], note: "`f = open(\"notes.txt\")` asks the computer to open the file." },
+          { cells: ["open", "read", "close"], done: ["open"], mark: ["read"], note: "`text = f.read()` reads the text that is in the file." },
+          { cells: ["open", "read", "close"], done: ["open", "read"], mark: ["close"], note: "`f.close()` lets the file go. If you forget, some data may not be saved." },
+          { cells: ["with open", "use the file", "closes by itself"], mark: ["closes by itself"], note: "`with open(...) as f:` does all three for you. The file closes by itself when the block ends." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "with open(path, mode, encoding=\"utf-8\") as file:\n    file.read()\n    file.write(text)" },
     {

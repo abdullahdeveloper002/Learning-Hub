@@ -28,6 +28,17 @@ const lesson = {
     ] },
     "A common approach is mobile first: write the phone layout, then add rules for wider screens with `min-width`.",
 
+    "Make the screen narrower with the slider. The boxes use `auto-fit` and `minmax`, so they move to fewer columns by themselves, with no media query.",
+    {
+      live: {
+        label: "Boxes that change their number of columns as the screen gets narrower",
+        parent: "width:{w}%; display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:8px; background:var(--surface); border-radius:6px; padding:6px",
+        items: ["1", "2", "3", "4"],
+        controls: [{ key: "w", label: "screen width", min: 30, max: 100, step: 5, value: 100, unit: "%" }],
+        code: ".grid {\n  width: {w}%;\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));\n}",
+      },
+    },
+
     { heading: "Examples" },
     "The two parts are stacked on a phone. From 700px wide they sit side by side.",
     { code: ".layout { display: grid; gap: 16px; }\n\n@media (min-width: 700px) {\n  .layout { grid-template-columns: 200px 1fr; }\n}" },

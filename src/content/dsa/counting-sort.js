@@ -23,6 +23,24 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        lanes: ["List", "Counts", "Sorted"],
+        frames: [
+          { lanes: [["3", "1", "2", "3", "1", "3"], ["1:0", "2:0", "3:0"], []], note: "The list is on the left. Each value 1, 2 and 3 has a count of 0. Counts are shown as value:count." },
+          { lanes: [["1", "2", "3", "1", "3"], ["1:0", "2:0", "3:1"], []], mark: ["3:1"], note: "Take 3 off the list. Add 1 to the count of 3. It is now 1." },
+          { lanes: [["2", "3", "1", "3"], ["1:1", "2:0", "3:1"], []], mark: ["1:1"], note: "Take 1 off the list. Add 1 to the count of 1. It is now 1." },
+          { lanes: [["3", "1", "3"], ["1:1", "2:1", "3:1"], []], mark: ["2:1"], note: "Take 2 off the list. Add 1 to the count of 2. It is now 1." },
+          { lanes: [["1", "3"], ["1:1", "2:1", "3:2"], []], mark: ["3:2"], note: "Take 3 off the list. Add 1 to the count of 3. It is now 2." },
+          { lanes: [["3"], ["1:2", "2:1", "3:2"], []], mark: ["1:2"], note: "Take 1 off the list. Add 1 to the count of 1. It is now 2." },
+          { lanes: [[], ["1:2", "2:1", "3:3"], []], mark: ["3:3"], note: "Take 3 off the list. Add 1 to the count of 3. It is now 3." },
+          { lanes: [[], ["1:2", "2:1", "3:3"], ["1", "1"]], mark: ["1:2"], note: "Write 1 out 2 times, because its count is 2." },
+          { lanes: [[], ["1:2", "2:1", "3:3"], ["1", "1", "2"]], mark: ["2:1"], note: "Write 2 out 1 time, because its count is 1." },
+          { lanes: [[], ["1:2", "2:1", "3:3"], ["1", "1", "2", "3", "3", "3"]], mark: ["3:3"], note: "Write 3 out 3 times, because its count is 3." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `const min = Math.min(...list);
 const max = Math.max(...list);

@@ -20,6 +20,18 @@ const lesson = {
 
     "Git is often used together with GitHub, a website where you keep a copy of your project online, share it and work on it with other people. You will meet GitHub in its own lesson.",
 
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["C1"], mark: ["C1"], labels: { HEAD: 0 }, note: "You make your first commit, C1. HEAD is a label that shows where you are now." },
+          { cells: ["C1", "C2"], mark: ["C2"], labels: { HEAD: 1 }, note: "You save again. A new commit, C2, is added on the right, and HEAD moves to it." },
+          { cells: ["C1", "C2", "C3"], mark: ["C3"], labels: { HEAD: 2 }, note: "A third commit. The newest commit is always on the end of the timeline." },
+          { cells: ["C1", "C2", "C3"], mark: ["C1"], labels: { HEAD: 2 }, note: "You can look at any earlier commit, such as C1. Nothing is lost, because the timeline keeps every point." },
+        ],
+      },
+    },
+
     { heading: "Why use Git" },
     {
       list: [

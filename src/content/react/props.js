@@ -18,6 +18,20 @@ const lesson = {
       caption: "Data flows one way: from the parent down to the child."
     },
 
+    {
+      steps: {
+        lanes: ["Parent", "props", "Child"],
+        frames: [
+          { lanes: [["name = Ana"], [], []], note: "The parent has a value: name = Ana." },
+          { lanes: [["name = Ana"], ["name: Ana"], []], mark: ["name: Ana"], note: "The parent writes the child with name=\"Ana\". React puts it in the props object." },
+          { lanes: [["name = Ana"], ["name: Ana"], ["Hello, Ana"]], mark: ["Hello, Ana"], note: "The child reads props.name and shows Hello, Ana. It only reads. It does not change props." },
+          { lanes: [["name = Bo"], ["name: Ana"], ["Hello, Ana"]], mark: ["name = Bo"], note: "The parent's value changes to Bo." },
+          { lanes: [["name = Bo"], ["name: Bo"], ["Hello, Ana"]], mark: ["name: Bo"], note: "React renders the parent again and passes new props to the child." },
+          { lanes: [["name = Bo"], ["name: Bo"], ["Hello, Bo"]], mark: ["Hello, Bo"], note: "The child shows Hello, Bo. Data always flows down, from parent to child." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "function Child({ name, age = 18 }) {\n  return <p>{name} is {age}</p>;\n}\n\n<Child name=\"Abdullah\" age={30} />" },
     {

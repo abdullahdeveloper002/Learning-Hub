@@ -9,6 +9,18 @@ const lesson = {
     "When something goes wrong, JavaScript throws an error. `try` and `catch` let the program carry on.",
     "Use `throw` to report your own problem. An error that nothing catches stops the script that is running.",
 
+    "Watch the order when `JSON.parse(\"oops\")` throws inside `try`.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["try", "catch", "finally", "after"], mark: ["try"], note: "The `try` block starts. `JSON.parse(\"oops\")` throws an error right away." },
+          { cells: ["try", "catch", "finally", "after"], mark: ["catch"], done: ["try"], note: "The rest of the `try` block is skipped, so \"fine\" is never printed. JavaScript jumps to `catch`, which prints \"caught\"." },
+          { cells: ["try", "catch", "finally", "after"], mark: ["finally"], done: ["try", "catch"], note: "`finally` always runs, with or without an error. It prints \"cleanup\"." },
+          { cells: ["try", "catch", "finally", "after"], mark: ["after"], done: ["try", "catch", "finally"], note: "The program carries on after the `try` statement and prints \"after\". The error did not stop it." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "try {\n  // code that might fail\n} catch (error) {\n  // runs if something was thrown\n} finally {\n  // runs in both cases\n}\n\nthrow new Error(\"message\");" },
     {

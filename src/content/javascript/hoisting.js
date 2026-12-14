@@ -9,6 +9,18 @@ const lesson = {
     "Before the code runs, JavaScript reads through it and notes every function and variable declaration. So the engine already knows a name, even on lines above its declaration.",
     "People often say declarations are moved to the top. Nothing really moves. What you can do with a name early depends on how you declared it.",
 
+    "Watch what JavaScript knows before the first line runs.",
+    {
+      steps: {
+        lanes: ["Known before any line runs", "Output"],
+        frames: [
+          { lanes: [["function greet", "var a: undefined", "let b: locked"], []], note: "Before a single line runs, JavaScript reads the whole scope. It stores `greet` with its code, gives `var a` the value `undefined`, and knows `let b` exists but keeps it locked." },
+          { lanes: [["function greet", "var a: undefined", "let b: locked"], ["hi"]], mark: ["function greet", "hi"], note: "`greet()` works on line 1, because the function was stored first. It prints hi." },
+          { lanes: [["function greet", "var a: undefined", "let b: locked"], ["hi", "undefined"]], mark: ["var a: undefined", "undefined"], note: "`console.log(a)` prints `undefined`. The name `a` exists, but it has no value yet." },
+          { lanes: [["function greet", "var a: undefined", "let b: locked"], ["hi", "undefined", "ReferenceError"]], mark: ["let b: locked", "ReferenceError"], note: "`console.log(b)` throws a ReferenceError. A `let` name cannot be used before its own line has run." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "greet();               // works\nfunction greet() {}\n\nconsole.log(a);        // undefined\nvar a = 1;\n\nconsole.log(b);        // ReferenceError\nlet b = 2;" },
     {

@@ -35,6 +35,41 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        lanes: ["Stack (nodes to come back to)", "Visited, in order"],
+        stack: [0],
+        frames: [
+          { lanes: [[], []], note: "In-order means left, node, right. The stack holds nodes we have to come back to." },
+          { lanes: [["8"], []], mark: [8], note: "Go left from the top. Put 8 on the stack to come back to it." },
+          { lanes: [["8", "3"], []], mark: [3], note: "Go left from the top. Put 3 on the stack to come back to it." },
+          { lanes: [["8", "3", "1"], []], mark: [1], note: "Go left from the top. Put 1 on the stack to come back to it." },
+          { lanes: [["8", "3"], ["1"]], mark: [1], note: "Nothing is left of 1. Take it off the stack and visit it." },
+          { lanes: [["8"], ["1", "3"]], mark: [3], note: "Nothing is left of 3. Take it off the stack and visit it." },
+          { lanes: [["8", "6"], ["1", "3"]], mark: [6], note: "After 3, go to its right child, 6. Put 6 on the stack." },
+          { lanes: [["8"], ["1", "3", "6"]], mark: [6], note: "Nothing is left of 6. Take it off the stack and visit it." },
+          { lanes: [[], ["1", "3", "6", "8"]], mark: [8], note: "Nothing is left of 8. Take it off the stack and visit it." },
+          { lanes: [["10"], ["1", "3", "6", "8"]], mark: [10], note: "After 8, go to its right child, 10. Put 10 on the stack." },
+          { lanes: [[], ["1", "3", "6", "8", "10"]], mark: [10], note: "Nothing is left of 10. Take it off the stack and visit it." },
+        ],
+      },
+    },
+
+    "For level order, a queue does the same job. A node is visited, and its children wait at the back of the line.",
+    {
+      steps: {
+        lanes: ["Queue", "Visited, in order"],
+        frames: [
+          { lanes: [[8], []], mark: [8], note: "Level order uses a queue. Start with the top node, 8, in the queue." },
+          { lanes: [[3, 10], [8]], mark: [8], note: "Take 8 out and visit it. Add its children 3 and 10 to the back of the queue." },
+          { lanes: [[10, 1, 6], [8, 3]], mark: [3], note: "Take 3 out and visit it. Add its children 1 and 6 to the back of the queue." },
+          { lanes: [[1, 6], [8, 3, 10]], mark: [10], note: "Take 10 out and visit it. It has no children, so nothing is added." },
+          { lanes: [[6], [8, 3, 10, 1]], mark: [1], note: "Take 1 out and visit it. It has no children, so nothing is added." },
+          { lanes: [[], [8, 3, 10, 1, 6]], mark: [6], note: "Take 6 out and visit it. It has no children, so nothing is added." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `function visit(node) {
   if (!node) return;

@@ -17,6 +17,18 @@ const lesson = {
       caption: "A `Set` is a collection of values. A `Map` is a collection of pairs.",
     },
 
+    "Watch a `Set` keep only different values.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: [1, 2, 3], note: "`const set = new Set([1, 2, 3])` holds three values." },
+          { cells: [1, 2, 3, 4], mark: [4], note: "`set.add(4)` adds a new value." },
+          { cells: [1, 2, 3, 4], mark: [2], note: "`set.add(2)` does nothing. 2 is already in the set, and a set never holds the same value twice." },
+          { cells: [2, 3, 4], note: "`set.delete(1)` removes the value 1." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "const set = new Set(array);\nset.add(value);\n\nconst map = new Map([[key, value]]);\nmap.set(key, value);\nmap.get(key);" },
     {

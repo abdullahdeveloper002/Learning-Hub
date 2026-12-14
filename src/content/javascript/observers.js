@@ -31,6 +31,17 @@ const lesson = {
       caption: "Three observers, three kinds of change",
     },
 
+    "Watch an `IntersectionObserver` call your function as a box scrolls in and out.",
+    {
+      steps: {
+        lanes: ["On screen", "Callback"],
+        frames: [
+          { lanes: [[], []], note: "`observer.observe(box)` starts watching. The box is still below the screen, so nothing happens." },
+          { lanes: [["box"], ["in view"]], mark: ["box", "in view"], note: "You scroll down and the box comes into view. The browser calls your callback with `isIntersecting: true`." },
+          { lanes: [[], ["in view", "out of view"]], mark: ["out of view"], note: "You scroll past it. The browser calls your callback again with `isIntersecting: false`. You did not need a timer to check." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "const observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    // entry.isIntersecting\n  }\n}, options);\n\nobserver.observe(element);\nobserver.unobserve(element);\nobserver.disconnect();" },
     {

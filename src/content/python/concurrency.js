@@ -43,6 +43,22 @@ const lesson = {
     },
     "Python has a rule called the GIL. In a normal Python program only one thread runs Python code at any moment. Threads still help with waiting, because a waiting thread lets the others run. For heavy calculating, use processes, which each have their own Python.",
 
+    "Watch two async jobs share one thread. Job A waits 2 seconds, job B waits 1 second.",
+    {
+      steps: {
+        lanes: ["Running", "Waiting", "Console"],
+        frames: [
+          { lanes: [[], [], []], note: "`asyncio.gather(job_a(), job_b())` starts both jobs." },
+          { lanes: [["A"], [], ["A start"]], mark: ["A"], note: "Job A runs first and prints `A start`." },
+          { lanes: [["B"], ["A"], ["A start", "B start"]], mark: ["B"], note: "A reaches `await asyncio.sleep(2)`, so it steps aside and waits. Now B runs and prints `B start`." },
+          { lanes: [[], ["A", "B"], ["A start", "B start"]], note: "B awaits a 1-second sleep too. Both jobs are waiting, so nothing is running." },
+          { lanes: [["B"], ["A"], ["A start", "B start", "B done"]], mark: ["B"], note: "After 1 second B wakes up and prints `B done`." },
+          { lanes: [["A"], [], ["A start", "B start", "B done", "A done"]], mark: ["A"], note: "After 2 seconds A wakes up and prints `A done`." },
+          { lanes: [[], [], ["A start", "B start", "B done", "A done"]], note: "The whole thing took about 2 seconds, not 3, because the waiting overlapped." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor\n\nwith ThreadPoolExecutor() as pool:\n    results = list(pool.map(function, items))\n\nimport asyncio\n\nasync def job():\n    await asyncio.sleep(1)\n\nasync def main():\n    await asyncio.gather(job(), job())\n\nasyncio.run(main())" },
     {

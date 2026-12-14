@@ -67,6 +67,31 @@ const lesson = {
     "The `font` shorthand writes weight, size, line height and family in one line. Size and family are required.",
     { code: ".intro {\n  font: 700 1.25rem/1.4 Georgia, serif;\n}" },
 
+    "Pick a font family and change the other font properties. Every browser has its own font for `serif`, `sans-serif` and `monospace`, so your screen may look a little different from someone else's.",
+    {
+      live: {
+        label: "A sentence in a font you can change",
+        parent: "font-family:{family}; font-size:{size}px; font-weight:{weight}; font-style:{style}; color:var(--foreground); padding:12px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          [
+            "The quick brown fox jumps over the lazy dog.",
+            "display:block; border:none; background:transparent; color:inherit; font-family:inherit; font-size:inherit; min-height:0; padding:0; place-items:normal; text-align:inherit",
+          ],
+        ],
+        controls: [
+          {
+            key: "family",
+            label: "font-family",
+            options: ["serif", "sans-serif", "monospace", "cursive", "system-ui"],
+          },
+          { key: "size", label: "font-size", min: 12, max: 40, step: 1, value: 22, unit: "px" },
+          { key: "weight", label: "font-weight", options: ["400", "700"] },
+          { key: "style", label: "font-style", options: ["normal", "italic"] },
+        ],
+        code: "p {\n  font-family: {family};\n  font-size: {size}px;\n  font-weight: {weight};\n  font-style: {style};\n}",
+      },
+    },
+
     { heading: "Font properties" },
     { table: [
         ["Property", "What it sets", "Common values"],

@@ -30,6 +30,26 @@ const lesson = {
         "`clamp()` for text and spacing that grow with the screen, inside safe limits.",
     ] },
 
+    "`clamp()` keeps a value between a smallest and a largest size. Here the middle value stands for a size that would change with the window, such as `4vw`. Slide it and see that the text never goes outside the two limits.",
+    {
+      live: {
+        label: "Text whose size is kept between a smallest and a largest value",
+        parent: "padding:12px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          [
+            "Hello",
+            "font-size:clamp({min}px, {pref}px, {max}px); font-weight:600; border:none; background:transparent; color:var(--foreground); font-family:inherit; min-height:0; padding:0",
+          ],
+        ],
+        controls: [
+          { key: "min", label: "smallest", min: 12, max: 32, step: 2, value: 16, unit: "px" },
+          { key: "pref", label: "preferred", min: 8, max: 60, step: 2, value: 40, unit: "px" },
+          { key: "max", label: "largest", min: 20, max: 64, step: 2, value: 32, unit: "px" },
+        ],
+        code: "h1 {\n  font-size: clamp({min}px, {pref}px, {max}px);\n}",
+      },
+    },
+
     { heading: "Examples" },
     "`calc()` can mix units. Remember to put spaces around `+` and `-`.",
     { code: ".sidebar {\n  width: calc(100% - 280px);\n  height: calc(100vh - 64px);\n}" },

@@ -18,6 +18,19 @@ const lesson = {
       caption: "`dumps` turns Python data into text. `loads` turns the text back into Python data.",
     },
 
+    "Watch Python data become JSON text and come back.",
+    {
+      steps: {
+        lanes: ["Python", "JSON text"],
+        frames: [
+          { lanes: [["True", "None", "'Mia'"], []], note: "A Python dictionary with the values `True`, `None` and `'Mia'`." },
+          { lanes: [["True", "None", "'Mia'"], ["true", "null", "\"Mia\""]], mark: ["true", "null", "\"Mia\""], note: "`json.dumps(data)` makes JSON text. `True` becomes `true`, `None` becomes `null`, and text uses double quotes." },
+          { lanes: [[], ["true", "null", "\"Mia\""]], note: "Imagine only the text is left, for example read from a file." },
+          { lanes: [["True", "None", "'Mia'"], ["true", "null", "\"Mia\""]], mark: ["True", "None", "'Mia'"], note: "`json.loads(text)` goes the other way and gives back `True`, `None` and `'Mia'`." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "import json\n\ntext = json.dumps(data, indent=2)\ndata = json.loads(text)" },
     {

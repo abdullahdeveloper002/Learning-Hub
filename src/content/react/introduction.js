@@ -24,6 +24,20 @@ const lesson = {
       caption: "With React you describe the result. React does the page updates for you."
     },
 
+    {
+      steps: {
+        lanes: ["Your data", "What you describe", "The page"],
+        frames: [
+          { lanes: [["count = 5"], [], []], note: "You have some data: count = 5. Nothing is on the page yet." },
+          { lanes: [["count = 5"], ["Count is 5"], []], mark: ["Count is 5"], note: "You describe the screen for that data: Count is 5. You do not touch the page." },
+          { lanes: [["count = 5"], ["Count is 5"], ["Count is 5"]], mark: ["Count is 5"], note: "React draws what you described on the page." },
+          { lanes: [["count = 6"], ["Count is 5"], ["Count is 5"]], mark: ["count = 6"], note: "The data changes: count = 6." },
+          { lanes: [["count = 6"], ["Count is 6"], ["Count is 5"]], mark: ["Count is 6"], note: "You describe the screen again for the new data. React compares it with the last description." },
+          { lanes: [["count = 6"], ["Count is 6"], ["Count is 6"]], mark: ["Count is 6"], note: "React changes only the part that is different on the page." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "import { createRoot } from \"react-dom/client\";\n\nfunction App() {\n  return <h1>Hello</h1>;\n}\n\ncreateRoot(document.getElementById(\"root\")).render(<App />);" },
     {

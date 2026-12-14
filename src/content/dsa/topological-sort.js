@@ -33,6 +33,20 @@ const lesson = {
     { cells: [0, 1, 1, 2, 1], under: ["A", "B", "C", "D", "E"], labels: { 0: "start" }, mark: [0], caption: "The in-degrees at the start. Only A has none, so A goes first." },
     "The second way uses depth-first search. Visit every node. When all of a node's neighbours are finished, add the node to a list. At the end, reverse the list.",
 
+    {
+      steps: {
+        lanes: ["Queue", "Answer"],
+        frames: [
+          { lanes: [["A"], []], mark: ["A"], note: "Only A has in-degree 0 (no arrows point into it), so only A is in the queue." },
+          { lanes: [["B", "C"], ["A"]], mark: ["A"], note: "Take A from the queue and add it to the answer. B and C now have in-degree 0, so they join the queue." },
+          { lanes: [["C"], ["A", "B"]], mark: ["B"], note: "Take B from the queue and add it to the answer. Its neighbour still waits for another arrow." },
+          { lanes: [["D"], ["A", "B", "C"]], mark: ["C"], note: "Take C from the queue and add it to the answer. D now has in-degree 0, so it joins the queue." },
+          { lanes: [["E"], ["A", "B", "C", "D"]], mark: ["D"], note: "Take D from the queue and add it to the answer. E now has in-degree 0, so it joins the queue." },
+          { lanes: [[], ["A", "B", "C", "D", "E"]], mark: ["E"], note: "Take E from the queue and add it to the answer. It has no neighbours." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `const indegree = {};
 for (const name in graph) indegree[name] = 0;

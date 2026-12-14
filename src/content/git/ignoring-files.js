@@ -8,6 +8,17 @@ const lesson = {
     { definition: "A `.gitignore` file is a plain text file that lists the files and folders Git should leave alone. Git will not show them in `git status` and will not add them to a commit." },
     "Not everything in a project folder belongs in its history. Some files are private, some are made by a tool and can be built again, and some are just noise from your computer. Telling Git to ignore them keeps the history small, clean and safe.",
 
+    {
+      steps: {
+        lanes: ["Project folder", "Git tracks", "Git ignores"],
+        frames: [
+          { lanes: [["app.js", "notes.txt", ".env", "node_modules"], [], []], note: "A project has your code, private settings (.env) and a big folder made by a tool (node_modules)." },
+          { lanes: [["app.js", "notes.txt", ".env", "node_modules", ".gitignore"], [], []], mark: [".gitignore"], note: "You create a .gitignore file and list what Git should leave alone: .env and node_modules/." },
+          { lanes: [[], ["app.js", "notes.txt", ".gitignore"], [".env", "node_modules"]], mark: [".env", "node_modules"], note: "Git still tracks the rest. It skips the ignored files. They do not show in git status, and git add . will not add them." },
+        ],
+      },
+    },
+
     { heading: "What should not be tracked" },
     {
       table: [

@@ -47,6 +47,18 @@ const lesson = {
       caption: "Moving state down is often the best fix, and it needs no special hook."
     },
 
+    {
+      steps: {
+        lanes: ["Renders again", "Stays as it was"],
+        frames: [
+          { lanes: [[], ["App", "Header", "List", "Search"]], note: "Four components. Search has a text box, and the text is kept in state." },
+          { lanes: [["App", "Header", "List", "Search"], []], mark: ["App"], note: "The state lives high up, in App. You type a letter. App renders again, and so do all of its children, even Header and List." },
+          { lanes: [[], ["App", "Header", "List", "Search"]], note: "Now move the state down into Search, the only component that uses it." },
+          { lanes: [["Search"], ["App", "Header", "List"]], mark: ["Search"], note: "You type a letter. Only Search renders again. The rest do no work." },
+        ],
+      },
+    },
+
     { heading: "Fix 2: do less work in a render" },
     {
       list: [

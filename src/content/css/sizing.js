@@ -16,6 +16,21 @@ const lesson = {
     },
     "When content does not fit, `overflow` decides what happens: `visible`, `hidden` or `auto` (adds a scrollbar).",
 
+    "Try it. The box wants to be a share of the width, but `min-width` and `max-width` keep it inside limits. If the two limits disagree, `min-width` wins.",
+    {
+      live: {
+        label: "A box with a width and two limits",
+        parent: "background:var(--surface); border-radius:6px; padding:6px",
+        items: [["box", "width:{w}%; min-width:{minw}px; max-width:{maxw}px; height:48px"]],
+        controls: [
+          { key: "w", label: "width", min: 10, max: 100, step: 5, value: 80, unit: "%" },
+          { key: "minw", label: "min-width", min: 0, max: 300, step: 10, value: 120, unit: "px" },
+          { key: "maxw", label: "max-width", min: 100, max: 600, step: 10, value: 320, unit: "px" },
+        ],
+        code: ".box {\n  width: {w}%;\n  min-width: {minw}px;\n  max-width: {maxw}px;\n}",
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "selector {\n  width: size;\n  max-width: size;\n  min-height: size;\n  overflow: value;\n}" },
     { table: [

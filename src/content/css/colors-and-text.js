@@ -35,6 +35,26 @@ const lesson = {
     "You may also see `rgba()` and `hsla()`. The `a` stands for alpha, which means how solid the colour is: `0` is invisible and `1` is solid. Today `rgb()` and `hsl()` accept the alpha value too, so `rgba(0, 0, 0, 0.5)` and `rgb(0 0 0 / 0.5)` are the same colour.",
     { cells: ["#", "ff", "71", "80"], under: ["", "red", "green", "blue"], caption: "The hex code #ff7180 has two characters for each of red, green and blue." },
 
+    "`hsl()` is easy to play with. Hue is the colour on a wheel, saturation is how strong it is, and lightness goes from black to white.",
+    {
+      live: {
+        label: "A box coloured with hsl()",
+        parent: "display:flex; justify-content:center; padding:12px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          [
+            "hsl",
+            "width:140px; height:70px; background:hsl({h} {s}% {l}%); border-color:var(--border-strong); color:#fff; text-shadow:0 0 3px rgba(0,0,0,0.6)",
+          ],
+        ],
+        controls: [
+          { key: "h", label: "hue", min: 0, max: 360, step: 5, value: 150, unit: "°" },
+          { key: "s", label: "saturation", min: 0, max: 100, step: 5, value: 45, unit: "%" },
+          { key: "l", label: "lightness", min: 0, max: 100, step: 5, value: 45, unit: "%" },
+        ],
+        code: ".box {\n  background: hsl({h} {s}% {l}%);\n}",
+      },
+    },
+
     { heading: "Examples" },
     "A centred, dark orange heading.",
     { code: "h2 {\n  color: #c2410c;\n  text-align: center;\n}" },
@@ -59,6 +79,28 @@ const lesson = {
         ["`text-transform`", "Changes the letter case", "`uppercase`, `capitalize`"],
         ["`text-shadow`", "A shadow behind letters", "`1px 1px 2px gray`"],
     ] },
+
+    "Now change the text itself. Small changes to the size, the line height and the letter spacing make text much easier or harder to read.",
+    {
+      live: {
+        label: "A paragraph with text properties you can change",
+        parent: "font-size:{size}px; font-weight:{weight}; line-height:{lh}; letter-spacing:{ls}px; text-align:{align}; color:var(--foreground); padding:12px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          [
+            "Good text is easy to read. The size, the space between lines and the space between letters all change how it feels to read.",
+            "display:block; border:none; background:transparent; color:inherit; font-family:inherit; font-size:inherit; min-height:0; padding:0; place-items:normal; text-align:inherit",
+          ],
+        ],
+        controls: [
+          { key: "size", label: "font-size", min: 12, max: 32, step: 1, value: 18, unit: "px" },
+          { key: "weight", label: "font-weight", options: ["400", "500", "600", "700"] },
+          { key: "lh", label: "line-height", min: 1, max: 2.4, step: 0.1, value: 1.5, unit: "" },
+          { key: "ls", label: "letter-spacing", min: -1, max: 6, step: 0.5, value: 0, unit: "px" },
+          { key: "align", label: "text-align", options: ["left", "center", "right", "justify"] },
+        ],
+        code: "p {\n  font-size: {size}px;\n  font-weight: {weight};\n  line-height: {lh};\n  letter-spacing: {ls}px;\n  text-align: {align};\n}",
+      },
+    },
 
     { heading: "Common mistakes" },
     { list: [

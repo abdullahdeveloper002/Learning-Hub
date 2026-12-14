@@ -27,6 +27,20 @@ const lesson = {
       ],
     },
 
+    "Watch objects being made from one class.",
+    {
+      steps: {
+        lanes: ["Class", "Objects"],
+        frames: [
+          { lanes: [["Dog"], []], note: "`class Dog:` is the plan. No dog exists yet." },
+          { lanes: [["Dog"], ["Rex"]], mark: ["Rex"], note: "`d1 = Dog(\"Rex\")` builds an object from the plan." },
+          { lanes: [["Dog"], ["Rex", "Mia"]], mark: ["Mia"], note: "`d2 = Dog(\"Mia\")` builds a second object. Each object keeps its own name." },
+          { lanes: [["Dog"], ["Rex", "Mia"]], mark: ["Rex"], note: "`d1.speak()` runs the method on Rex. Inside it, `self` is Rex." },
+          { lanes: [["Dog"], ["Rex", "Mia"]], mark: ["Mia"], note: "`d2.speak()` uses the same plan, but now `self` is Mia." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "class Name:\n    def __init__(self, value):\n        self.value = value\n\n    def method(self):\n        return self.value\n\nthing = Name(value)" },
     {

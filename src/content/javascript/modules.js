@@ -19,6 +19,18 @@ const lesson = {
       caption: "`main.js` imports from `math.js` and `format.js`. Each arrow points to the file that exports.",
     },
 
+    "Watch what a module shares.",
+    {
+      steps: {
+        lanes: ["math.js", "main.js"],
+        frames: [
+          { lanes: [["add", "secret"], []], note: "`math.js` has two functions: `add` and `secret`. Only the names it exports can be used by others." },
+          { lanes: [["add", "secret"], []], mark: ["add"], note: "`export function add() {}` shares `add`. `secret` has no `export`, so it stays private." },
+          { lanes: [["add", "secret"], ["add"]], mark: ["add"], note: "`import { add } from \"./math.js\"` gives `main.js` the name `add`." },
+          { lanes: [["add", "secret"], ["add"]], mark: ["secret"], note: "`import { secret }` would fail. The module does not export `secret`, so the import is an error." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "// math.js\nexport const name = value;\nexport default mainThing;\n\n// main.js\nimport mainThing, { name } from \"./math.js\";" },
     {

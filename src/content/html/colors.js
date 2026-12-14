@@ -75,6 +75,26 @@ const lesson = {
 </div>`,
     },
 
+    "Mix red, green and blue light with the sliders. At 0, 0, 0 there is no light, so the colour is black. At 255, 255, 255 you get white.",
+    {
+      live: {
+        label: "A box coloured by mixing red, green and blue",
+        parent: "display:flex; justify-content:center; padding:12px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          [
+            "rgb",
+            "width:140px; height:70px; background:rgb({r} {g} {b}); color:#fff; border-color:var(--border-strong); text-shadow:0 0 3px rgba(0,0,0,0.6)",
+          ],
+        ],
+        controls: [
+          { key: "r", label: "red", min: 0, max: 255, step: 1, value: 47, unit: "" },
+          { key: "g", label: "green", min: 0, max: 255, step: 1, value: 107, unit: "" },
+          { key: "b", label: "blue", min: 0, max: 255, step: 1, value: 79, unit: "" },
+        ],
+        code: "<p style=\"color: rgb({r} {g} {b});\">Hello</p>",
+      },
+    },
+
     { heading: "Colour values" },
     {
       table: [

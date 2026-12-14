@@ -20,6 +20,18 @@ const lesson = {
       caption: "After `git reset --hard HEAD~2`, main points at B. C and D are no longer on any branch, but Git still holds them.",
     },
 
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["C1", "C2", "C3"], mark: ["C3"], labels: { HEAD: 2 }, note: "You have three commits. HEAD is on C3." },
+          { cells: ["C1", "C2", "C3"], done: ["C2", "C3"], labels: { HEAD: 0 }, note: "By mistake you run `git reset --hard HEAD~2`. HEAD goes back to C1, and C2 and C3 vanish from git log." },
+          { cells: ["C1", "C2", "C3"], mark: ["C3"], labels: { HEAD: 0, found: 2 }, note: "But Git wrote down every place HEAD has been. `git reflog` still lists C3." },
+          { cells: ["C1", "C2", "C3"], mark: ["C3"], labels: { HEAD: 2 }, note: "`git reset --hard` to that commit brings you back. Nothing was lost." },
+        ],
+      },
+    },
+
     { heading: "Reading the reflog" },
     { syntax: `git reflog` },
     { code: `git reflog`, output: `b2c3d4e HEAD@{0}: reset: moving to HEAD~2

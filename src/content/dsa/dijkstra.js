@@ -32,6 +32,24 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        frames: [
+          { cells: ["A 0", "B ∞", "C ∞", "D ∞"], note: "The start is A, so A is 0 and every other distance is ∞. Each box shows a node and its best distance so far." },
+          { cells: ["A 0", "B ∞", "C ∞", "D ∞"], mark: ["A 0"], done: ["A 0"], note: "The closest unfinished node is A, at 0. It is finished now." },
+          { cells: ["A 0", "B 4", "C ∞", "D ∞"], mark: ["B 4"], done: ["A 0"], note: "From A, the road to B costs 4. 0 + 4 = 4 is less than ∞, so B becomes 4." },
+          { cells: ["A 0", "B 4", "C 1", "D ∞"], mark: ["C 1"], done: ["A 0"], note: "From A, the road to C costs 1. 0 + 1 = 1 is less than ∞, so C becomes 1." },
+          { cells: ["A 0", "B 4", "C 1", "D ∞"], mark: ["C 1"], done: ["A 0", "C 1"], note: "The closest unfinished node is C, at 1. It is finished now." },
+          { cells: ["A 0", "B 3", "C 1", "D ∞"], mark: ["B 3"], done: ["A 0", "C 1"], note: "From C, the road to B costs 2. 1 + 2 = 3 is less than 4, so B becomes 3." },
+          { cells: ["A 0", "B 3", "C 1", "D 6"], mark: ["D 6"], done: ["A 0", "C 1"], note: "From C, the road to D costs 5. 1 + 5 = 6 is less than ∞, so D becomes 6." },
+          { cells: ["A 0", "B 3", "C 1", "D 6"], mark: ["B 3"], done: ["A 0", "C 1", "B 3"], note: "The closest unfinished node is B, at 3. It is finished now." },
+          { cells: ["A 0", "B 3", "C 1", "D 4"], mark: ["D 4"], done: ["A 0", "C 1", "B 3"], note: "From B, the road to D costs 1. 3 + 1 = 4 is less than 6, so D becomes 4." },
+          { cells: ["A 0", "B 3", "C 1", "D 4"], mark: ["D 4"], done: ["A 0", "C 1", "B 3", "D 4"], note: "The closest unfinished node is D, at 4. It is finished now." },
+          { cells: ["A 0", "B 3", "C 1", "D 4"], done: ["A 0", "B 3", "C 1", "D 4"], note: "Every node is finished. The shortest distance from A to D is 4: A, C, B, D." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `// graph: { A: [["B", 4], ["C", 1]], ... }
 const dist = {};

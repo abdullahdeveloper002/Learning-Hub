@@ -26,6 +26,29 @@ const lesson = {
     { cells: ["2px", "solid", "red"], under: ["width", "style", "colour"], caption: "The three parts of border: 2px solid red." },
     "`border-radius` rounds the corners. A bigger value gives a rounder corner.",
     { code: ".box {\n  border: 2px solid red;\n  border-radius: 7px;\n}" },
+    "Move the sliders and watch the box. A negative offset sends the shadow left or up. A negative spread makes the shadow smaller than the box.",
+    {
+      live: {
+        label: "A box with a border, round corners and a shadow",
+        parent: "display:flex; justify-content:center; align-items:center; height:160px; padding:16px; background:var(--muted); border-radius:6px",
+        items: [
+          [
+            "box",
+            "width:120px; height:70px; background:var(--surface); border:{bw}px solid var(--brand); border-radius:{radius}px; box-shadow:{x}px {y}px {blur}px {spread}px rgba(0,0,0,0.35)",
+          ],
+        ],
+        controls: [
+          { key: "bw", label: "border width", min: 0, max: 12, step: 1, value: 3, unit: "px" },
+          { key: "radius", label: "border-radius", min: 0, max: 60, step: 2, value: 8, unit: "px" },
+          { key: "x", label: "shadow x", min: -20, max: 20, step: 1, value: 4, unit: "px" },
+          { key: "y", label: "shadow y", min: -20, max: 20, step: 1, value: 4, unit: "px" },
+          { key: "blur", label: "blur", min: 0, max: 40, step: 1, value: 12, unit: "px" },
+          { key: "spread", label: "spread", min: -10, max: 20, step: 1, value: 0, unit: "px" },
+        ],
+        code: ".box {\n  border: {bw}px solid green;\n  border-radius: {radius}px;\n  box-shadow: {x}px {y}px {blur}px {spread}px rgba(0, 0, 0, 0.35);\n}",
+      },
+    },
+
     { heading: "When to use borders and shadows" },
     { list: [
         "To separate a card or a field from the background.",

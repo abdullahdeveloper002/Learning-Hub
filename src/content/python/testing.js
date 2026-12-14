@@ -15,6 +15,20 @@ const lesson = {
       caption: "Why programmers write tests",
     },
 
+    "Watch a test runner run three tests.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["test_add", "test_sub", "test_div"], note: "A test runner runs each test and reports whether it passed or failed." },
+          { cells: ["test_add", "test_sub", "test_div"], mark: ["test_add"], note: "`test_add` checks that `add(2, 3)` equals 5. It does, so the test passes." },
+          { cells: ["test_add", "test_sub", "test_div"], done: ["test_add"], mark: ["test_sub"], note: "`test_sub` checks that `5 - 2` equals 3. It does, so the test passes." },
+          { cells: ["test_add", "test_sub", "test_div"], done: ["test_add", "test_sub"], mark: ["test_div"], note: "`test_div` checks that `10 / 4` equals 2. But `10 / 4` is 2.5, so the test fails." },
+          { cells: ["test_add", "test_sub", "test_div"], done: ["test_add", "test_sub"], note: "The run ends with `FAILED (failures=1)`. Two passed and one failed, so you know where to look." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "assert condition, \"message\"\n\nimport unittest\n\nclass TestName(unittest.TestCase):\n    def test_something(self):\n        self.assertEqual(function(1), 2)\n\nif __name__ == \"__main__\":\n    unittest.main()" },
     {

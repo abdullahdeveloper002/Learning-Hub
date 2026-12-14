@@ -63,6 +63,34 @@ const lesson = {
       },
     },
 
+    "Change the menus and the sliders. The three boxes have different heights, so you can see what `align-items` does. Try `column` to turn the main axis.",
+    {
+      live: {
+        label: "Three flex items in a flex container",
+        parent: "display:flex; flex-direction:{direction}; justify-content:{justify}; align-items:{align}; gap:{gap}px; height:190px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [["1", "padding:4px 10px"], ["2", "padding:16px 10px"], ["3", "padding:28px 10px"]],
+        controls: [
+          {
+            key: "direction",
+            label: "flex-direction",
+            options: ["row", "row-reverse", "column", "column-reverse"],
+          },
+          {
+            key: "justify",
+            label: "justify-content",
+            options: ["flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"],
+          },
+          {
+            key: "align",
+            label: "align-items",
+            options: ["stretch", "flex-start", "center", "flex-end", "baseline"],
+          },
+          { key: "gap", label: "gap", min: 0, max: 30, step: 2, value: 8, unit: "px" },
+        ],
+        code: ".container {\n  display: flex;\n  flex-direction: {direction};\n  justify-content: {justify};\n  align-items: {align};\n  gap: {gap}px;\n}",
+      },
+    },
+
     { heading: "Item properties" },
     { table: [
         ["Property", "Example", "What it does"],
@@ -81,6 +109,25 @@ const lesson = {
     "`flex-shrink` is the opposite: it says how much an item gives up when there is not enough room, compared with the other items. `0` means the item never shrinks.",
     "`align-self` changes the cross-axis position of one item, so it can differ from what `align-items` set for all of them.",
     { code: ".container { display: flex; align-items: flex-start; height: 150px; }\n.special   { align-self: flex-end; }" },
+    "Now give each box its own `flex-grow`. A box with `2` gets twice the share of the free space that a box with `1` gets. A box with `0` keeps its starting size.",
+    {
+      live: {
+        label: "Three flex items that grow by different amounts",
+        parent: "display:flex; gap:8px; background:var(--surface); border-radius:6px; padding:6px",
+        items: [
+          ["A", "flex-grow:{a}; flex-basis:60px"],
+          ["B", "flex-grow:{b}; flex-basis:60px"],
+          ["C", "flex-grow:{c}; flex-basis:60px"],
+        ],
+        controls: [
+          { key: "a", label: "A flex-grow", min: 0, max: 4, step: 1, value: 1, unit: "" },
+          { key: "b", label: "B flex-grow", min: 0, max: 4, step: 1, value: 1, unit: "" },
+          { key: "c", label: "C flex-grow", min: 0, max: 4, step: 1, value: 2, unit: "" },
+        ],
+        code: ".a { flex-grow: {a}; }\n.b { flex-grow: {b}; }\n.c { flex-grow: {c}; }",
+      },
+    },
+
     { heading: "Common mistakes" },
     { list: [
         "Putting `display: flex` on the items. It goes on their parent.",

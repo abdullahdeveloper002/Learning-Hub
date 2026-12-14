@@ -31,6 +31,39 @@ const lesson = {
       ],
     },
 
+    "Watch what happens when someone sends a form. The browser turns each field that has a `name` into a name and a value, sends them, and shows the answer.",
+    {
+      steps: {
+        lanes: ["Your form", "The request", "The server"],
+        frames: [
+          {
+            lanes: [["name: Sam", "email: sam@mail.com"], [], []],
+            note: "You fill in the form. Every field that has a `name` will be sent.",
+          },
+          {
+            lanes: [["name: Sam", "email: sam@mail.com"], [], []],
+            mark: ["name: Sam", "email: sam@mail.com"],
+            note: "You press the submit button.",
+          },
+          {
+            lanes: [["name: Sam", "email: sam@mail.com"], ["name=Sam", "email=sam@mail.com"], []],
+            mark: ["name=Sam", "email=sam@mail.com"],
+            note: "The browser builds a request from the names and values, and sends it to the address in `action`.",
+          },
+          {
+            lanes: [["name: Sam", "email: sam@mail.com"], [], ["name=Sam", "email=sam@mail.com"]],
+            mark: ["name=Sam", "email=sam@mail.com"],
+            note: "The server reads the values and does its work, for example it saves the person.",
+          },
+          {
+            lanes: [[], [], ["Thanks, Sam!"]],
+            mark: ["Thanks, Sam!"],
+            note: "The server answers with a new page. The browser shows it in place of the form.",
+          },
+        ],
+      },
+    },
+
     { heading: "get or post" },
     {
       table: [

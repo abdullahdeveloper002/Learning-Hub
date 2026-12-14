@@ -21,6 +21,19 @@ const lesson = {
       caption: "`App` provides a value. `Button` reads it with `useContext`. `Layout` and `Sidebar` pass nothing down."
     },
 
+    {
+      steps: {
+        lanes: ["App", "Layout", "Sidebar", "Button"],
+        frames: [
+          { lanes: [["theme = dark"], [], [], []], mark: ["theme = dark"], note: "App provides a value in a Provider: theme = dark." },
+          { lanes: [["theme = dark"], ["(passes nothing)"], ["(passes nothing)"], []], note: "Layout and Sidebar sit in between. They do not need to pass the value as props." },
+          { lanes: [["theme = dark"], ["(passes nothing)"], ["(passes nothing)"], ["theme = dark"]], mark: ["theme = dark"], note: "Button calls useContext and gets the value straight from the nearest Provider." },
+          { lanes: [["theme = light"], ["(passes nothing)"], ["(passes nothing)"], ["theme = dark"]], mark: ["theme = light"], note: "Later, App provides a new value: theme = light." },
+          { lanes: [["theme = light"], ["(passes nothing)"], ["(passes nothing)"], ["theme = light"]], mark: ["theme = light"], note: "Every component that reads this context renders again with the new value." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "const ThemeContext = createContext(\"light\");\n\n<ThemeContext value=\"dark\">\n  <Page />\n</ThemeContext>\n\nconst theme = useContext(ThemeContext);" },
     {

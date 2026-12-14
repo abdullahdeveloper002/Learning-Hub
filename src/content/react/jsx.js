@@ -19,6 +19,17 @@ const lesson = {
       caption: "The browser never sees JSX. A tool turns it into JavaScript first."
     },
 
+    {
+      steps: {
+        lanes: ["You write (JSX)", "React element", "The page"],
+        frames: [
+          { lanes: [["<h1>Hi</h1>"], [], []], mark: ["<h1>Hi</h1>"], note: "You write JSX. It looks like HTML, but it lives inside JavaScript." },
+          { lanes: [["<h1>Hi</h1>"], ["h1 + Hi"], []], mark: ["h1 + Hi"], note: "A build tool turns the JSX into JavaScript. Running it makes a plain object, a React element. It says: an h1 with the text Hi." },
+          { lanes: [["<h1>Hi</h1>"], ["h1 + Hi"], ["<h1>Hi</h1>"]], mark: ["<h1>Hi</h1>"], note: "React reads the element and makes the real h1 on the page. The browser never sees the JSX." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "const element = (\n  <div className=\"box\">\n    <p>{expression}</p>\n  </div>\n);" },
     {

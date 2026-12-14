@@ -8,6 +8,20 @@ const lesson = {
     { definition: "Scope is the part of a program where a name can be used." },
     "A variable made inside a function is local: it only exists inside that function. A variable made outside all functions is global: the whole file can read it.",
 
+    "Watch which names exist while a function runs.",
+    {
+      steps: {
+        lanes: ["Global", "Local to f"],
+        frames: [
+          { lanes: [["x = 10"], []], note: "`x = 10` is made outside every function, so it is global." },
+          { lanes: [["x = 10"], ["y = 5"]], mark: ["y = 5"], note: "Calling `f()` runs `y = 5` inside the function. `y` is local to `f`." },
+          { lanes: [["x = 10"], ["y = 5"]], mark: ["x = 10"], note: "`print(x)` inside `f`: Python looks in the local names first, then the global ones. It finds `x` there and prints 10." },
+          { lanes: [["x = 10"], []], note: "`f()` ends, and its local names disappear." },
+          { lanes: [["x = 10"], []], note: "`print(y)` outside the function fails with `NameError: name 'y' is not defined`." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: "name = value\n\ndef function():\n    global name\n    local_name = value" },
     {

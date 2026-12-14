@@ -17,6 +17,19 @@ const lesson = {
       caption: "`4.6` sits between 4 and 5. `Math.floor` goes down to 4. `Math.round` and `Math.ceil` go to 5.",
     },
 
+    "Watch four ways to turn 4.6 into a whole number.",
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["4", "4.6", "5"], mark: ["4.6"], note: "`x` is 4.6. It sits between 4 and 5." },
+          { cells: ["4", "4.6", "5"], labels: { floor: 0 }, mark: ["4"], note: "`Math.floor(4.6)` goes down to 4." },
+          { cells: ["4", "4.6", "5"], labels: { ceil: 2 }, mark: ["5"], note: "`Math.ceil(4.6)` goes up to 5." },
+          { cells: ["4", "4.6", "5"], labels: { round: 2 }, mark: ["5"], note: "`Math.round(4.6)` goes to the nearest whole number. 4.6 is nearer to 5." },
+          { cells: ["4", "4.6", "5"], labels: { trunc: 0 }, mark: ["4"], note: "`Math.trunc(4.6)` cuts off the decimals and gives 4. For a negative number, `trunc` and `floor` give different answers." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "Math.method(value)\nNumber(text)\nnumber.toFixed(digits)" },
     {

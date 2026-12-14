@@ -24,6 +24,20 @@ const lesson = {
       caption: "A loop asks for an iterator once, then calls `next()` until `done` is true",
     },
 
+    "Watch `for...of` ask an iterator for each value.",
+    {
+      steps: {
+        lanes: ["Loop variable", "next() gives"],
+        frames: [
+          { lanes: [[], []], note: "`for (const x of [10, 20])` first asks the array for an iterator. Then it calls `next()` again and again." },
+          { lanes: [[], ["value 10"]], mark: ["value 10"], note: "The first `next()` gives `{ value: 10, done: false }`." },
+          { lanes: [["x = 10"], ["value 10"]], mark: ["x = 10"], note: "The loop puts 10 in `x` and runs its body." },
+          { lanes: [["x = 10"], ["value 20"]], mark: ["value 20"], note: "The second `next()` gives `{ value: 20, done: false }`." },
+          { lanes: [["x = 20"], ["value 20"]], mark: ["x = 20"], note: "The loop puts 20 in `x` and runs its body." },
+          { lanes: [[], ["done: true"]], mark: ["done: true"], note: "The third `next()` gives `{ value: undefined, done: true }`. The loop ends." },
+        ],
+      },
+    },
     { heading: "Syntax" },
     { syntax: "const iterable = {\n  [Symbol.iterator]() {\n    return {\n      next() {\n        return { value: something, done: false };\n      },\n    };\n  },\n};\n\nfor (const item of iterable) { }" },
     {
