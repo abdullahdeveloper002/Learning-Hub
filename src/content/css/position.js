@@ -49,6 +49,8 @@ const lesson = {
 
     { heading: "Stacking with z-index" },
     "A screen has a width (the x axis) and a height (the y axis). When boxes overlap, there is also a third direction, the z axis, which points out of the screen towards you. `z-index` sets the order along it: the higher number is on top.",
+    "Change the numbers below. If two boxes have the same `z-index`, the one that comes later in the HTML is on top.",
+    { scene: "stacking" },
     "`z-index` works on positioned elements, and on Flexbox and Grid items. On other `static` elements it does nothing.",
     { code: ".back, .front {\n  position: absolute;\n  width: 100px;\n  height: 100px;\n}\n.back {\n  background: gold;\n  z-index: 1;\n}\n.front {\n  top: 30px;\n  left: 30px;\n  background: teal;\n  z-index: 2;\n}" },
     { flow: ["z-index 1: back", "z-index 2: middle", "z-index 3: front"], caption: "A higher z-index is closer to you." },

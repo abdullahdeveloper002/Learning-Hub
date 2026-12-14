@@ -23,6 +23,22 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        frames: [
+          { cells: [4, 2, 5, 1, 3], done: [4], note: "Start. The first item, 4, counts as sorted." },
+          { cells: [2, 4, 5, 1, 3], mark: [2], done: [2, 4], note: "2 is smaller than 4, so it moves one place left. It is now at the start." },
+          { cells: [2, 4, 5, 1, 3], mark: [5], done: [2, 4, 5], note: "5 is not smaller than 4, so it stays where it is." },
+          { cells: [2, 4, 1, 5, 3], mark: [1], done: [2, 4, 1, 5], note: "1 is smaller than 5, so it moves one place left." },
+          { cells: [2, 1, 4, 5, 3], mark: [1], done: [2, 1, 4, 5], note: "1 is smaller than 4, so it moves one place left." },
+          { cells: [1, 2, 4, 5, 3], mark: [1], done: [1, 2, 4, 5], note: "1 is smaller than 2, so it moves one place left. It is now at the start." },
+          { cells: [1, 2, 4, 3, 5], mark: [3], done: [1, 2, 4, 3, 5], note: "3 is smaller than 5, so it moves one place left." },
+          { cells: [1, 2, 3, 4, 5], mark: [3], done: [1, 2, 3, 4, 5], note: "3 is smaller than 4, so it moves one place left. 2 is not bigger, so 3 stops here." },
+          { cells: [1, 2, 3, 4, 5], done: [1, 2, 3, 4, 5], note: "Every item has been placed. The list is sorted." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `for (let i = 1; i < list.length; i++) {
   const current = list[i];

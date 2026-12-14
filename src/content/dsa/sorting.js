@@ -23,6 +23,21 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        frames: [
+          { cells: [4, 2, 3, 1], note: "Bubble sort compares neighbours and swaps them when they are in the wrong order." },
+          { cells: [2, 4, 3, 1], mark: [4, 2], note: "Compare 4 and 2. 4 is bigger, so swap them." },
+          { cells: [2, 3, 4, 1], mark: [4, 3], note: "Compare 4 and 3. 4 is bigger, so swap them." },
+          { cells: [2, 3, 1, 4], mark: [4, 1], done: [4], note: "Compare 4 and 1. 4 is bigger, so swap them. 4 is now in its final place." },
+          { cells: [2, 3, 1, 4], mark: [2, 3], done: [4], note: "Compare 2 and 3. They are in order, so leave them." },
+          { cells: [2, 1, 3, 4], mark: [3, 1], done: [3, 4], note: "Compare 3 and 1. 3 is bigger, so swap them. 3 is now in its final place." },
+          { cells: [1, 2, 3, 4], mark: [2, 1], done: [2, 3, 4], note: "Compare 2 and 1. 2 is bigger, so swap them. 2 is now in its final place." },
+          { cells: [1, 2, 3, 4], done: [1, 2, 3, 4], note: "No more swaps are needed. The list is sorted." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `list.sort((a, b) => a - b);               // numbers, small to large
 list.sort((a, b) => b - a);               // numbers, large to small

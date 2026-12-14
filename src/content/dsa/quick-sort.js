@@ -24,6 +24,19 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        frames: [
+          { cells: [7, 2, 9, 4, 6], mark: [6], note: "Pick the last item, 6, as the pivot. i will mark where the small items end." },
+          { cells: [7, 2, 9, 4, 6], mark: [7, 6], labels: { j: 0 }, note: "j looks at 7. It is not smaller than 6, so leave it." },
+          { cells: [2, 7, 9, 4, 6], mark: [2, 6], labels: { i: 0, j: 1 }, note: "j looks at 2. It is smaller than 6, so it joins the small side. Swap it with 7, at index 0." },
+          { cells: [2, 7, 9, 4, 6], mark: [9, 6], labels: { i: 0, j: 2 }, note: "j looks at 9. It is not smaller than 6, so leave it." },
+          { cells: [2, 4, 9, 7, 6], mark: [4, 6], labels: { i: 1, j: 3 }, note: "j looks at 4. It is smaller than 6, so it joins the small side. Swap it with 7, at index 1." },
+          { cells: [2, 4, 6, 7, 9], done: [6], note: "Swap the pivot with 9, at index 2. 6 is now in its final place: smaller items are on its left, bigger ones on its right. Quick sort now repeats on each side." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `function quickSort(list) {
   if (list.length <= 1) return list;

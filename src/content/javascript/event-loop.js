@@ -64,6 +64,28 @@ queueMicrotask(() => console.log("4 microtask"));
 console.log("2 end");`,
       output: "1 start\n2 end\n3 promise\n4 microtask\n5 timer",
     },
+    "Now watch the same program run, one step at a time. A callback is a function that is saved for later. The queue lanes keep short names: `then` is the promise callback, `qm` is the `queueMicrotask` callback and `time` is the timer callback.",
+    {
+      steps: {
+        lanes: ["Call stack", "Microtask queue", "Task queue", "Console"],
+        stack: [0],
+        frames: [
+          { lanes: [["script"], [], [], []], mark: ["script"], note: "The script starts. It goes on the call stack." },
+          { lanes: [["script"], [], [], ["1"]], mark: ["1"], note: "`console.log(\"1 start\")` runs at once and prints." },
+          { lanes: [["script"], [], ["time"], ["1"]], mark: ["time"], note: "`setTimeout` gives the timer to the browser. When it is done, its callback waits in the task queue." },
+          { lanes: [["script"], ["then"], ["time"], ["1"]], mark: ["then"], note: "`Promise.resolve().then(...)` puts its callback in the microtask queue." },
+          { lanes: [["script"], ["then", "qm"], ["time"], ["1"]], mark: ["qm"], note: "`queueMicrotask` adds another callback to the microtask queue." },
+          { lanes: [["script"], ["then", "qm"], ["time"], ["1", "2"]], mark: ["2"], note: "`console.log(\"2 end\")` prints. That is the last line of the script." },
+          { lanes: [[], ["then", "qm"], ["time"], ["1", "2"]], note: "The script is finished, so the call stack is empty. Now the event loop looks at the queues." },
+          { lanes: [["then"], ["qm"], ["time"], ["1", "2"]], mark: ["then"], note: "Microtasks go first. The first one moves onto the call stack." },
+          { lanes: [[], ["qm"], ["time"], ["1", "2", "3"]], mark: ["3"], note: "It prints `3 promise` and leaves the stack." },
+          { lanes: [["qm"], [], ["time"], ["1", "2", "3"]], mark: ["qm"], note: "The next microtask runs." },
+          { lanes: [[], [], ["time"], ["1", "2", "3", "4"]], mark: ["4"], note: "It prints `4 microtask`. The microtask queue is empty now." },
+          { lanes: [["time"], [], [], ["1", "2", "3", "4"]], mark: ["time"], note: "Only now does the loop take one task: the timer callback." },
+          { lanes: [[], [], [], ["1", "2", "3", "4", "5"]], done: ["1", "2", "3", "4", "5"], note: "It prints `5 timer`. The numbers in the Console lane are the order of the lines: 1, 2, 3, 4, 5." },
+        ],
+      },
+    },
     { cells: ["start", "end", "then", "micro", "timer"], under: ["now", "now", "micro", "micro", "task"], mark: [4], caption: "The order of the lines above" },
     "An `async` function runs normally until its first `await`. The code after `await` runs as a microtask.",
     {

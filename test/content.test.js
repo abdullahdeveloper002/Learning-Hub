@@ -7,7 +7,7 @@ import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
 import react from "@/content/react/index";
-import { DIAGRAM_KINDS, layoutCommits, layoutGraph, layoutSequence, layoutTree } from "@/modules/learn/lib/diagram";
+import { DIAGRAM_KINDS, SCENE_NAMES, layoutCommits, layoutGraph, layoutSequence, layoutSteps, layoutTree } from "@/modules/learn/lib/diagram";
 
 const KINDS = ["heading", "definition", "syntax", "code", "list", "note", "table", ...DIAGRAM_KINDS];
 
@@ -78,6 +78,34 @@ test("every picture has the numbers it needs to be drawn", () => {
       if (block.compare) {
         assert.ok(block.compare.length >= 2 && block.compare.every((card) => card.title && card.lines?.length), `${at}: bad compare`);
       }
+      if (block.steps) {
+        const { frames, lanes } = block.steps;
+        assert.ok(frames?.length >= 2, `${at}: steps need at least 2 frames`);
+        for (const frame of frames) {
+          const lists = frame.lanes ?? [frame.cells];
+          assert.ok(lists.every(Array.isArray) && lists.length === (lanes?.length ?? 1), `${at}: a frame must have one list for each lane`);
+          assert.ok(frame.note, `${at}: every step needs a note`);
+          const all = new Set(lists.flat().map(String));
+          for (const value of [...(frame.mark ?? []), ...(frame.done ?? [])]) assert.ok(all.has(String(value)), `${at}: marked value ${value} is not in the frame`);
+          for (const place of Object.values(frame.labels ?? {})) assert.ok(Number.isInteger(place) && place >= 0, `${at}: bad label place`);
+        }
+        const laid = layoutSteps(block.steps);
+        assert.equal(laid.frames.length, frames.length, at);
+      }
+      if (block.live) {
+        const { controls, parent, code, items } = block.live;
+        assert.ok(controls?.length && parent && code, `${at}: a live example needs controls, parent and code`);
+        const keys = new Set();
+        for (const control of controls) {
+          assert.ok(control.key && control.label && !keys.has(control.key), `${at}: bad control`);
+          keys.add(control.key);
+          if (control.options) assert.ok(control.options.length > 1 && (control.value === undefined || control.options.includes(control.value)), `${at}: bad options for ${control.key}`);
+          else assert.ok(control.max > control.min && control.value >= control.min && control.value <= control.max, `${at}: bad range for ${control.key}`);
+        }
+        const text = [parent, block.live.child ?? "", code, ...(items ?? []).flat()].join(" ");
+        for (const [, key] of text.matchAll(/{(w+)}/g)) assert.ok(keys.has(key), `${at}: {${key}} is not a control`);
+      }
+      if (block.scene) assert.ok(SCENE_NAMES.includes(block.scene), `${at}: unknown 3D scene ${block.scene}`);
       if (block.cells && (block.labels || block.braces)) {
         const n = block.cells.length;
         for (const key of Object.keys(block.labels ?? {})) assert.ok(key >= 0 && key < n, `${at}: label outside the cells`);

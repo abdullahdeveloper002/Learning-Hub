@@ -49,6 +49,23 @@ for number in countdown(3):
     print(number)`,
       output: "3\n2\n1",
     },
+    "Watch `for number in countdown(3)`. The generator runs only when the loop asks for a value, and it pauses at every `yield`.",
+    {
+      steps: {
+        lanes: ["Generator", "Handed out"],
+        stack: [0],
+        frames: [
+          { lanes: [["not started"], []], note: "`countdown(3)` makes a generator. No code inside it has run yet." },
+          { lanes: [["running"], []], mark: ["running"], note: "The `for` loop asks for a value. The generator starts and runs until it reaches `yield`." },
+          { lanes: [["paused"], [3]], mark: [3], note: "It reaches `yield start`, and `start` is 3. It hands out 3 and pauses. The loop prints 3." },
+          { lanes: [["running"], [3]], mark: ["running"], note: "The loop asks again. The generator wakes up right after the `yield` and runs `start -= 1`, so `start` is 2." },
+          { lanes: [["paused"], [3, 2]], mark: [2], note: "It reaches `yield` again, hands out 2 and pauses." },
+          { lanes: [["running"], [3, 2]], mark: ["running"], note: "Asked again, it wakes up and `start` becomes 1." },
+          { lanes: [["paused"], [3, 2, 1]], mark: [1], note: "It hands out 1 and pauses." },
+          { lanes: [["finished"], [3, 2, 1]], done: [3, 2, 1], note: "Asked once more, `start` becomes 0. `start > 0` is false, so the function ends. The generator is finished and the loop stops." },
+        ],
+      },
+    },
     {
       sequence: {
         actors: ["for loop", "countdown(3)"],

@@ -19,6 +19,19 @@ const lesson = {
       mark: [3],
       caption: "Cleanup runs before the effect runs again, and when the component leaves the screen."
     },
+    {
+      steps: {
+        indexes: false,
+        frames: [
+          { cells: ["Render 1"], labels: { now: 0 }, mark: ["Render 1"], note: "React renders the component and updates the screen." },
+          { cells: ["Render 1", "Effect 1"], labels: { now: 1 }, mark: ["Effect 1"], note: "After that, the effect runs. For example, it starts a timer." },
+          { cells: ["Render 1", "Effect 1", "Render 2"], labels: { now: 2 }, mark: ["Render 2"], note: "A value in the dependency list changes, so React renders again with the new values." },
+          { cells: ["Render 1", "Effect 1", "Render 2", "Cleanup 1"], labels: { now: 3 }, mark: ["Cleanup 1"], note: "Before the effect runs again, React runs the cleanup of the old one. The first timer stops." },
+          { cells: ["Render 1", "Effect 1", "Render 2", "Cleanup 1", "Effect 2"], labels: { now: 4 }, mark: ["Effect 2"], note: "Then the effect runs again with the new values. It starts a new timer." },
+          { cells: ["Render 1", "Effect 1", "Render 2", "Cleanup 1", "Effect 2", "Cleanup 2"], labels: { now: 5 }, mark: ["Cleanup 2"], note: "When the component leaves the screen, the last cleanup runs and the timer stops." },
+        ],
+      },
+    },
 
     { heading: "Syntax" },
     { syntax: "useEffect(() => {\n  // start something\n  return () => {\n    // stop it\n  };\n}, [dependencies]);" },

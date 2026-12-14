@@ -362,5 +362,18 @@
   },
   "glossary": {
     "label": "Sens de {word}"
+  },
+  "visual": {
+    "back": "Retour",
+    "next": "Suivant",
+    "play": "Lecture",
+    "pause": "Pause",
+    "replay": "Rejouer",
+    "step": "Étape {n} sur {total}",
+    "turn": "Faites glisser pour tourner",
+    "moveNodes": "Faites glisser les cercles pour les déplacer",
+    "putBack": "Remettre",
+    "noWebgl": "Votre navigateur ne peut pas afficher cette image 3D.",
+    "loading": "Chargement de l'image…"
   }
 }

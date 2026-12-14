@@ -24,6 +24,18 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        frames: [
+          { cells: [2, 1, 5, 7, 3, 4], mark: [2, 1, 5], labels: { start: 0, end: 2 }, note: "The first window of 3 is 2, 1, 5. Add them once: the sum is 8." },
+          { cells: [2, 1, 5, 7, 3, 4], mark: [1, 5, 7], labels: { start: 1, end: 3 }, note: "The window moves right. 7 enters and 2 leaves: 8 + 7 - 2 = 13. That is the best so far." },
+          { cells: [2, 1, 5, 7, 3, 4], mark: [5, 7, 3], labels: { start: 2, end: 4 }, note: "The window moves right. 3 enters and 1 leaves: 13 + 3 - 1 = 15. That is the best so far." },
+          { cells: [2, 1, 5, 7, 3, 4], mark: [7, 3, 4], labels: { start: 3, end: 5 }, note: "The window moves right. 4 enters and 5 leaves: 15 + 4 - 5 = 14." },
+          { cells: [2, 1, 5, 7, 3, 4], mark: [5, 7, 3], labels: { start: 2, end: 4 }, note: "The best window is 5, 7, 3, with a sum of 15. No window was added up again from scratch." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `// Fixed size k
 for (let right = 0; right < list.length; right++) {

@@ -41,6 +41,21 @@ const lesson = {
     { code: "git log\n\n# compact view\ngit log --oneline\n\n# last 5 commits\ngit log --oneline -5\n\n# graph view\ngit log --oneline --graph --all" },
 
     { heading: "The Git lifecycle" },
+    "Every file is in one of four states. The commands move a file from one state to the next.",
+    {
+      steps: {
+        lanes: ["Untracked", "Unmodified", "Modified", "Staged"],
+        frames: [
+          { lanes: [[], ["app.js"], [], []], note: "app.js is tracked and has not changed. This is the calm state." },
+          { lanes: [["notes.txt"], ["app.js"], [], []], mark: ["notes.txt"], note: "You create notes.txt. Git sees it but does not track it yet." },
+          { lanes: [[], ["app.js"], [], ["notes.txt"]], mark: ["notes.txt"], note: "`git add notes.txt` starts tracking it and stages it." },
+          { lanes: [[], ["app.js", "notes.txt"], [], []], mark: ["notes.txt"], note: "`git commit` saves the staged file. Both files are unchanged since the last commit." },
+          { lanes: [[], ["notes.txt"], ["app.js"], []], mark: ["app.js"], note: "You edit app.js. Git now shows it as modified." },
+          { lanes: [[], ["notes.txt"], [], ["app.js"]], mark: ["app.js"], note: "`git add app.js` stages the change." },
+          { lanes: [[], ["notes.txt", "app.js"], [], []], mark: ["app.js"], note: "`git commit` saves it. Back to the calm state." },
+        ],
+      },
+    },
     {
       code: "# edit files, then:\ngit status                  # what changed?\ngit add .                   # stage it\ngit commit -m \"msg\"         # save it\ngit log --oneline           # review it",
     },

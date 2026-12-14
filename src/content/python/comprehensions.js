@@ -49,6 +49,20 @@ passed = [mark for mark in marks if mark >= 50]
 print(passed)`,
       output: "[72, 90]",
     },
+    "Watch `[n * 10 for n in numbers if n % 2 == 0]` build a new list from `numbers = [1, 2, 3, 4]`. It looks at each `n`, checks the `if`, and only then adds the result.",
+    {
+      steps: {
+        lanes: ["numbers", "result"],
+        frames: [
+          { lanes: [[1, 2, 3, 4], []], note: "`numbers` has four items. The result starts as an empty list." },
+          { lanes: [[1, 2, 3, 4], []], mark: [1], note: "`n` is 1. Is `1 % 2 == 0`? No, so 1 is skipped." },
+          { lanes: [[1, 2, 3, 4], [20]], mark: [2], note: "`n` is 2. `2 % 2 == 0` is true, so `2 * 10` is added: 20." },
+          { lanes: [[1, 2, 3, 4], [20]], mark: [3], note: "`n` is 3. `3 % 2 == 0` is false, so 3 is skipped." },
+          { lanes: [[1, 2, 3, 4], [20, 40]], mark: [4], note: "`n` is 4. `4 % 2 == 0` is true, so `4 * 10` is added: 40." },
+          { lanes: [[1, 2, 3, 4], [20, 40]], done: [20, 40], note: "Done. The comprehension gives a new list, `[20, 40]`. `numbers` is not changed." },
+        ],
+      },
+    },
     "To choose between two results for every item, put `if` and `else` before the `for`.",
     {
       code: `marks = [35, 72]

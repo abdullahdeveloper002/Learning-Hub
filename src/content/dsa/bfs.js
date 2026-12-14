@@ -30,6 +30,20 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        lanes: ["Queue", "Visited, in order"],
+        frames: [
+          { lanes: [["A"], []], note: "Put the start node A in the queue and mark it as seen." },
+          { lanes: [["B", "C"], ["A"]], mark: ["A"], note: "Take A from the front of the queue and visit it. Add B and C to the back." },
+          { lanes: [["C", "D"], ["A", "B"]], mark: ["B"], note: "Take B from the front of the queue and visit it. Add D to the back." },
+          { lanes: [["D"], ["A", "B", "C"]], mark: ["C"], note: "Take C from the front of the queue and visit it. D is already in the queue, so skip it." },
+          { lanes: [["E"], ["A", "B", "C", "D"]], mark: ["D"], note: "Take D from the front of the queue and visit it. Add E to the back." },
+          { lanes: [[], ["A", "B", "C", "D", "E"]], mark: ["E"], note: "Take E from the front of the queue and visit it. It has no neighbours to add. The queue is empty, so the search is done." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `const queue = [start];
 const seen = new Set([start]);

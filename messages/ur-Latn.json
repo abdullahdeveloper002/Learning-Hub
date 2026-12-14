@@ -362,5 +362,18 @@
   },
   "glossary": {
     "label": "{word} ka matlab"
+  },
+  "visual": {
+    "back": "Peechay",
+    "next": "Agla",
+    "play": "Chalayein",
+    "pause": "Rokein",
+    "replay": "Dobara",
+    "step": "Marhala {n} az {total}",
+    "turn": "Ghumanay ke liye khaincheen",
+    "moveNodes": "Daayron ko khainch kar hilayein",
+    "putBack": "Wapas rakhein",
+    "noWebgl": "Aap ka browser yeh 3D tasveer nahin dikha sakta.",
+    "loading": "Tasveer load ho rahi hai…"
   }
 }

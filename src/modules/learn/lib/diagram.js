@@ -2,7 +2,10 @@
 // A node is { x, y, width, label }, with x and y at its middle.
 
 // The block kinds that are drawn as a picture.
-export const DIAGRAM_KINDS = ["flow", "cells", "layers", "bars", "tree", "graph", "commits", "sequence", "compare", "chart"];
+export const DIAGRAM_KINDS = ["flow", "cells", "layers", "bars", "tree", "graph", "commits", "sequence", "compare", "chart", "steps", "scene", "live"];
+
+// The 3D scenes a lesson can show: { scene: "box-model" } (drawn in components/Scene3D.js).
+export const SCENE_NAMES = ["box-model", "transform-3d", "stacking", "cube"];
 
 const nodeWidth = (label) => Math.max(34, label.length * 8.5 + 18);
 
@@ -195,4 +198,54 @@ export function layoutSequence({ actors, steps }) {
     steps: rows,
     lifelineTop: ACTOR_HEIGHT,
   };
+}
+
+// ---- Step-by-step animations (components/StepViewer.js) --------------------
+//
+// { steps: { lanes, stack, frames } }
+//   lanes   names of the rows when there is more than one: ["Call stack", "Task queue"]
+//   stack   true (every lane) or [0] (those lanes): items pile up from the bottom
+//   frames  one picture per step. A frame is
+//             { cells: [...] }            one lane, or
+//             { lanes: [[...], [...]] }   one list for each lane
+//           plus  note: "what happens in this step"
+//                 mark: ["7"]     items to highlight (by value)
+//                 done: ["1"]     items that are finished (soft colour)
+//                 labels: { i: 0, j: 3 }   a name above a cell (one lane only)
+// An item keeps its identity between frames (the same value is the same box), so
+// it slides to its new place. Use different values for items that must move.
+export function layoutSteps({ lanes, stack = false, frames }) {
+  const names = lanes ?? [""];
+  const isStack = (i) => stack === true || (Array.isArray(stack) && stack.includes(i));
+  return {
+    lanes: names.map((name, i) => ({ name, stack: isStack(i) })),
+    frames: frames.map((frame) => {
+      const lists = frame.lanes ?? [frame.cells];
+      const seen = new Map();
+      return {
+        lanes: lists.map((list) =>
+          list.map((value) => {
+            const text = String(value);
+            const n = seen.get(text) ?? 0;
+            seen.set(text, n + 1);
+            return { key: `${text}#${n}`, value: text };
+          }),
+        ),
+        mark: new Set((frame.mark ?? []).map(String)),
+        done: new Set((frame.done ?? []).map(String)),
+        labels: frame.labels ?? {},
+        note: frame.note ?? "",
+      };
+    }),
+  };
+}
+
+// Where a line between two graph nodes starts and ends (it stops at the edge of each node).
+export function edgeBetween(a, b) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const trim = (node) => Math.min((node.width / 2 + 1) / Math.abs(dx || 1e-9), EDGE / Math.abs(dy || 1e-9), 0.45);
+  const start = trim(a);
+  const end = trim(b);
+  return { x1: a.x + dx * start, y1: a.y + dy * start, x2: b.x - dx * end, y2: b.y - dy * end };
 }

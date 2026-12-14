@@ -362,5 +362,18 @@
   },
   "glossary": {
     "label": "{word} ne demek"
+  },
+  "visual": {
+    "back": "Geri",
+    "next": "İleri",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "replay": "Tekrar",
+    "step": "Adım {n} / {total}",
+    "turn": "Döndürmek için sürükleyin",
+    "moveNodes": "Daireleri taşımak için sürükleyin",
+    "putBack": "Sıfırla",
+    "noWebgl": "Tarayıcınız bu 3B görüntüyü gösteremiyor.",
+    "loading": "Görsel yükleniyor…"
   }
 }

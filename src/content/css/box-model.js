@@ -10,6 +10,9 @@ const lesson = {
     "`padding` is space inside the border. `margin` is space outside it. With `box-sizing: border-box`, the width you set includes padding and border, which is almost always what you want.",
     { layers: ["margin", "border", "padding", "content"], caption: "The four layers of every box, from the outside to the middle." },
 
+    "Drag the picture to turn it, and move the sliders to change the padding, the border and the margin. The code under it changes with you.",
+    { scene: "box-model" },
+
     { heading: "Syntax" },
     { syntax: "selector {\n  width: length;\n  padding: top right bottom left;\n  border: width style colour;\n  margin: top right bottom left;\n}" },
     { table: [

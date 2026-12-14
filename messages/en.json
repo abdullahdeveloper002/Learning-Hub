@@ -362,5 +362,18 @@
   },
   "glossary": {
     "label": "Meaning of {word}"
+  },
+  "visual": {
+    "back": "Back",
+    "next": "Next",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "step": "Step {n} of {total}",
+    "turn": "Drag to turn it",
+    "moveNodes": "Drag the circles to move them",
+    "putBack": "Put back",
+    "noWebgl": "Your browser cannot show this 3D picture.",
+    "loading": "Loading the picture…"
   }
 }

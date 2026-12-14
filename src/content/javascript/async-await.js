@@ -8,6 +8,36 @@ const lesson = {
     { definition: "`async` and `await` are keywords for working with promises. An `async` function always returns a promise, and `await` waits for a promise and gives you its result." },
     "`await` pauses inside an `async` function until a promise is ready, so the code reads top to bottom. Only that function pauses. The rest of the program keeps running.",
     "Use `try` and `catch` for failures, and `Promise.all` to wait for several at once.",
+    "Follow this program. Only `load()` pauses at the `await`. The line after the call, `console.log(\"B\")`, does not wait.",
+    {
+      code: `const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function load() {
+  console.log("A");
+  await wait(100);
+  console.log("C");
+}
+
+load();
+console.log("B");`,
+      output: "A\nB\nC",
+    },
+    {
+      steps: {
+        lanes: ["Call stack", "Waiting", "Console"],
+        stack: [0, 1],
+        frames: [
+          { lanes: [["load()"], [], []], mark: ["load()"], note: "`load()` is called. It runs like a normal function, from the top." },
+          { lanes: [["load()"], [], ["A"]], mark: ["A"], note: "It prints A." },
+          { lanes: [["load()"], ["timer 100 ms"], ["A"]], mark: ["timer 100 ms"], note: "`wait(100)` starts a timer. `await` tells `load()` to pause until the timer is done." },
+          { lanes: [[], ["timer 100 ms", "load()"], ["A"]], mark: ["load()"], note: "`load()` pauses and leaves the call stack. The rest of the program is free to run." },
+          { lanes: [[], ["timer 100 ms", "load()"], ["A", "B"]], mark: ["B"], note: "The next line, `console.log(\"B\")`, runs now. The program did not wait." },
+          { lanes: [[], ["load()"], ["A", "B"]], mark: ["load()"], note: "100 ms later the timer is done, so the promise is ready." },
+          { lanes: [["load()"], [], ["A", "B"]], mark: ["load()"], note: "`load()` goes back on the call stack and continues after the `await`." },
+          { lanes: [[], [], ["A", "B", "C"]], done: ["A", "B", "C"], note: "It prints C. The order is A, B, C." },
+        ],
+      },
+    },
 
     { heading: "Syntax" },
     { syntax: "async function name() {\n  try {\n    const result = await promise;\n    return result;\n  } catch (error) {\n    // handle the failure\n  }\n}" },

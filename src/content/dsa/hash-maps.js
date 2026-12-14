@@ -24,6 +24,19 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        lanes: ["To add", "Bucket 0", "Bucket 1", "Bucket 2", "Bucket 3", "Bucket 4"],
+        frames: [
+          { lanes: [["plum", "pear", "kiwi"], [], [], [], [], []], note: "Three keys to store in five buckets. A bucket is a place that can hold keys." },
+          { lanes: [["pear", "kiwi"], [], [], ["plum"], [], []], mark: ["plum"], note: "The hash function turns plum into 7. 7 % 5 = 2. Put plum in bucket 2." },
+          { lanes: [["kiwi"], [], [], ["plum"], ["pear"], []], mark: ["pear"], note: "The hash function turns pear into 13. 13 % 5 = 3. Put pear in bucket 3." },
+          { lanes: [[], [], [], ["plum"], ["pear", "kiwi"], []], mark: ["kiwi", "pear"], note: "The hash function turns kiwi into 8. 8 % 5 = 3. Bucket 3 already holds pear. This is a collision, so both keys stay in bucket 3." },
+          { lanes: [[], [], [], ["plum"], ["pear", "kiwi"], []], mark: ["kiwi"], done: ["pear"], note: "To find kiwi: hash it again to get 8, and 8 % 5 = 3. Go straight to bucket 3. Compare the keys there: pear is not kiwi, then kiwi is. Found." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `const map = new Map();
 

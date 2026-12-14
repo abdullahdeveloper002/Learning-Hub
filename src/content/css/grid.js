@@ -30,6 +30,19 @@ const lesson = {
     "`justify-content` and `align-content` move the whole grid inside its container, across and down. You see the effect when the columns or rows are smaller than the container.",
     { code: ".container {\n  display: grid;\n  height: 400px;\n  grid-template-columns: 80px 80px;\n  justify-content: center;\n  align-content: center;\n}" },
     { bars: [["First column: 1fr", 100], ["Second column: 2fr", 200], ["Third column: 1fr", 100]], unit: "px", caption: "grid-template-columns: 1fr 2fr 1fr in a 400px container with no gap." },
+    "A grid places items one after another, row by row. Change the number of columns and the same items flow into new rows.",
+    {
+      steps: {
+        lanes: ["Row 1", "Row 2", "Row 3"],
+        frames: [
+          { lanes: [["1", "2", "3"], ["4", "5", "6"], []], note: "grid-template-columns: repeat(3, 1fr). Three columns, so six items fill two rows." },
+          { lanes: [["1", "2"], ["3", "4"], ["5", "6"]], mark: ["3", "4", "5", "6"], note: "Change it to repeat(2, 1fr). Two columns, so the same items flow into three rows." },
+          { lanes: [["1", "2", "3", "4", "5", "6"], [], []], mark: ["1", "2", "3", "4", "5", "6"], note: "Change it to repeat(6, 1fr). Six columns, so all items fit in one row." },
+          { lanes: [["1", "2", "3"], ["4", "5", "6"], []], note: "Back to three columns. The items did not change. Only the grid did." },
+        ],
+      },
+    },
+
     { heading: "When to use Grid" },
     { list: [
         "Galleries and lists of cards in equal columns.",

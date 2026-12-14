@@ -37,6 +37,26 @@ const lesson = {
     print(number)`,
       output: "0\n1\n2\n3\n4",
     },
+    "Watch this loop. The name `n` points to one item at a time.",
+    {
+      code: `numbers = [3, 5, 8]
+total = 0
+for n in numbers:
+    total += n
+print(total)`,
+      output: "16",
+    },
+    {
+      steps: {
+        frames: [
+          { cells: [3, 5, 8], note: "`numbers` is `[3, 5, 8]` and `total` is 0. The loop has not started." },
+          { cells: [3, 5, 8], labels: { n: 0 }, mark: [3], note: "The first item goes into `n`, so `n` is 3. `total` becomes 0 + 3 = 3." },
+          { cells: [3, 5, 8], labels: { n: 1 }, mark: [5], done: [3], note: "`n` is 5. `total` becomes 3 + 5 = 8." },
+          { cells: [3, 5, 8], labels: { n: 2 }, mark: [8], done: [3, 5], note: "`n` is 8. `total` becomes 8 + 8 = 16." },
+          { cells: [3, 5, 8], done: [3, 5, 8], note: "There are no items left, so the loop ends. `total` is 16." },
+        ],
+      },
+    },
     "A `while` loop needs something inside it that will make the condition false in the end.",
     {
       code: `money = 20

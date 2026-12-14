@@ -34,6 +34,25 @@ import react from "@/content/react";
 //   { compare: [{ title: "Wrong", tone: "bad", lines: ["..."] }, { title: "Right", tone: "good", lines: ["..."] }] }
 //   { chart: { x, series: [["O(n)", values]], xLabel, yLabel } }  up to 5 lines
 //
+// Pictures you can move (they load their own code, only on lessons that use them):
+//   { steps: { frames: [{ cells: [5, 2, 8], mark: [2], labels: { i: 0 }, note: "what happens" }, ...] } }
+//        an animation with Back / Play / Next. The same value is the same box, so it slides.
+//        Other frame fields: done: [values]. More lanes: steps.lanes: ["Call stack", "Queue"]
+//        with frame.lanes: [[...], [...]]; steps.stack: true (or [0]) piles items up like a stack.
+//   { scene: "box-model" | "transform-3d" | "stacking" | "cube" }   a 3D picture to turn, with sliders
+//        (names are listed in lib/diagram.js SCENE_NAMES; the scenes are in components/scenes.js)
+//   { live: { parent: "display: flex; justify-content: {justify}; gap: {gap}px",
+//             child: "optional style for each box", items: ["1", "2", ["3", "height: 60px"]],
+//             controls: [{ key: "justify", label: "justify-content", options: ["flex-start", "center"] },
+//                        { key: "gap", label: "gap", min: 0, max: 40, step: 2, value: 8, unit: "px" }],
+//             code: ".parent {
+  display: flex;
+  justify-content: {justify};
+}" } }
+//        a real piece of page with menus and sliders; {key} is replaced by the control's value.
+//        Good for CSS (flexbox, grid, borders, shadows, units, position, transitions of values).
+//   Graphs ({ graph }) are movable by themselves: you can drag the circles.
+//
 // A block of code can name its language: { code, language: "text" } is plain and
 // { code, language: "ignore" } is a .gitignore file. The Git course has no code
 // editor (`playground: false` on the course) and its lessons need no `code`.

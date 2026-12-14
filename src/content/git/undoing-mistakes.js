@@ -23,6 +23,19 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        lanes: ["Working directory", "Staging area"],
+        frames: [
+          { lanes: [["app.js edit", "secret.txt edit"], []], note: "Two files have edits. Nothing is staged." },
+          { lanes: [[], ["app.js edit", "secret.txt edit"]], note: "`git add .` stages both. But secret.txt should not go into the next commit." },
+          { lanes: [["secret.txt edit"], ["app.js edit"]], mark: ["secret.txt edit"], note: "`git restore --staged secret.txt` unstages it. The edit is still in the file." },
+          { lanes: [[], ["app.js edit"]], note: "`git restore secret.txt` throws the edit away. The file goes back to the last commit. This cannot be undone." },
+          { lanes: [[], []], note: "`git commit` saves only the staged change, app.js. Both mistakes are fixed." },
+        ],
+      },
+    },
+
     { heading: "Undo edits in the working directory" },
     "`git restore` puts a file back to the version in the last commit. The edits you made are gone for good, because Git never saved them.",
     { syntax: `git restore <file>

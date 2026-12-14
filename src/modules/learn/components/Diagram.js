@@ -1,9 +1,13 @@
 import { ArrowDown, ArrowRight, Check, X } from "lucide-react";
 import { Fragment, useId } from "react";
+import { Scene, Steps } from "@/modules/learn/components/Interactive";
 import LineChart from "@/modules/learn/components/LineChart";
+import LiveCss from "@/modules/learn/components/LiveCss";
+import MovableGraph from "@/modules/learn/components/MovableGraph";
+import Node from "@/modules/learn/components/NodeShape";
 import Rich from "@/modules/learn/components/Rich";
 import Scroller from "@/modules/learn/components/Scroller";
-import { LANE_COLOURS, layoutCommits, layoutGraph, layoutSequence, layoutTree } from "@/modules/learn/lib/diagram";
+import { LANE_COLOURS, layoutCommits, layoutSequence, layoutTree } from "@/modules/learn/lib/diagram";
 
 // The pictures inside a lesson (the block kinds are described in content/index.js).
 
@@ -197,20 +201,6 @@ function Drawing({ width, height, label, children }) {
   );
 }
 
-const shape = (marked) => (marked ? "fill-brand-soft stroke-brand" : "fill-surface stroke-border-strong");
-const ink = (marked) => (marked ? "fill-brand-fg" : "fill-foreground");
-
-function Node({ x, y, width, label, marked, round }) {
-  return (
-    <>
-      <rect x={x - width / 2} y={y - 17} width={width} height={34} rx={round ? 17 : 8} className={shape(marked)} />
-      <text x={x} y={y} dy="0.35em" textAnchor="middle" fontSize={14} className={ink(marked)}>
-        {label}
-      </text>
-    </>
-  );
-}
-
 // The same tree as an indented list, like a file browser: it fits a phone.
 function TreeList({ node, mark }) {
   const [value, ...children] = Array.isArray(node) ? node : [node];
@@ -261,40 +251,7 @@ function Tree({ tree, mark = [], caption }) {
 }
 
 function Graph({ graph, caption }) {
-  const arrow = useId();
-  const { nodes, edges, width, height } = layoutGraph(graph);
-  return (
-    <Drawing width={width} height={height} label={spoken(caption) ?? "Graph diagram"}>
-      <marker id={arrow} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
-        <path d="M0 0 8 4 0 8Z" className="fill-fg-subtle" />
-      </marker>
-      {edges.map(({ x1, y1, x2, y2 }, i) => (
-        <line
-          key={i}
-          x1={x1}
-          y1={y1}
-          x2={x2}
-          y2={y2}
-          className="stroke-fg-subtle"
-          markerEnd={graph.directed ? `url(#${arrow})` : undefined}
-        />
-      ))}
-      {edges.map(
-        ({ x1, y1, x2, y2, weight }, i) =>
-          weight !== undefined && (
-            <g key={i}>
-              <circle cx={(x1 + x2) / 2} cy={(y1 + y2) / 2} r={10} className="fill-surface" />
-              <text x={(x1 + x2) / 2} y={(y1 + y2) / 2} dy="0.35em" textAnchor="middle" fontSize={12} className="fill-fg-muted">
-                {weight}
-              </text>
-            </g>
-          ),
-      )}
-      {nodes.map((node) => (
-        <Node key={node.label} {...node} marked={graph.mark?.includes(node.label)} round />
-      ))}
-    </Drawing>
-  );
+  return <MovableGraph graph={graph} label={spoken(caption) ?? "Graph diagram"} />;
 }
 
 // The history of a Git project: a lane for each branch, a dot for each commit, curved
@@ -424,6 +381,9 @@ function Picture({ block }) {
   if (block.commits) return <CommitGraph {...block} />;
   if (block.sequence) return <Sequence {...block} />;
   if (block.compare) return <Compare compare={block.compare} />;
+  if (block.steps) return <Steps steps={block.steps} />;
+  if (block.scene) return <Scene scene={block.scene} />;
+  if (block.live) return <LiveCss live={block.live} />;
   return <LineChart {...block.chart} />;
 }
 

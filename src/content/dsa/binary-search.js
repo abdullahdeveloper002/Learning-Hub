@@ -25,6 +25,18 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        frames: [
+          { cells: [3, 8, 12, 19, 24, 31, 37, 45, 52, 66, 78, 90], labels: { low: 0, high: 11 }, note: "Look for 66 in a sorted list of 12 items. low is the first index and high is the last." },
+          { cells: [3, 8, 12, 19, 24, 31, 37, 45, 52, 66, 78, 90], mark: [31], labels: { low: 0, mid: 5, high: 11 }, note: "The middle is index 5: 31. It is smaller than 66, so drop the left half. low becomes 6." },
+          { cells: [3, 8, 12, 19, 24, 31, 37, 45, 52, 66, 78, 90], mark: [52], labels: { low: 6, mid: 8, high: 11 }, note: "The middle is index 8: 52. It is smaller than 66, so drop the left half. low becomes 9." },
+          { cells: [3, 8, 12, 19, 24, 31, 37, 45, 52, 66, 78, 90], mark: [78], labels: { low: 9, mid: 10, high: 11 }, note: "The middle is index 10: 78. It is bigger than 66, so drop the right half. high becomes 9." },
+          { cells: [3, 8, 12, 19, 24, 31, 37, 45, 52, 66, 78, 90], mark: [66], labels: { "low/mid/high": 9 }, note: "The middle is index 9: 66. That is 66. Found it." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `let low = 0;
 let high = sorted.length - 1;

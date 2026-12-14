@@ -13,9 +13,17 @@ export default function Scroller({ children }) {
     const el = box.current;
     const check = () => setWide(el.scrollWidth > el.clientWidth + 2);
     check();
+    // Watch the box and what is inside it: the picture can change size (an animation step).
     const watcher = new ResizeObserver(check);
     watcher.observe(el);
-    return () => watcher.disconnect();
+    for (const child of el.children) watcher.observe(child);
+    // An overflowing row does not change its own size, so also look at changes inside it.
+    const inside = new MutationObserver(check);
+    inside.observe(el, { childList: true, subtree: true, characterData: true });
+    return () => {
+      watcher.disconnect();
+      inside.disconnect();
+    };
   }, []);
 
   return (

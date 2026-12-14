@@ -57,6 +57,21 @@ print(sorted(words, key=len))`,
       via: ["key=len", "sort"],
       caption: "`sorted` calls the `key` function once for each item, then orders the items by those results. Equal keys keep their order.",
     },
+    "Watch `sorted(numbers, key=abs)` on `[-5, 2, -1, 4]`. The function `abs` gives the size of a number without its sign.",
+    {
+      steps: {
+        lanes: ["numbers", "sorted result"],
+        frames: [
+          { lanes: [[-5, 2, -1, 4], []], note: "`sorted` starts with these four items. It never changes this list." },
+          { lanes: [[-5, 2, -1, 4], []], note: "It calls `abs` once for each item. The keys are 5, 2, 1 and 4. It sorts by the keys, not by the items." },
+          { lanes: [[-5, 2, -1, 4], [-1]], mark: [-1], note: "The smallest key is 1, and it belongs to -1. So -1 goes first." },
+          { lanes: [[-5, 2, -1, 4], [-1, 2]], mark: [2], note: "The next key is 2, which belongs to 2." },
+          { lanes: [[-5, 2, -1, 4], [-1, 2, 4]], mark: [4], note: "The next key is 4, which belongs to 4." },
+          { lanes: [[-5, 2, -1, 4], [-1, 2, 4, -5]], mark: [-5], note: "The biggest key is 5, which belongs to -5. It goes last." },
+          { lanes: [[-5, 2, -1, 4], [-1, 2, 4, -5]], done: [-1, 2, 4, -5], note: "`sorted` gave a new list, `[-1, 2, 4, -5]`. The first list is the same as before." },
+        ],
+      },
+    },
     "Use a lambda to sort dictionaries or tuples by one part.",
     {
       code: `books = [("Dune", 12), ("Emma", 7), ("Ulysses", 15)]

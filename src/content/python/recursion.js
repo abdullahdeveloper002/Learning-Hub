@@ -41,6 +41,23 @@ print(factorial(0))`,
       output: "24\n1",
     },
     { layers: ["factorial(4) = 4 × factorial(3)", "factorial(3) = 3 × factorial(2)", "factorial(2) = 2 × factorial(1)", "factorial(1) = 1"], caption: "Each call waits for the call inside it. Then the answers come back: 1, 2, 6, 24." },
+    "Watch the call stack while `factorial(4)` runs. Each call is a box on the stack, and a call can only finish when the call above it has finished.",
+    {
+      steps: {
+        stack: true,
+        frames: [
+          { cells: [], note: "The program is about to run `print(factorial(4))`. The call stack is empty." },
+          { cells: ["factorial(4)"], mark: ["factorial(4)"], note: "`factorial(4)` is called. It needs `factorial(3)`, so it waits." },
+          { cells: ["factorial(4)", "factorial(3)"], mark: ["factorial(3)"], note: "`factorial(3)` is called on top. It waits for `factorial(2)`." },
+          { cells: ["factorial(4)", "factorial(3)", "factorial(2)"], mark: ["factorial(2)"], note: "`factorial(2)` is called. It waits for `factorial(1)`." },
+          { cells: ["factorial(4)", "factorial(3)", "factorial(2)", "factorial(1)"], mark: ["factorial(1)"], note: "`factorial(1)` is called. Here `n <= 1` is true. This is the base case, so it answers 1 without another call." },
+          { cells: ["factorial(4)", "factorial(3)", "factorial(2)"], mark: ["factorial(2)"], note: "`factorial(1)` returns 1 and leaves the stack. Now `factorial(2)` can finish: 2 × 1 = 2." },
+          { cells: ["factorial(4)", "factorial(3)"], mark: ["factorial(3)"], note: "`factorial(2)` returns 2. Now `factorial(3)` can finish: 3 × 2 = 6." },
+          { cells: ["factorial(4)"], mark: ["factorial(4)"], note: "`factorial(3)` returns 6. Now `factorial(4)` can finish: 4 × 6 = 24." },
+          { cells: [], note: "`factorial(4)` returns 24 and the stack is empty. `print` shows 24." },
+        ],
+      },
+    },
     "This version prints each step, so you can watch the calls go down and come back.",
     {
       code: `def factorial(n):

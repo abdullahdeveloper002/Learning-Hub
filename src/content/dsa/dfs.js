@@ -30,6 +30,21 @@ const lesson = {
       ],
     },
 
+    {
+      steps: {
+        lanes: ["Stack", "Visited, in order"],
+        stack: [0],
+        frames: [
+          { lanes: [["A"], []], note: "Put the start node A on the stack." },
+          { lanes: [["C", "B"], ["A"]], mark: ["A"], note: "Take A from the top of the stack and visit it. Push C then B, so B is on top." },
+          { lanes: [["C", "D"], ["A", "B"]], mark: ["B"], note: "Take B from the top of the stack and visit it. Push D." },
+          { lanes: [["C"], ["A", "B", "D"]], mark: ["D"], note: "Take D from the top of the stack and visit it. It has no new neighbours, so we go back to what is below it." },
+          { lanes: [["E"], ["A", "B", "D", "C"]], mark: ["C"], note: "Take C from the top of the stack and visit it. Push E." },
+          { lanes: [[], ["A", "B", "D", "C", "E"]], mark: ["E"], note: "Take E from the top of the stack and visit it. It has no new neighbours, so we go back to what is below it. The stack is empty, so the search is done." },
+        ],
+      },
+    },
+
     { heading: "Syntax" },
     { syntax: `// With recursion
 function dfs(node, seen = new Set()) {

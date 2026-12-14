@@ -13,6 +13,37 @@ const lesson = {
       layers: ["makeCounter() scope: count = 0", "returned function: can still read count"],
       caption: "The inner function keeps its outer scope alive, even after `makeCounter()` has finished.",
     },
+    "Follow this program. The important moment is when `makeCounter()` ends but `count` stays.",
+    {
+      code: `function makeCounter() {
+  let count = 0;
+  return () => {
+    count++;
+    return count;
+  };
+}
+
+const next = makeCounter();
+console.log(next());
+console.log(next());`,
+      output: "1\n2",
+    },
+    {
+      steps: {
+        lanes: ["Call stack", "Memory"],
+        stack: true,
+        frames: [
+          { lanes: [["makeCounter()"], []], mark: ["makeCounter()"], note: "`makeCounter()` is called. It goes on the call stack." },
+          { lanes: [["makeCounter()"], ["count = 0"]], mark: ["count = 0"], note: "It makes a variable, `count`, and sets it to 0." },
+          { lanes: [["makeCounter()"], ["count = 0", "inner function"]], mark: ["inner function"], note: "It creates the inner function. The inner function can see `count`." },
+          { lanes: [[], ["count = 0", "inner function"]], mark: ["count = 0"], note: "`makeCounter()` returns the inner function and leaves the stack. `count` is not thrown away, because the inner function still needs it. This is a closure." },
+          { lanes: [["next()"], ["count = 0", "inner function"]], mark: ["next()"], note: "`next()` runs the inner function. It goes on the call stack and finds `count` in memory." },
+          { lanes: [["next()"], ["count = 1", "inner function"]], mark: ["count = 1"], note: "It adds 1, so `count` is now 1, and returns it." },
+          { lanes: [[], ["count = 1", "inner function"]], note: "`next()` is finished and leaves the stack. `count` stays at 1." },
+          { lanes: [["next()"], ["count = 2", "inner function"]], mark: ["count = 2"], note: "The second `next()` starts from 1, not from 0, because `makeCounter()` did not run again. `count` becomes 2." },
+        ],
+      },
+    },
 
     { heading: "Syntax" },
     { syntax: "function outer() {\n  let remembered = value;\n\n  return function inner() {\n    // can read and change remembered\n  };\n}\n\nconst fn = outer();\nfn();" },
