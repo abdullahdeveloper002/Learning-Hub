@@ -13,6 +13,7 @@ import Sidebar from "@/modules/dashboard/components/Sidebar";
 import { saveSidebarCollapsed } from "@/modules/dashboard/lib/sidebar";
 import { useCatalog } from "@/modules/learn/components/CatalogProvider";
 import { courseHref, lessonHref, parseCoursePath } from "@/modules/learn/data/paths";
+import TextSizeMenu from "@/modules/theme/components/TextSizeMenu";
 import ThemeToggle from "@/modules/theme/components/ThemeToggle";
 import { IconButton } from "@/shared/components/ui/button";
 import { useModalDialog } from "@/shared/hooks/useModalDialog";
@@ -99,7 +100,7 @@ function Header({ page, navOpen, onOpenNav }) {
 
   return (
     // Same side padding as the page content (Container), so the edges line up.
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header className="@container sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
       {/* Phones and tablets: the sidebar is hidden, so this opens it (with the app name). */}
       <IconButton label={t("openNavigation")} onClick={onOpenNav} aria-expanded={navOpen} className="-ms-1.5 lg:hidden">
         <Menu className="size-[1.125rem]" />
@@ -123,7 +124,11 @@ function Header({ page, navOpen, onOpenNav }) {
 
       <NotificationBell />
       <LanguageMenu />
-      <ThemeToggle />
+      <TextSizeMenu />
+      {/* Settings has it too, so it makes room on a narrow phone or with big text. */}
+      <div className="@max-[18.5rem]:hidden">
+        <ThemeToggle />
+      </div>
       <AccountButton />
     </header>
   );

@@ -20,7 +20,7 @@ const LANGUAGES = [
   { value: "react", label: "React", icon: <CourseIcon id="react" /> },
 ];
 
-// index.html and style.css are two files of one page: the HTML links to the CSS.
+// index.html, style.css and script.js are the files of one page: the HTML links to the others.
 const STARTERS = {
   web: `<!DOCTYPE html>
 <html lang="en">
@@ -36,9 +36,11 @@ const STARTERS = {
 
     <div class="card">
       <h2>A card</h2>
-      <p>Its colors and spacing come from style.css.</p>
-      <button onclick="alert('It works!')">Click me</button>
+      <p>Its colors come from style.css. Its button works because of script.js.</p>
+      <button id="like">Likes: 0</button>
     </div>
+
+    <script src="script.js"></script>
   </body>
 </html>`,
   css: `/* index.html links to this file:
@@ -67,11 +69,18 @@ button {
   background: #2f6b4f;
   color: white;
 }`,
-  js: `const names = ["Muhammad Abdullah", "Grace", "Linus"];
+  js: `// index.html links to this file:
+// <script src="script.js"></script>
+const button = document.querySelector("#like");
+let likes = 0;
 
-for (const name of names) {
-  console.log(\`Hello, \${name}!\`);
-}`,
+button.addEventListener("click", () => {
+  likes = likes + 1;
+  button.textContent = "Likes: " + likes;
+  console.log("The button was clicked");
+});
+
+console.log("script.js is running");`,
   py: `names = ["Muhammad Abdullah", "Grace", "Linus"]
 
 for name in names:
@@ -132,11 +141,11 @@ export default function PlaygroundView() {
 // piece of a page, from before index.html was a whole one.
 const draftKey = (mode) => `learn-playground:${mode === "web" ? "html" : mode}`;
 const readCode = (mode) => readStored(draftKey(mode)) ?? STARTERS[mode];
-const LINKED = { web: "css", css: "web" };
+const PAGE_FILES = ["web", "css", "js"];
 
 function Editor({ mode, toolbar }) {
   const [startCode] = useState(() => readCode(mode));
-  const [linked] = useState(() => (LINKED[mode] ? readCode(LINKED[mode]) : undefined));
+  const [linked] = useState(() => (PAGE_FILES.includes(mode) ? Object.fromEntries(PAGE_FILES.map((file) => [file, readCode(file)])) : undefined));
 
   return (
     <CodeEditor

@@ -1,5 +1,8 @@
 {
   "common": {
+    "textSize": "文字大小",
+    "smaller": "缩小",
+    "larger": "放大",
     "close": "关闭",
     "cancel": "取消",
     "done": "完成",
@@ -91,10 +94,13 @@
     "output": "输出"
   },
   "editor": {
+    "view": "文字大小和自动换行",
+    "wrap": "长行自动换行",
     "tryIt": "自己试一试",
     "yourCode": "你的代码",
     "hint": "按 Ctrl + Enter 运行代码",
     "blank": "写一些代码，然后点击“运行”，你的页面会显示在这里。",
+    "notLinked": "index.html 没有链接到这个文件，所以它没有被使用。请在 index.html 中添加这一行：",
     "symbols": "符号",
     "reset": "重置",
     "run": "运行",

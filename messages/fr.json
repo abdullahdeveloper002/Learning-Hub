@@ -1,5 +1,8 @@
 {
   "common": {
+    "textSize": "Taille du texte",
+    "smaller": "Plus petit",
+    "larger": "Plus grand",
     "close": "Fermer",
     "cancel": "Annuler",
     "done": "Terminé",
@@ -91,10 +94,13 @@
     "output": "Résultat"
   },
   "editor": {
+    "view": "Taille du texte et retour à la ligne",
+    "wrap": "Couper les longues lignes",
     "tryIt": "Essaie toi-même",
     "yourCode": "Ton code",
     "hint": "Ctrl + Enter exécute ton code",
     "blank": "Écrivez du code, puis appuyez sur Exécuter pour voir votre page ici.",
+    "notLinked": "index.html n'est pas relié à ce fichier, il n'est donc pas utilisé. Ajoutez cette ligne dans index.html :",
     "symbols": "Symboles",
     "reset": "Réinitialiser",
     "run": "Exécuter",

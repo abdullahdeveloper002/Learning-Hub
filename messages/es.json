@@ -1,5 +1,8 @@
 {
   "common": {
+    "textSize": "Tamaño del texto",
+    "smaller": "Más pequeño",
+    "larger": "Más grande",
     "close": "Cerrar",
     "cancel": "Cancelar",
     "done": "Listo",
@@ -91,10 +94,13 @@
     "output": "Salida"
   },
   "editor": {
+    "view": "Tamaño del texto y ajuste de línea",
+    "wrap": "Ajustar líneas largas",
     "tryIt": "Pruébalo tú mismo",
     "yourCode": "Tu código",
     "hint": "Ctrl + Enter ejecuta tu código",
     "blank": "Escribe algo de código y pulsa Ejecutar para ver tu página aquí.",
+    "notLinked": "index.html no enlaza este archivo, así que no se usa. Añade esta línea a index.html:",
     "symbols": "Símbolos",
     "reset": "Restablecer",
     "run": "Ejecutar",

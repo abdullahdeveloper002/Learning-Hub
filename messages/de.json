@@ -1,5 +1,8 @@
 {
   "common": {
+    "textSize": "Textgröße",
+    "smaller": "Kleiner",
+    "larger": "Größer",
     "close": "Schließen",
     "cancel": "Abbrechen",
     "done": "Fertig",
@@ -91,10 +94,13 @@
     "output": "Ausgabe"
   },
   "editor": {
+    "view": "Textgröße und Umbruch",
+    "wrap": "Lange Zeilen umbrechen",
     "tryIt": "Probier es selbst aus",
     "yourCode": "Dein Code",
     "hint": "Mit Ctrl + Enter führst du deinen Code aus",
     "blank": "Schreib etwas Code und drücke auf Ausführen, um deine Seite hier zu sehen.",
+    "notLinked": "index.html ist nicht mit dieser Datei verknüpft, darum wird sie nicht benutzt. Füge diese Zeile in index.html ein:",
     "symbols": "Sonderzeichen",
     "reset": "Zurücksetzen",
     "run": "Ausführen",

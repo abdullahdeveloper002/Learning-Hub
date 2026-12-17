@@ -6,7 +6,7 @@
 // first one listed wins.
 const rules = (list) => ({
   types: list.map(([type]) => type),
-  pattern: new RegExp(list.map(([, source]) => `(${source.source})`).join("|"), "g"),
+  pattern: new RegExp(list.map(([, source]) => `(${source.source})`).join("|"), "gm"), // m: ^ and $ are the ends of a line
 });
 
 const STRING = /"(?:\\.|[^"\\\n])*"|(?<![A-Za-z])'(?:\\.|[^'\\\n])*'/;
@@ -42,15 +42,15 @@ const LANGUAGES = {
   // Commands typed in a terminal (the Git course): a # comment, a string, a flag
   // such as -m or --oneline, and the program name at the start of a line.
   terminal: rules([
-    ["comment", /(?:^|(?<=s))#.*/m],
+    ["comment", /(?:^|(?<=\s))#.*/],
     ["string", STRING],
-    ["attr", /(?<=s)--?[A-Za-z][w-]*/],
-    ["keyword", /^[ 	]*(?:git|sudo|brew|winget|mkdir|cd|ls|echo|touch|apt|xcode-select|npm|npx|pip|node|python)(?=s|$)/m],
+    ["attr", /(?<=\s)--?[A-Za-z][\w-]*/],
+    ["keyword", /^[ 	]*(?:git|sudo|brew|winget|mkdir|cd|ls|echo|touch|apt|xcode-select|npm|npx|pip|node|python)(?=\s|$)/],
   ]),
   // A .gitignore file: comments, and ! for an exception.
   ignore: rules([
-    ["comment", /^#.*/m],
-    ["keyword", /^!/m],
+    ["comment", /^#.*/],
+    ["keyword", /^!/],
   ]),
   python: rules([
     ["comment", /#.*/],

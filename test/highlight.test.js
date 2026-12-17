@@ -34,6 +34,20 @@ test("colours the CSS and JavaScript inside a page", () => {
   assert.ok(found.includes("keyword:const"));
 });
 
+test("colours every line of terminal commands", () => {
+  assert.deepEqual(typed('# save it\ngit add .\ngit commit -m "First" # done\nnpm run dev --open', "terminal"), [
+    "comment:# save it",
+    "keyword:git",
+    "keyword:git",
+    "attr:-m",
+    'string:"First"',
+    "comment:# done",
+    "keyword:npm",
+    "attr:--open",
+  ]);
+  assert.deepEqual(typed("# logs\n*.log\n!keep.log", "ignore"), ["comment:# logs", "keyword:!"]);
+});
+
 test("an apostrophe in text does not start a string", () => {
   assert.deepEqual(typed("<p>Don't stop, it's fine</p>", "jsx"), ["tag:<p", "tag:</p"]);
 });

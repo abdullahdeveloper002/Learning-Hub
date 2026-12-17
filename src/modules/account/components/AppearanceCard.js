@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import ColorDialog from "@/modules/account/components/ColorDialog";
 import SettingsSection from "@/modules/account/components/SettingsSection";
+import { TextSizeStepper } from "@/modules/theme/components/TextSizeMenu";
 import { ACCENTS, contrast, setAccent, useAccent } from "@/modules/theme/lib/accent";
 import { setTheme, useTheme } from "@/modules/theme/lib/theme";
 import SegmentedControl from "@/shared/components/ui/segmented";
@@ -18,10 +19,11 @@ const FOCUS = "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 
 // A tick that shows on both pale and strong colors.
 const tick = (color) => (contrast(color, "#ffffff") >= 3 ? "#ffffff" : "#000000");
 
-// Light or Dark (the header has the same switch), and the app's color.
+// Light or Dark and the text size (the header has both too), and the app's color.
 export default function AppearanceCard() {
   const t = useTranslations("settings.appearance");
   const common = useTranslations("settings");
+  const words = useTranslations("common");
   const options = THEMES.map((value) => ({ value, label: t(value) }));
   const theme = useTheme();
   const accent = useAccent();
@@ -46,6 +48,10 @@ export default function AppearanceCard() {
         description={common("savedInBrowser")}
         action={<SegmentedControl label={t("theme")} options={options} value={theme} onChange={setTheme} />}
       >
+        <div className="flex items-center justify-between gap-4 border-b border-border px-6 py-4 text-sm font-medium text-foreground">
+          {words("textSize")}
+          <TextSizeStepper />
+        </div>
         <fieldset className="px-6 py-5">
           <legend className="float-start mb-3 w-full text-sm font-medium text-foreground">{t("color")}</legend>
           <div className="clear-both grid max-w-sm grid-cols-8 gap-1.5 sm:gap-2">

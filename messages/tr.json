@@ -1,5 +1,8 @@
 {
   "common": {
+    "textSize": "Yazı boyutu",
+    "smaller": "Daha küçük",
+    "larger": "Daha büyük",
     "close": "Kapat",
     "cancel": "İptal",
     "done": "Bitti",
@@ -91,10 +94,13 @@
     "output": "Çıktı"
   },
   "editor": {
+    "view": "Yazı boyutu ve satır kaydırma",
+    "wrap": "Uzun satırları kaydır",
     "tryIt": "Kendin dene",
     "yourCode": "Kodun",
     "hint": "Ctrl + Enter kodunu çalıştırır",
     "blank": "Biraz kod yaz, sonra Çalıştır'a bas; sayfan burada görünür.",
+    "notLinked": "index.html bu dosyaya bağlı değil, bu yüzden dosya kullanılmıyor. index.html dosyasına şu satırı ekle:",
     "symbols": "Semboller",
     "reset": "Sıfırla",
     "run": "Çalıştır",

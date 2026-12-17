@@ -236,11 +236,12 @@
      wide the whole interface grows with the window instead of staying small in
      the middle. Sizes are in rem, so everything scales together. It stops at
      1.5x, and it never grows faster than the window's height allows (1.9vh),
-     so a wide but short window doesn't end up with content cut off. */
+     so a wide but short window doesn't end up with content cut off.
+     --text-size is the visitor's own choice (modules/theme/lib/text-size.js). */
   /* No `scrollbar-gutter: stable`: on short pages the empty space it keeps
      showed as a gap at the right end of the header. */
   html {
-    font-size: clamp(100%, min(0.8333vw, 1.9vh), 150%);
+    font-size: calc(clamp(100%, min(0.8333vw, 1.9vh), 150%) * var(--text-size, 1));
   }
 
   body {

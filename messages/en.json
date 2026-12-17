@@ -1,5 +1,8 @@
 {
   "common": {
+    "textSize": "Text size",
+    "smaller": "Smaller",
+    "larger": "Larger",
     "close": "Close",
     "cancel": "Cancel",
     "done": "Done",
@@ -91,10 +94,13 @@
     "output": "Output"
   },
   "editor": {
+    "view": "Text size and wrapping",
+    "wrap": "Wrap long lines",
     "tryIt": "Try it yourself",
     "yourCode": "Your code",
     "hint": "Ctrl + Enter runs your code",
     "blank": "Write some code, then press Run to see your page here.",
+    "notLinked": "index.html does not link to this file, so it is not used. Add this line to index.html:",
     "symbols": "Symbols",
     "reset": "Reset",
     "run": "Run",

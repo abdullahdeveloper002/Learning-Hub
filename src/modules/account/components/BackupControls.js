@@ -54,7 +54,7 @@ export default function BackupControls() {
           </p>
         )}
       </div>
-      <div className="flex shrink-0 gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={download}>
           <Download />
           {t("download")}

@@ -1,5 +1,8 @@
 {
   "common": {
+    "textSize": "Text ka size",
+    "smaller": "Chhota",
+    "larger": "Bara",
     "close": "Band karein",
     "cancel": "Cancel karein",
     "done": "Ho gaya",
@@ -91,10 +94,13 @@
     "output": "Output"
   },
   "editor": {
+    "view": "Text ka size aur line wrap",
+    "wrap": "Lambi lines ko wrap karein",
     "tryIt": "Khud aazmayein",
     "yourCode": "Aap ka code",
     "hint": "Ctrl + Enter se code chalta hai",
     "blank": "Thora code likhein, phir Chalayein dabayein, aap ka page yahan nazar aaye ga.",
+    "notLinked": "index.html is file se juri hui nahi, is liye yeh istemal nahi ho rahi. index.html mein yeh line shamil karein:",
     "symbols": "Nishaan",
     "reset": "Reset",
     "run": "Chalayein",

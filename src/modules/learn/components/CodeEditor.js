@@ -1,23 +1,28 @@
 "use client";
 
-import { IndentIncrease, Play, RotateCcw } from "lucide-react";
+import { ALargeSmall, IndentIncrease, Play, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
-import ColouredCode from "@/modules/learn/components/ColouredCode";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import ColouredCode, { NumberedCode } from "@/modules/learn/components/ColouredCode";
+import PagePreview from "@/modules/learn/components/PagePreview";
+import { CODE_SIZES, setEditorView, useEditorView } from "@/modules/learn/lib/editor-view";
 import { KIND_LANGUAGE } from "@/modules/learn/lib/highlight";
 import { pythonLoaded, runPython } from "@/modules/learn/lib/python";
 import { reactDocument } from "@/modules/learn/lib/react";
-import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, linkedDocument, webDocument } from "@/modules/learn/lib/runner";
+import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, webDocument } from "@/modules/learn/lib/runner";
 import { sqlProgram } from "@/modules/learn/lib/sql";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 import CopyButton from "@/shared/components/ui/copy-button";
+import Popover from "@/shared/components/ui/popover";
 import SegmentedControl from "@/shared/components/ui/segmented";
+import SizeStepper from "@/shared/components/ui/size-stepper";
 import { useInBrowser } from "@/shared/hooks/useInBrowser";
 
 const LINE_REM = 1.5;
 const MIN_LINES = 10;
 const MAX_LINES = 22;
+const MAX_REM = 36; // for a big text size
 
 const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js", py: "main.py", sql: "query.sql", react: "App.jsx" };
 // Signs that are slow to find on a phone's keyboard, the most used first.
@@ -29,6 +34,9 @@ const SYMBOLS = {
   sql: ["*", ",", "(", ")", "'", "=", "<", ">", ";", "-"],
   react: ["<", ">", "/", "{", "}", "(", ")", "=", '"', ";", "[", "]", "'"],
 };
+// Both layers of the code must break their lines at the same place, so both keep
+// the same room free for a scrollbar.
+const WRAPPED = "whitespace-pre-wrap break-words [scrollbar-gutter:stable]";
 const LEVELS = { error: "text-danger", warn: "text-warning", log: "text-foreground", info: "text-foreground" };
 
 // "Try it yourself": edit the code and see the result. With little room (a
@@ -46,8 +54,10 @@ const LEVELS = { error: "text-danger", warn: "text-warning", log: "text-foregrou
 // panels (the playground, a challenge): no card, as tall as its place. `toolbar`
 // takes the place of the title, and `footer` goes at the bottom.
 //
-// `linked` is the other file of a page made of two: the style.css of an HTML
-// page, or the index.html that the CSS belongs to.
+// The size of the code and wrapping are the learner's choice (editor-view.js).
+//
+// `linked` holds the other files of a page made of three: { web, css, js }, its
+// index.html, style.css and script.js. Then the result is that whole page.
 export default function CodeEditor({
   initialCode,
   startCode = initialCode,
@@ -68,12 +78,7 @@ export default function CodeEditor({
   const inPython = kind === "py" || kind === "sql"; // SQL runs inside Python
   const [running, setRunning] = useState(inPython);
   const [preview, setPreview] = useState(null); // the built React page
-  // The page a web or css run shows.
-  function pageFor(source) {
-    if (linked !== undefined) return kind === "css" ? linkedDocument(linked, source) : linkedDocument(source, linked);
-    return kind === "css" ? cssDocument(source) : webDocument(source);
-  }
-  const prints = kind === "js" || inPython;
+  const prints = inPython || (kind === "js" && !linked);
   const stopPython = useRef(null);
   // The frames are only made in the browser, so their load event can't be missed.
   const inBrowser = useInBrowser();
@@ -85,7 +90,20 @@ export default function CodeEditor({
   const runId = useRef(0);
 
   const lineCount = code.split("\n").length;
-  const height = `${Math.min(Math.max(lineCount, MIN_LINES), MAX_LINES) * LINE_REM + 1.5}rem`;
+  const { size, wrap } = useEditorView();
+  const scale = size / 100;
+  const height = `${Math.min(Math.min(Math.max(lineCount, MIN_LINES), MAX_LINES) * LINE_REM * scale + 1.5, MAX_REM)}rem`;
+  // Room for the line numbers: as wide as the biggest one.
+  const gutter = `calc(${Math.max(2, String(lineCount).length)}ch + 1.5rem)`;
+
+  // The numbers and the coloured code follow the box you type in.
+  function followScroll() {
+    const { scrollTop, scrollLeft } = boxRef.current;
+    if (gutterRef.current) gutterRef.current.scrollTop = scrollTop;
+    coloursRef.current.scrollTop = scrollTop;
+    coloursRef.current.scrollLeft = scrollLeft;
+  }
+  useLayoutEffect(followScroll, [size, wrap]);
 
   // What a JavaScript run prints.
   useEffect(() => {
@@ -176,7 +194,7 @@ export default function CodeEditor({
 
   const resultName = prints ? t("console") : t("result");
   // HTML with nothing in it yet makes a blank page: say what to do instead.
-  const blank = kind === "web" && !run.code.replace(/<!--[\s\S]*?(?:-->|$)/g, "").trim();
+  const blank = kind === "web" && !linked && !run.code.replace(/<!--[\s\S]*?(?:-->|$)/g, "").trim();
   // Beside the title or the toolbar; a challenge has neither, so there it joins the other buttons.
   const hasTopBar = !fill || Boolean(toolbar);
   const runButton = (
@@ -206,7 +224,7 @@ export default function CodeEditor({
         </div>
       )}
 
-      <div dir="ltr" className={`grid min-h-0 flex-1 grid-cols-1 ${rows}`} style={fill ? undefined : { "--code-height": height }}>
+      <div dir="ltr" className={`grid min-h-0 flex-1 grid-cols-1 ${rows}`} style={{ "--code-scale": scale, "--code-height": height }}>
         <PaneBar>
           <SegmentedControl
             label={t("yourCode")}
@@ -220,6 +238,22 @@ export default function CodeEditor({
           />
           <span className="truncate font-mono text-xs text-fg-muted @max-lg:hidden">{FILE_NAMES[kind]}</span>
           <div className="ms-auto flex shrink-0 items-center gap-1">
+            {/* On a phone the box lines up with the bar, not the button, so it stays on the screen. */}
+            <Popover label={t("view")} icon={<ALargeSmall className="size-5" />} className="@max-lg:static">
+              <div className="flex items-center justify-between gap-6">
+                {common("textSize")}
+                <SizeStepper label={common("textSize")} sizes={CODE_SIZES} value={size} onChange={(next) => setEditorView({ size: next })} />
+              </div>
+              <label className="mt-2 flex min-h-9 cursor-pointer items-center justify-between gap-6">
+                {t("wrap")}
+                <input
+                  type="checkbox"
+                  checked={wrap}
+                  onChange={(event) => setEditorView({ wrap: event.target.checked })}
+                  className="size-5 accent-(--brand)"
+                />
+              </label>
+            </Popover>
             {hasTopBar && <CopyButton value={code} label={common("copyCode")} />}
             <Button size="sm" variant="ghost" onClick={reset} disabled={code === initialCode} aria-label={t("reset")} data-tip={t("reset")}>
               <RotateCcw />
@@ -232,20 +266,28 @@ export default function CodeEditor({
         <div className={`flex min-h-0 min-w-0 flex-col bg-surface ${view === "code" ? "" : "@max-lg:hidden"}`}>
           <SymbolKeys symbols={SYMBOLS[kind]} indent={indent} onType={type} />
           {/* 16px letters on touch screens: with smaller ones an iPhone zooms the page when you tap the box. */}
-          <div className="flex min-h-0 min-w-0 flex-1 font-mono text-[0.8125rem] leading-6 pointer-coarse:text-[1rem]">
-            <pre
-              ref={gutterRef}
-              aria-hidden="true"
-              className="w-10 shrink-0 select-none overflow-hidden py-3 pr-2 text-right text-fg-faint @lg:w-12 @lg:pr-3"
-            >
-              {Array.from({ length: lineCount }, (_, i) => i + 1).join("\n")}
-              {"\n\n"}
-            </pre>
+          <div className="flex min-h-0 min-w-0 flex-1 font-mono text-[calc(0.8125rem*var(--code-scale))] leading-[calc(1.5rem*var(--code-scale))] pointer-coarse:text-[calc(1rem*var(--code-scale))]">
+            {!wrap && (
+              <pre
+                ref={gutterRef}
+                aria-hidden="true"
+                style={{ width: gutter }}
+                className="shrink-0 select-none overflow-hidden py-3 pr-3 text-right text-fg-faint"
+              >
+                {Array.from({ length: lineCount }, (_, i) => i + 1).join("\n")}
+                {"\n\n"}
+              </pre>
+            )}
             {/* The coloured code lies under the box you type in, whose own letters
                 are invisible. Both use the same letters and spacing, and scroll together. */}
             <div className="relative min-w-0 flex-1">
-              <pre ref={coloursRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden px-2 py-3 text-foreground">
-                <ColouredCode code={code} language={KIND_LANGUAGE[kind]} />
+              <pre
+                ref={coloursRef}
+                aria-hidden="true"
+                style={wrap ? { paddingLeft: `calc(${gutter} + 0.5rem)` } : undefined}
+                className={`pointer-events-none absolute inset-0 overflow-hidden px-2 py-3 text-foreground ${wrap ? WRAPPED : ""}`}
+              >
+                {wrap ? <NumberedCode code={code} language={KIND_LANGUAGE[kind]} /> : <ColouredCode code={code} language={KIND_LANGUAGE[kind]} />}
                 {"\n\n"}
               </pre>
               <textarea
@@ -254,17 +296,14 @@ export default function CodeEditor({
                 value={code}
                 onChange={(e) => edit(e.target.value)}
                 onKeyDown={onKeyDown}
-                onScroll={(e) => {
-                  gutterRef.current.scrollTop = e.currentTarget.scrollTop;
-                  coloursRef.current.scrollTop = e.currentTarget.scrollTop;
-                  coloursRef.current.scrollLeft = e.currentTarget.scrollLeft;
-                }}
-                wrap="off"
+                onScroll={followScroll}
+                wrap={wrap ? "soft" : "off"}
+                style={wrap ? { paddingLeft: `calc(${gutter} + 0.5rem)` } : undefined}
                 spellCheck={false}
                 autoCapitalize="off"
                 autoComplete="off"
                 autoCorrect="off"
-                className="absolute inset-0 size-full resize-none whitespace-pre bg-transparent px-2 py-3 text-transparent caret-foreground outline-none selection:bg-brand/25 selection:text-transparent"
+                className={`absolute inset-0 size-full resize-none bg-transparent px-2 py-3 text-transparent caret-foreground outline-none selection:bg-brand/25 selection:text-transparent ${wrap ? WRAPPED : "whitespace-pre"}`}
               />
             </div>
           </div>
@@ -283,10 +322,10 @@ export default function CodeEditor({
             <div
               role="log"
               aria-label={t("consoleOutput")}
-              className="h-full overflow-auto bg-surface px-4 py-3 font-mono text-[0.8125rem] leading-6"
+              className="h-full overflow-auto bg-surface px-4 py-3 font-mono text-[calc(0.8125rem*var(--code-scale))] leading-[calc(1.5rem*var(--code-scale))]"
             >
               {output.map((line, i) => (
-                <p key={i} className={`min-h-6 ${kind === "sql" && line.level === "log" ? "whitespace-pre" : "whitespace-pre-wrap break-words"} ${LEVELS[line.level]}`}>
+                <p key={i} className={`min-h-[1lh] ${kind === "sql" && line.level === "log" ? "whitespace-pre" : "whitespace-pre-wrap break-words"} ${LEVELS[line.level]}`}>
                   {line.text}
                 </p>
               ))}
@@ -310,6 +349,8 @@ export default function CodeEditor({
                 />
               )}
             </div>
+          ) : linked ? (
+            inBrowser && <PagePreview key={run.id} files={{ ...linked, [kind]: run.code }} kind={kind} opening={run.id === 0} />
           ) : (
             <div className={`h-full ${blank ? "flex items-center justify-center bg-surface p-6" : "bg-white"}`}>
               {blank && <p dir="auto" className="text-center text-sm text-fg-subtle">{t("blank")}</p>}
@@ -318,7 +359,7 @@ export default function CodeEditor({
                   key={kind === "react" ? preview.id : run.id}
                   title={t("resultOfCode")}
                   sandbox={WEB_SANDBOX}
-                  srcDoc={kind === "react" ? preview.doc : pageFor(run.code)}
+                  srcDoc={kind === "react" ? preview.doc : kind === "css" ? cssDocument(run.code) : webDocument(run.code)}
                   className="size-full"
                 />
               )}
@@ -334,7 +375,7 @@ export default function CodeEditor({
 // The bar above the code, and above the result.
 function PaneBar({ className = "", children }) {
   return (
-    <div className={`flex min-h-10 min-w-0 items-center gap-3 border-b border-border bg-muted/50 py-1 pl-4 pr-2 @lg:pr-3 ${className}`}>{children}</div>
+    <div className={`relative flex min-h-10 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-border bg-muted/50 py-1 pl-4 pr-2 @lg:pr-3 ${className}`}>{children}</div>
   );
 }
 
