@@ -8,17 +8,6 @@ const lesson = {
     { definition: "A repository is a project folder that Git tracks. You create one with `git init`, or you copy an existing one with `git clone`." },
     "A repository starts with one command, run inside your project folder. After that, Git watches the folder and keeps its history in a hidden `.git` directory.",
 
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["index.html", "style.css"], note: "A normal project folder with two files. Git is not watching it yet." },
-          { cells: ["index.html", "style.css", ".git"], mark: [".git"], note: "`git init` creates a hidden folder called .git inside it. This is where Git keeps the whole history." },
-          { cells: ["index.html", "style.css", ".git"], mark: [".git"], done: ["index.html", "style.css"], note: "Now the folder is a repository: your files plus the history in .git. Nothing is saved yet. Your first commit comes next." },
-        ],
-      },
-    },
-
     { heading: "Create a repository" },
     { syntax: "git init\ngit init <folder-name>" },
     {

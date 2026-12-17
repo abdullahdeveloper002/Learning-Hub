@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { codeLanguage, highlight } from "@/modules/learn/lib/highlight";
 import CopyButton from "@/shared/components/ui/copy-button";
 
-const NAMES = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX", python: "Python", terminal: "Terminal", ignore: ".gitignore", text: "Text" };
+const NAMES = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX", python: "Python", sql: "SQL", terminal: "Terminal", ignore: ".gitignore", text: "Text" };
 const COLOURS = {
   comment: "text-fg-subtle",
   tag: "text-code-keyword",

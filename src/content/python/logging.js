@@ -35,20 +35,6 @@ const lesson = {
       ],
     },
 
-    "Watch which messages come through for different levels.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"], note: "Five levels, from the least to the most important. A message appears only if its level is at or above the logger's level." },
-          { cells: ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"], labels: { level: 2 }, mark: ["WARNING", "ERROR", "CRITICAL"], note: "The default level is `WARNING`. Only `warning`, `error` and `critical` messages appear." },
-          { cells: ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"], labels: { level: 1 }, mark: ["INFO", "WARNING", "ERROR", "CRITICAL"], note: "`level=logging.INFO` lets `info` messages through as well." },
-          { cells: ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"], labels: { level: 0 }, mark: ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"], note: "`level=logging.DEBUG` shows everything." },
-          { cells: ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"], labels: { level: 3 }, mark: ["ERROR", "CRITICAL"], note: "`level=logging.ERROR` hides everything except errors and critical problems." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "import logging\n\nlogging.basicConfig(level=logging.INFO, format=\"%(levelname)s: %(message)s\")\n\nlogging.debug(\"details\")\nlogging.info(\"normal event\")\nlogging.warning(\"be careful\")\nlogging.error(\"it failed\")\n\nlogger = logging.getLogger(__name__)\nlogger.info(\"from my module\")" },
     {

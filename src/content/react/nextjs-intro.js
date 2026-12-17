@@ -13,19 +13,6 @@ const lesson = {
       caption: "Next.js sits on top of React and adds what a full site needs."
     },
 
-    {
-      steps: {
-        lanes: ["Browser", "Next.js server", "Page"],
-        frames: [
-          { lanes: [["GET /about"], [], []], mark: ["GET /about"], note: "A visitor opens /about. The browser asks the Next.js server for that address." },
-          { lanes: [[], ["app/about/page.js"], []], mark: ["app/about/page.js"], note: "Next.js finds the page from the folder name. You wrote no router code." },
-          { lanes: [[], ["run on server"], []], mark: ["run on server"], note: "A server component runs on the server. It can read data directly." },
-          { lanes: [[], [], ["HTML"]], mark: ["HTML"], note: "The result is plain HTML, ready to show. Search engines can read it." },
-          { lanes: [["HTML shown"], [], []], mark: ["HTML shown"], note: "The browser shows the page quickly. Client components then wake up so buttons and forms work." },
-        ],
-      },
-    },
-
     { heading: "Pages from folders" },
     "In the `app` folder, each folder is a part of the address, and a file named `page.js` is the page at that address. You do not write any router code.",
     {

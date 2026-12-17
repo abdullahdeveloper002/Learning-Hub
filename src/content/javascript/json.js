@@ -21,17 +21,6 @@ const lesson = {
       caption: "Only text travels between the two. Each side turns its value into text and back.",
     },
 
-    "Watch a value become text and then become a value again.",
-    {
-      steps: {
-        lanes: ["JavaScript value", "JSON text"],
-        frames: [
-          { lanes: [["{ name: \"Ana\" }"], []], note: "`user` is a JavaScript object." },
-          { lanes: [["{ name: \"Ana\" }"], ["{\"name\":\"Ana\"}"]], mark: ["{\"name\":\"Ana\"}"], note: "`JSON.stringify(user)` makes text. The object itself stays as it is." },
-          { lanes: [["{ name: \"Ana\" }", "{ name: \"Ana\" }"], ["{\"name\":\"Ana\"}"]], note: "`JSON.parse(text)` builds a new object from the text. It looks the same, but it is a separate copy." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const text = JSON.stringify(value, null, spaces);\nconst value = JSON.parse(text);" },
     {

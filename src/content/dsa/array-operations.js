@@ -35,32 +35,12 @@ list.sort((a, b) => a - b);                     // sort` },
     "To insert in the middle, first make room. Move the items one place to the right, starting with the last one. Then write the new item. The array needs a free place for this.",
     { cells: [1, 9, 11, 13, ""], mark: [4], caption: "Before: we want to put 10 at index 2." },
     { cells: [1, 9, 10, 11, 13], mark: [2], caption: "After: 11 and 13 moved right to keep the order." },
-    {
-      steps: {
-        frames: [
-          { cells: [1, 9, 11, 13, ""], note: "We want to put 10 at index 2. The last place is free." },
-          { cells: [1, 9, 11, "", 13], mark: [13], note: "Move 13 one place to the right, into the free place." },
-          { cells: [1, 9, "", 11, 13], mark: [11], note: "Move 11 one place to the right. Now index 2 is free." },
-          { cells: [1, 9, 10, 11, 13], mark: [10], note: "Write 10 at index 2. The order is kept." },
-        ],
-      },
-    },
     "If any position will do, add the item at the end. Nothing has to move.",
 
     { heading: "Deletion" },
     "Removing an item leaves a hole. Move every item after it one place to the left.",
     { cells: [1, 9, 11, 13, 8], mark: [2], caption: "Before: delete 11 at index 2." },
     { cells: [1, 9, 13, 8, ""], mark: [2], caption: "After: 13 and 8 moved left." },
-    {
-      steps: {
-        frames: [
-          { cells: [1, 9, 11, 13, 8], mark: [11], note: "Delete 11, which is at index 2." },
-          { cells: [1, 9, "", 13, 8], note: "Remove 11. This leaves a hole at index 2." },
-          { cells: [1, 9, 13, "", 8], mark: [13], note: "Move 13 one place to the left, into the hole." },
-          { cells: [1, 9, 13, 8, ""], mark: [8], note: "Move 8 one place to the left. The hole is now at the end." },
-        ],
-      },
-    },
     "If the order does not matter, move the last item into the hole instead. That is one step.",
 
     { heading: "Searching and sorting" },

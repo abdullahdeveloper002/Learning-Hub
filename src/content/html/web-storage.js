@@ -57,39 +57,7 @@ localStorage.removeItem("key");`,
       ],
     },
 
-    "Both stores keep text in the browser. Step through a day: the page saves a value, you close the tab, and you come back later.",
-    {
-      steps: {
-        lanes: ["Page code", "localStorage", "sessionStorage"],
-        frames: [
-          { lanes: [[], [], []], note: "A first visit. Both stores are empty." },
-          {
-            lanes: [["save theme", "save step"], [], []],
-            mark: ["save theme", "save step"],
-            note: "The page runs `localStorage.setItem(\"theme\", \"dark\")` and `sessionStorage.setItem(\"step\", \"2\")`.",
-          },
-          {
-            lanes: [[], ["theme=dark"], ["step=2"]],
-            mark: ["theme=dark", "step=2"],
-            note: "Both values are saved in the browser, as text.",
-          },
-          {
-            lanes: [[], ["theme=dark"], []],
-            note: "You close the tab. `sessionStorage` is cleared. `localStorage` stays.",
-          },
-          {
-            lanes: [["read theme"], ["theme=dark"], []],
-            mark: ["read theme"],
-            note: "Next day you open the site again. The page asks for `localStorage.getItem(\"theme\")`.",
-          },
-          {
-            lanes: [["dark"], ["theme=dark"], []],
-            mark: ["dark"],
-            note: "It gets \"dark\" back, so the page can use the dark theme straight away.",
-          },
-        ],
-      },
-    },
+    "Both stores keep text in the browser. After you close the tab and come back later, `localStorage` still has its value and `sessionStorage` is empty.",
 
     { heading: "Examples" },
     "Count visits. (The short name `output` finds the element with that `id`.) The value comes back as a string, so `Number` turns it into a number before adding 1.",

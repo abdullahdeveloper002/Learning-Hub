@@ -12,18 +12,6 @@ const lesson = {
     "Any piece of code that produces a value is called an expression. `77`, `\"Sam\"` and `7 + 8` are all expressions. In `7 + 8`, the `+` is the operator, `7` and `8` are the operands and `15` is the result.",
     { tree: ["+", "2", ["*", "3", "4"]], caption: "2 + 3 * 4: the lower part is worked out first, so the answer is 14" },
 
-    "Watch the order in which `2 + 3 * 4` is worked out.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["2", "+", "3", "*", "4"], note: "`2 + 3 * 4` has two operators. JavaScript does `*` before `+`." },
-          { cells: ["2", "+", "3", "*", "4"], mark: ["3", "*", "4"], note: "First it does `3 * 4`." },
-          { cells: ["2", "+", "12"], mark: ["12"], note: "`3 * 4` gives 12. What is left is `2 + 12`." },
-          { cells: ["14"], mark: ["14"], note: "`2 + 12` gives 14. To add first, write `(2 + 3) * 4`, which gives 20." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "left operator right\n!value\nname += value;\nname++;" },
     {

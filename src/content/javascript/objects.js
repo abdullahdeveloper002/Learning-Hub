@@ -14,18 +14,6 @@ const lesson = {
     },
     "A function stored in an object is called a method. Destructuring pulls values out into variables in one line.",
 
-    "Watch an object change as you add, change and delete properties.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["name: Ana", "age: 20"], note: "`const user = { name: \"Ana\", age: 20 }` makes an object with two properties." },
-          { cells: ["name: Ana", "age: 21"], mark: ["age: 21"], note: "`user.age = 21` changes the value of an existing property." },
-          { cells: ["name: Ana", "age: 21", "city: Rome"], mark: ["city: Rome"], note: "`user.city = \"Rome\"` adds a new property." },
-          { cells: ["age: 21", "city: Rome"], note: "`delete user.name` removes a property." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const object = {\n  key: value,\n  method() {\n    return this.key;\n  },\n};\n\nobject.key\nobject[\"key\"]\nobject.method()" },
     {

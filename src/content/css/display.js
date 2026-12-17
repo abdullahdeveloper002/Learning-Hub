@@ -62,18 +62,6 @@ const lesson = {
     "`display: none` takes the element out of the layout, so the others close the gap. `visibility: hidden` only makes it invisible, and its place stays empty.",
     { cells: ["A", "", "C"], under: ["", "B", ""], caption: "visibility: hidden on B: the box is not seen, but its space is kept." },
     { cells: ["A", "C"], under: ["", ""], caption: "display: none on B: no space is kept, so C moves next to A." },
-    "Now watch the two ways, one after the other.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["A", "B", "C"], note: "Three boxes in a row." },
-          { cells: ["A", "B (hidden)", "C"], mark: ["B (hidden)"], note: "visibility: hidden. B cannot be seen, but its space stays. C does not move." },
-          { cells: ["A", "B", "C"], note: "Back to normal." },
-          { cells: ["A", "C"], mark: ["C"], note: "display: none. B is removed completely and its space is gone. C moves next to A." },
-        ],
-      },
-    },
     { heading: "Common mistakes" },
     { list: [
         "Setting `width` or `height` on an inline element and seeing no change.",

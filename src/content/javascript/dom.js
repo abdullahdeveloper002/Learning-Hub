@@ -12,18 +12,6 @@ const lesson = {
 
     { tree: ["document", ["html", ["head", "title"], ["body", "h1", "p"]]], mark: ["document"], caption: "The page as a tree of objects" },
 
-    "Watch a new element go from memory into the page.",
-    {
-      steps: {
-        lanes: ["Made in memory", "In the page"],
-        frames: [
-          { lanes: [[], ["ul"]], note: "The page has an empty `ul`." },
-          { lanes: [["li"], ["ul"]], mark: ["li"], note: "`document.createElement(\"li\")` makes a new element. It only exists in memory, so you cannot see it yet." },
-          { lanes: [["li"], ["ul"]], mark: ["li"], note: "`li.textContent = \"New\"` gives it some text. It is still not in the page." },
-          { lanes: [[], ["ul", "li"]], mark: ["li"], note: "`ul.append(li)` puts it inside the `ul`. Now it shows on the page." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const element = document.querySelector(\"selector\");\n\nelement.textContent = \"new text\";\nelement.classList.add(\"name\");\nelement.addEventListener(\"click\", handler);" },
     {

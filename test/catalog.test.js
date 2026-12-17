@@ -7,10 +7,11 @@ import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
 import react from "@/content/react/index";
+import sql from "@/content/sql/index";
 import { toCatalog, withLessons } from "@/modules/learn/data/catalog";
 import { parseCoursePath } from "@/modules/learn/data/paths";
 
-const content = [html, css, javascript, react, python, dsa, git];
+const content = [html, css, javascript, react, python, sql, dsa, git];
 
 test("the browser's course list has every topic and none of the lesson text", () => {
   const full = withLessons(content);

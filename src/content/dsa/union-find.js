@@ -26,30 +26,7 @@ const lesson = {
       caption: "Path compression: the first search pays, and later searches are almost free.",
     },
 
-    {
-      steps: {
-        frames: [
-          { cells: ["0→0", "1→1", "2→2", "3→3", "4→4", "5→5"], note: "Six items. Each box means item→parent. Everyone is their own parent, so every item is alone." },
-          { cells: ["0→0", "1→0", "2→2", "3→3", "4→4", "5→5"], mark: ["1→0"], note: "union(0, 1): the root of 1 is 1. Make 1 point to 0. They are in one group now." },
-          { cells: ["0→0", "1→0", "2→0", "3→3", "4→4", "5→5"], mark: ["2→0"], note: "union(0, 2): the root of 2 is 2. Make 2 point to 0. They are in one group now." },
-          { cells: ["0→0", "1→0", "2→0", "3→3", "4→3", "5→5"], mark: ["4→3"], note: "union(3, 4): the root of 4 is 4. Make 4 point to 3. They are in one group now." },
-        ],
-      },
-    },
-
-    "Now path compression. A long chain is made flat by one find.",
-    {
-      steps: {
-        frames: [
-          { cells: ["0→0", "1→0", "2→1", "3→2", "4→3"], mark: ["4→3"], note: "A long chain. 4 points to 3, 3 to 2, 2 to 1, and 1 to the root 0." },
-          { cells: ["0→0", "1→0", "2→1", "3→2", "4→3"], mark: ["4→3", "3→2", "2→1", "1→0", "0→0"], note: "find(4) walks all the way up: 4, 3, 2, 1, 0. The root is 0. This is slow." },
-          { cells: ["0→0", "1→0", "2→1", "3→2", "4→0"], mark: ["4→0"], note: "Path compression: point 4 straight at the root, 0." },
-          { cells: ["0→0", "1→0", "2→1", "3→0", "4→0"], mark: ["3→0"], note: "Path compression: point 3 straight at the root, 0." },
-          { cells: ["0→0", "1→0", "2→0", "3→0", "4→0"], mark: ["2→0"], note: "Path compression: point 2 straight at the root, 0." },
-          { cells: ["0→0", "1→0", "2→0", "3→0", "4→0"], done: ["0→0", "1→0", "2→0", "3→0", "4→0"], note: "Now every item points to 0. The next find(4) takes one step." },
-        ],
-      },
-    },
+    "Path compression makes a long chain flat with one find.",
 
     { heading: "Syntax" },
     { syntax: `const parent = Array.from({ length: n }, (_, i) => i);

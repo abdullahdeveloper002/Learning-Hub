@@ -9,18 +9,6 @@ const lesson = {
     { definition: "Every element on a page is an object. With its properties and methods you can read and change its text, HTML, attributes and classes, and add or remove elements." },
     "`console.log(element)` shows an element as HTML in the console. `console.dir(element)` shows it as an object, with all its properties.",
 
-    "Watch the classes of a button change.",
-    {
-      steps: {
-        lanes: ["Classes of the button"],
-        frames: [
-          { lanes: [["btn"]], note: "The button starts with one class: `btn`." },
-          { lanes: [["btn", "active"]], mark: ["active"], note: "`button.classList.add(\"active\")` adds the class `active`." },
-          { lanes: [["btn"]], note: "`button.classList.toggle(\"active\")` removes it, because it was there." },
-          { lanes: [["btn", "active"]], mark: ["active"], note: "`toggle(\"active\")` again adds it, because it was not there. Each call flips it." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "element.textContent = \"text\";\nelement.setAttribute(\"name\", \"value\");\nelement.classList.toggle(\"name\");\n\nconst item = document.createElement(\"li\");\nparent.append(item);\nitem.remove();" },
     {

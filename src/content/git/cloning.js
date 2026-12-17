@@ -21,22 +21,6 @@ const lesson = {
       caption: "You download the project once. After that you commit on your machine and send the work back with `git push`.",
     },
 
-    {
-      // A copy has an invisible mark after its name, so it appears as a new box
-      // instead of the first box moving.
-      steps: {
-        lanes: ["GitHub", "Your computer"],
-        frames: [
-          { lanes: [["C1", "C2", "C3"], []], note: "The project lives on GitHub with three commits. Your computer has nothing yet." },
-          { lanes: [["C1", "C2", "C3"], ["C1​", "C2​", "C3​"]], note: "`git clone` copies the whole project and its full history to your computer." },
-          { lanes: [["C1", "C2", "C3"], ["C1​", "C2​", "C3​", "C4"]], mark: ["C4"], note: "You commit your own work, C4. Only your computer has it." },
-          { lanes: [["C1", "C2", "C3", "C4​"], ["C1​", "C2​", "C3​", "C4"]], mark: ["C4​"], note: "`git push` sends C4 to GitHub." },
-          { lanes: [["C1", "C2", "C3", "C4​", "C5"], ["C1​", "C2​", "C3​", "C4"]], mark: ["C5"], note: "A teammate pushes C5 to GitHub. You do not have it yet." },
-          { lanes: [["C1", "C2", "C3", "C4​", "C5"], ["C1​", "C2​", "C3​", "C4", "C5​"]], mark: ["C5​"], note: "`git pull` brings C5 to your computer. Both sides match again." },
-        ],
-      },
-    },
-
     { heading: "Two ways to clone" },
     {
       table: [

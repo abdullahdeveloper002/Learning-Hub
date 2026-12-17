@@ -23,22 +23,6 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        frames: [
-          { cells: [64, 25, 12, 22, 11], note: "An unsorted list. Selection sort finds the smallest item and puts it first, then repeats on the rest." },
-          { cells: [64, 25, 12, 22, 11], mark: [11], note: "Pass 1: the smallest of the rest is 11, at index 4." },
-          { cells: [11, 25, 12, 22, 64], mark: [11], done: [11], note: "Swap 11 with 64. 11 is now in its final place." },
-          { cells: [11, 25, 12, 22, 64], mark: [12], done: [11], note: "Pass 2: the smallest of the rest is 12, at index 2." },
-          { cells: [11, 12, 25, 22, 64], mark: [12], done: [11, 12], note: "Swap 12 with 25. 12 is now in its final place." },
-          { cells: [11, 12, 25, 22, 64], mark: [22], done: [11, 12], note: "Pass 3: the smallest of the rest is 22, at index 3." },
-          { cells: [11, 12, 22, 25, 64], mark: [22], done: [11, 12, 22], note: "Swap 22 with 25. 22 is now in its final place." },
-          { cells: [11, 12, 22, 25, 64], mark: [25], done: [11, 12, 22, 25], note: "Pass 4: the smallest of the rest is 25. It is already in the right place." },
-          { cells: [11, 12, 22, 25, 64], done: [11, 12, 22, 25, 64], note: "The last item is left alone, so the whole list is sorted." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `for (let i = 0; i < list.length - 1; i++) {
   let min = i;

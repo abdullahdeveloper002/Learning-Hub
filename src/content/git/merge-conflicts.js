@@ -8,19 +8,6 @@ const lesson = {
     { definition: "A merge conflict happens when Git cannot combine two changes to the same lines on its own. Git stops and asks you to choose." },
     "Conflicts look scary the first time, but they are a normal part of team work. Git is not broken. It is telling you that two people made different decisions about the same lines, and only a person can decide which one is right.",
 
-    {
-      steps: {
-        lanes: ["main", "dev", "File after the merge"],
-        stack: [2],
-        frames: [
-          { lanes: [["color: red"], ["color: blue"], []], note: "Both branches changed the same line of the same file. main says red. dev says blue." },
-          { lanes: [["color: red"], ["color: blue"], [">>>>>>> dev", "color: blue", "=======", "color: red", "<<<<<<< main"]], mark: ["<<<<<<< main", "=======", ">>>>>>> dev"], note: "Git cannot choose. It writes both versions into the file, between markers, and stops the merge." },
-          { lanes: [["color: red"], ["color: blue"], ["color: blue"]], mark: ["color: blue"], note: "You open the file, delete the markers and keep the line you want. Here you keep blue." },
-          { lanes: [["color: red"], ["color: blue"], ["color: blue"]], done: ["color: blue"], note: "Then `git add` the file and `git commit`. The conflict is solved and the merge is finished." },
-        ],
-      },
-    },
-
     { heading: "Why conflicts happen" },
     {
       list: [

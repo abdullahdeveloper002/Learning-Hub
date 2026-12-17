@@ -8,21 +8,6 @@ const lesson = {
     { definition: "Python has two everyday number types: `int` for whole numbers and `float` for numbers with a decimal point." },
     "You can calculate with them directly. Python follows the normal order of maths: powers first, then multiply and divide, then add and subtract.",
 
-    "Watch the same two numbers go through four different operators.",
-    {
-      steps: {
-        lanes: ["Calculation", "Result"],
-        frames: [
-          { lanes: [["7 / 2", "7 // 2", "7 % 2", "2 ** 3"], []], note: "Four calculations. The first three use the numbers 7 and 2." },
-          { lanes: [["7 / 2", "7 // 2", "7 % 2", "2 ** 3"], ["3.5"]], mark: ["7 / 2", "3.5"], note: "`/` divides, and always gives a float." },
-          { lanes: [["7 / 2", "7 // 2", "7 % 2", "2 ** 3"], ["3.5", "3"]], mark: ["7 // 2", "3"], note: "`//` divides and drops everything after the decimal point." },
-          { lanes: [["7 / 2", "7 // 2", "7 % 2", "2 ** 3"], ["3.5", "3", "1"]], mark: ["7 % 2", "1"], note: "`%` gives the remainder. 7 is 2 × 3, with 1 left over." },
-          { lanes: [["7 / 2", "7 // 2", "7 % 2", "2 ** 3"], ["3.5", "3", "1", "8"]], mark: ["2 ** 3", "8"], note: "`**` is the power: 2 × 2 × 2 is 8." },
-          { lanes: [["0.1 + 0.2"], ["0.30000000000000004"]], mark: ["0.30000000000000004"], note: "Floats are stored in binary, so a tiny error can show. `round(0.1 + 0.2, 2)` gives 0.3." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "a + b\nround(number, places)\nimport math\nmath.sqrt(number)" },
     {

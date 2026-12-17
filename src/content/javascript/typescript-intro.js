@@ -29,18 +29,6 @@ const lesson = {
       caption: "The same mistake, found at a different time",
     },
 
-    "Watch TypeScript turn into JavaScript.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["app.ts", "type check", "app.js", "browser"], mark: ["app.ts"], note: "You write `app.ts`: JavaScript with types, such as `price: number`." },
-          { cells: ["app.ts", "type check", "app.js", "browser"], mark: ["type check"], done: ["app.ts"], note: "The TypeScript tool checks the types. If you pass the text \"5\" where a number is needed, it reports the mistake now, before anything runs." },
-          { cells: ["app.ts", "type check", "app.js", "browser"], mark: ["app.js"], done: ["app.ts", "type check"], note: "When the check passes, the types are removed. What is left is a normal `app.js` file." },
-          { cells: ["app.ts", "type check", "app.js", "browser"], mark: ["browser"], done: ["app.ts", "type check", "app.js"], note: "The browser only ever runs the JavaScript. It never sees the types." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "let name: string = \"Sara\";\nlet age: number = 20;\nlet done: boolean = false;\nlet scores: number[] = [1, 2, 3];\n\nfunction add(a: number, b: number): number {\n  return a + b;\n}" },
     {

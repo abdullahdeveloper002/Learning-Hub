@@ -8,21 +8,6 @@ const lesson = {
     { definition: "Inheritance lets one class receive the methods and attributes of another class." },
     "The class that gives is the parent. The class that receives is the child. The child can add new things and can replace things it does not want as they are.",
 
-    "Watch Python look for a method. It starts with the child and goes up.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["Puppy", "Dog", "Animal", "object"], note: "`Puppy` inherits from `Dog`, and `Dog` from `Animal`. Only `Animal` has a `speak` method." },
-          { cells: ["Puppy", "Dog", "Animal", "object"], mark: ["Puppy"], note: "`p.speak()`: does `Puppy` have `speak`? No." },
-          { cells: ["Puppy", "Dog", "Animal", "object"], done: ["Puppy"], mark: ["Dog"], note: "Does `Dog` have `speak`? No." },
-          { cells: ["Puppy", "Dog", "Animal", "object"], done: ["Puppy", "Dog"], mark: ["Animal"], note: "`Animal` has `speak`. Python runs it and stops looking." },
-          { cells: ["Puppy", "Dog", "Animal", "object"], mark: ["Puppy"], note: "Now `Dog` also has its own `speak`. Start again: `Puppy` has none." },
-          { cells: ["Puppy", "Dog", "Animal", "object"], done: ["Puppy"], mark: ["Dog"], note: "`Dog` has `speak`, so Python runs that one. `Animal.speak` is never used. This is called overriding." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "class Child(Parent):\n    def __init__(self, value, extra):\n        super().__init__(value)\n        self.extra = extra" },
     {

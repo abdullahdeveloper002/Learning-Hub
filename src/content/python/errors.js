@@ -8,22 +8,6 @@ const lesson = {
     { definition: "An exception is an error that happens while a program is running. If nothing handles it, the program stops." },
     "You can catch an exception with `try` and `except`, so your program can respond and carry on. A `SyntaxError` is different: it is found before the program starts.",
 
-    "Watch which parts run. First `int(\"abc\")` fails, then `int(\"5\")` works.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["try", "except", "else", "finally"], mark: ["try"], note: "Python starts in the `try` block and runs `int(\"abc\")`." },
-          { cells: ["try", "except", "else", "finally"], mark: ["try"], note: "`int(\"abc\")` raises a `ValueError`. The rest of the `try` block is skipped." },
-          { cells: ["try", "except", "else", "finally"], done: ["try"], mark: ["except"], note: "Python jumps to the `except ValueError` block and runs it." },
-          { cells: ["try", "except", "else", "finally"], done: ["try", "except"], mark: ["finally"], note: "`finally` runs next. `else` was skipped, because there was an error." },
-          { cells: ["try", "except", "else", "finally"], mark: ["try"], note: "Now `int(\"5\")`. It works, so there is no error." },
-          { cells: ["try", "except", "else", "finally"], done: ["try"], mark: ["else"], note: "No error, so `else` runs. `except` is skipped." },
-          { cells: ["try", "except", "else", "finally"], done: ["try", "else"], mark: ["finally"], note: "`finally` runs again. It always runs, with an error or without." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "try:\n    risky code\nexcept ErrorType as error:\n    what to do\nelse:\n    runs if there was no error\nfinally:\n    always runs" },
     {

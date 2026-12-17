@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, Check, X } from "lucide-react";
 import { Fragment, useId } from "react";
-import { Scene, Steps } from "@/modules/learn/components/Interactive";
+import { Scene } from "@/modules/learn/components/Interactive";
 import LineChart from "@/modules/learn/components/LineChart";
 import LiveCss from "@/modules/learn/components/LiveCss";
 import MovableGraph from "@/modules/learn/components/MovableGraph";
@@ -381,7 +381,6 @@ function Picture({ block }) {
   if (block.commits) return <CommitGraph {...block} />;
   if (block.sequence) return <Sequence {...block} />;
   if (block.compare) return <Compare compare={block.compare} />;
-  if (block.steps) return <Steps steps={block.steps} />;
   if (block.scene) return <Scene scene={block.scene} />;
   if (block.live) return <LiveCss live={block.live} />;
   return <LineChart {...block.chart} />;

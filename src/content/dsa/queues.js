@@ -22,22 +22,6 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: [], note: "The queue is empty." },
-          { cells: ["Sara"], mark: ["Sara"], labels: { "front/back": 0 }, note: "Enqueue Sara. Sara joins at the back." },
-          { cells: ["Sara", "Ali"], mark: ["Ali"], labels: { front: 0, back: 1 }, note: "Enqueue Ali. Ali joins at the back." },
-          { cells: ["Sara", "Ali", "Hina"], mark: ["Hina"], labels: { front: 0, back: 2 }, note: "Enqueue Hina. Hina joins at the back." },
-          { cells: ["Sara", "Ali", "Hina"], mark: ["Sara"], labels: { front: 0, back: 2 }, note: "Sara has waited longest, so Sara is at the front and will leave first." },
-          { cells: ["Ali", "Hina"], labels: { front: 0, back: 1 }, note: "Dequeue. Sara leaves from the front. Everyone moves up one place." },
-          { cells: ["Ali", "Hina", "Omar"], mark: ["Omar"], labels: { front: 0, back: 2 }, note: "Enqueue Omar. Omar joins at the back." },
-          { cells: ["Hina", "Omar"], labels: { front: 0, back: 1 }, note: "Dequeue. Ali leaves from the front. Hina is next." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `// Simple queue
 const queue = [];

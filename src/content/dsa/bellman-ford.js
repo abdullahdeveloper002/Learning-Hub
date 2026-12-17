@@ -40,20 +40,6 @@ const lesson = {
       caption: "Pick Dijkstra when weights are never negative. Pick Bellman-Ford when they can be.",
     },
 
-    {
-      steps: {
-        frames: [
-          { cells: ["A 0", "B ∞", "C ∞", "D ∞"], note: "Start: A is 0 and the rest are ∞. We check the edges in the order B-D, C-B, A-B, A-C, again and again." },
-          { cells: ["A 0", "B 4", "C ∞", "D ∞"], mark: ["B 4"], note: "Pass 1, edge A-B (4): 0 + 4 = 4 is less than ∞, so B becomes 4." },
-          { cells: ["A 0", "B 4", "C 5", "D ∞"], mark: ["C 5"], note: "Pass 1, edge A-C (5): 0 + 5 = 5 is less than ∞, so C becomes 5." },
-          { cells: ["A 0", "B 4", "C 5", "D 7"], mark: ["D 7"], note: "Pass 2, edge B-D (3): 4 + 3 = 7 is less than ∞, so D becomes 7." },
-          { cells: ["A 0", "B 3", "C 5", "D 7"], mark: ["B 3"], note: "Pass 2, edge C-B (-2): 5 + -2 = 3 is less than 4, so B becomes 3." },
-          { cells: ["A 0", "B 3", "C 5", "D 6"], mark: ["D 6"], note: "Pass 3, edge B-D (3): 3 + 3 = 6 is less than 7, so D becomes 6." },
-          { cells: ["A 0", "B 3", "C 5", "D 6"], done: ["A 0", "B 3", "C 5", "D 6"], note: "Pass 4 finds nothing to improve, so we are done. D is 6, found through C and B, with the negative edge." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `for (let pass = 1; pass < nodes.length; pass++) {
   for (const [a, b, weight] of edges) {

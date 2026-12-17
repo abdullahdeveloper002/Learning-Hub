@@ -7,9 +7,10 @@ import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
 import react from "@/content/react/index";
+import sql from "@/content/sql/index";
 import { buildIndex, searchLessons } from "@/modules/learn/lib/search";
 
-const index = buildIndex([html, css, javascript, react, python, dsa, git]);
+const index = buildIndex([html, css, javascript, react, python, sql, dsa, git]);
 const find = (query, limit) => searchLessons(index, query, limit).map((r) => `${r.courseId}/${r.lessonId}`);
 
 test("every lesson can be found by its own title", () => {

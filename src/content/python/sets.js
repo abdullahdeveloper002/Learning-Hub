@@ -8,20 +8,6 @@ const lesson = {
     { definition: "A set is a group of values with no repeats and no fixed order." },
     "If you add a value that is already there, nothing happens. Because there is no order, a set has no positions, so you cannot write `s[0]`.",
 
-    "Watch three set operators on the sets A and B.",
-    {
-      steps: {
-        lanes: ["A", "B", "Result"],
-        frames: [
-          { lanes: [["2", "4", "6", "8"], ["6", "8", "10"], []], note: "A = {2, 4, 6, 8} and B = {6, 8, 10}. A set has no order, so the boxes are drawn sorted to be easy to read." },
-          { lanes: [["2", "4", "6", "8"], ["6", "8", "10"], ["6", "8"]], mark: ["6", "8"], note: "`A & B` keeps what is in both: 6 and 8." },
-          { lanes: [["2", "4", "6", "8"], ["6", "8", "10"], ["2", "4", "6", "8", "10"]], mark: ["10"], note: "`A | B` keeps everything from both. 6 and 8 appear only once." },
-          { lanes: [["2", "4", "6", "8"], ["6", "8", "10"], ["2", "4"]], mark: ["2", "4"], note: "`A - B` keeps what is in A but not in B." },
-          { lanes: [["2", "4", "6", "8"], ["6", "8", "10"], []], mark: ["6"], note: "`A.add(6)`: 6 is already in A, so nothing changes. A set never holds a repeat." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "name = {first, second, third}\nempty = set()\nfirst_set & second_set" },
     {

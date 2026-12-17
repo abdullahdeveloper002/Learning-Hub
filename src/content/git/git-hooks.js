@@ -21,19 +21,6 @@ const lesson = {
       caption: "The hook runs before the commit exists. A non-zero exit code cancels it.",
     },
 
-    {
-      steps: {
-        lanes: ["You", "The pre-commit hook", "Result"],
-        frames: [
-          { lanes: [["git commit"], [], []], note: "You run `git commit`." },
-          { lanes: [["git commit"], ["run tests"], []], mark: ["run tests"], note: "Before it makes the commit, Git runs your pre-commit hook. Here the hook runs the tests." },
-          { lanes: [["git commit"], ["exit 1"], ["cancelled"]], mark: ["cancelled"], note: "A test fails, so the hook ends with exit code 1. Git cancels the commit." },
-          { lanes: [["git commit"], ["run tests"], []], mark: ["run tests"], note: "You fix the code and commit again. The hook runs again." },
-          { lanes: [["git commit"], ["exit 0"], ["commit saved"]], mark: ["commit saved"], note: "This time everything passes. The hook ends with 0, and the commit is saved." },
-        ],
-      },
-    },
-
     { heading: "Where hooks live" },
     "Every repository has a hidden folder `.git/hooks`. It comes with example files ending in `.sample`. Git ignores a file until you remove `.sample` from its name and make it runnable.",
     { code: ".git/\n  hooks/\n    pre-commit.sample\n    commit-msg.sample\n    pre-push.sample", language: "text" },

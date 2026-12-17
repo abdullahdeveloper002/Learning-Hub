@@ -23,21 +23,6 @@ const lesson = {
       caption: "`with` makes sure the clean-up step is never forgotten",
     },
 
-    "Watch the three parts of a `with` block, first when all goes well and then when there is an error.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["__enter__", "with body", "__exit__"], note: "`with Manager():` runs three parts, in this order." },
-          { cells: ["__enter__", "with body", "__exit__"], mark: ["__enter__"], note: "`__enter__` runs first. It sets things up." },
-          { cells: ["__enter__", "with body", "__exit__"], done: ["__enter__"], mark: ["with body"], note: "Then the body of the `with` block runs." },
-          { cells: ["__enter__", "with body", "__exit__"], done: ["__enter__", "with body"], mark: ["__exit__"], note: "`__exit__` runs last. It cleans up." },
-          { cells: ["__enter__", "with body", "__exit__"], done: ["__enter__"], mark: ["with body"], note: "Now the body raises a `ValueError`." },
-          { cells: ["__enter__", "with body", "__exit__"], done: ["__enter__"], mark: ["__exit__"], note: "`__exit__` still runs, and it is told about the error. The clean-up happens even when something goes wrong." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "with thing as name:\n    # use name here\n\nclass Thing:\n    def __enter__(self):\n        return value\n    def __exit__(self, exc_type, exc, traceback):\n        return False\n\nfrom contextlib import contextmanager\n\n@contextmanager\ndef thing():\n    # set up\n    yield value\n    # clean up" },
     {

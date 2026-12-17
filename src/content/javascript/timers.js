@@ -8,19 +8,6 @@ const lesson = {
     { definition: "A timer runs a function later. `setTimeout` runs it once after a delay, and `setInterval` runs it again and again." },
     "The delay is given in milliseconds: 1000 is one second. Setting a timer does not stop your program. The next line runs straight away.",
 
-    "Watch `setInterval` tick three times and then stop.",
-    {
-      steps: {
-        lanes: ["Timer", "Console"],
-        frames: [
-          { lanes: [["interval"], []], note: "`setInterval` starts a timer. It will call your function again and again." },
-          { lanes: [["interval"], ["tick 1"]], mark: ["tick 1"], note: "After the first delay the function runs. `n` is 1, and it prints tick 1." },
-          { lanes: [["interval"], ["tick 1", "tick 2"]], mark: ["tick 2"], note: "The timer calls it again. `n` is 2." },
-          { lanes: [["interval"], ["tick 1", "tick 2", "tick 3"]], mark: ["tick 3"], note: "`n` is 3, so the function calls `clearInterval(id)`." },
-          { lanes: [[], ["tick 1", "tick 2", "tick 3"]], note: "The timer is stopped. There are no more ticks." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const id = setTimeout(fn, delay, arg1, arg2);\nclearTimeout(id);\n\nconst id2 = setInterval(fn, delay);\nclearInterval(id2);" },
     {

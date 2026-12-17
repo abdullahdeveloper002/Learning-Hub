@@ -45,17 +45,6 @@ git switch -c rescue-branch` },
       },
       caption: "The goal: C lives on its own branch, and main is back at B.",
     },
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["A", "B", "C"], mark: ["C"], labels: { main: 2 }, note: "You made commit C on main by mistake. It belongs on a feature branch." },
-          { cells: ["A", "B", "C"], mark: ["C"], labels: { main: 2, login: 2 }, note: "`git branch feature/login` puts a new label on C. Here the label is called login." },
-          { cells: ["A", "B", "C"], mark: ["B"], labels: { main: 1, login: 2 }, note: "`git reset --hard origin/main` moves main back to B. C is safe, because login still points to it." },
-          { cells: ["A", "B", "C"], mark: ["C"], labels: { main: 1, login: 2 }, note: "You switch to the feature branch and carry on from C." },
-        ],
-      },
-    },
 
     { code: `# 1. a new branch that holds the commit
 git branch feature/login

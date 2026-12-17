@@ -13,19 +13,6 @@ const lesson = {
       mark: ["Parent"],
       caption: "`Parent` owns the state. It gives `value` to both children and passes `onChange` to `Editor`."
     },
-    {
-      steps: {
-        lanes: ["Parent", "Editor", "Preview"],
-        frames: [
-          { lanes: [[], ["Editor"], ["Preview"]], note: "Editor and Preview need the same text. Neither one can read the other's state." },
-          { lanes: [["text = Hi"], ["Editor"], ["Preview"]], mark: ["text = Hi"], note: "So the state moves up to their parent. The parent owns text." },
-          { lanes: [["text = Hi"], ["Editor: Hi"], ["Preview: Hi"]], mark: ["Editor: Hi", "Preview: Hi"], note: "The parent passes text down as a prop. Both children show the same value." },
-          { lanes: [["text = Hi"], ["Editor: you type !"], ["Preview: Hi"]], mark: ["Editor: you type !"], note: "The user types in the Editor. It calls the function that the parent gave it." },
-          { lanes: [["text = Hi!"], ["Editor: you type !"], ["Preview: Hi"]], mark: ["text = Hi!"], note: "The parent sets its state to Hi!." },
-          { lanes: [["text = Hi!"], ["Editor: Hi!"], ["Preview: Hi!"]], mark: ["Editor: Hi!", "Preview: Hi!"], note: "React renders the parent again and passes the new text down. Both children match." },
-        ],
-      },
-    },
 
     { heading: "Syntax" },
     { syntax: "function Parent() {\n  const [value, setValue] = useState(\"\");\n  return (\n    <>\n      <Editor value={value} onChange={setValue} />\n      <Preview value={value} />\n    </>\n  );\n}" },

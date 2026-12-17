@@ -8,18 +8,6 @@ const lesson = {
     { definition: "A variable is a named place that holds a value, so you can use the value again later by its name." },
     "A variable is like a named box. Use `const` when the name will not be reassigned and `let` when it will.",
 
-    "Watch what `let` and `const` allow.",
-    {
-      steps: {
-        lanes: ["Variables", "Output"],
-        frames: [
-          { lanes: [["score: 1"], []], mark: ["score: 1"], note: "`let score = 1` makes a variable named `score` with the value 1." },
-          { lanes: [["score: 2"], []], mark: ["score: 2"], note: "`score = 2` puts a new value in the same variable. A `let` variable can change." },
-          { lanes: [["score: 2", "max: 5"], []], mark: ["max: 5"], note: "`const max = 5` makes a variable that can never get a new value." },
-          { lanes: [["score: 2", "max: 5"], ["TypeError"]], mark: ["max: 5", "TypeError"], note: "`max = 6` throws a TypeError. The value of `max` stays 5." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const name = value;\nlet name = value;" },
     {

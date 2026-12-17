@@ -35,30 +35,7 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        lanes: ["Level 1", "Level 2", "Level 3"],
-        frames: [
-          { lanes: [[], [], []], note: "Insert 1, then 2, then 3 into an AVL tree. The levels are shown as rows." },
-          { lanes: [["1"], [], []], mark: [1], note: "Insert 1. It is the root." },
-          { lanes: [["1"], ["2"], []], mark: [2], note: "Insert 2. It is bigger than 1, so it goes to the right of 1." },
-          { lanes: [["1"], ["2"], ["3"]], mark: [3, 1], note: "Insert 3. It goes to the right of 2. Now 1 has a balance factor of -2: the right side is too tall." },
-          { lanes: [["2"], ["1", "3"], []], mark: [2], note: "Rotate left at 1. The middle node 2 moves up, and 1 moves down to its left. The tree is balanced." },
-        ],
-      },
-    },
-
-    "The left-right case needs two rotations. Watch the nodes change level.",
-    {
-      steps: {
-        lanes: ["Level 1", "Level 2", "Level 3"],
-        frames: [
-          { lanes: [["3"], ["1"], ["2"]], mark: [3, 2], note: "A different shape: 3 has 1 on its left, and 1 has 2 on its right. 3 has a balance factor of 2." },
-          { lanes: [["3"], ["2"], ["1"]], mark: [1, 2], note: "This is the left-right case. First rotate left at 1. Now 2 is the left child of 3, and 1 is below it." },
-          { lanes: [["2"], ["1", "3"], []], mark: [2], note: "Then rotate right at 3. 2 moves up and 3 moves down to its right. The tree is balanced." },
-        ],
-      },
-    },
+    "The left-right case needs two rotations.",
 
     { heading: "Syntax" },
     { syntax: `//      y                x

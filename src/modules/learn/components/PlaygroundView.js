@@ -15,6 +15,7 @@ const LANGUAGES = [
   { value: "css", label: "CSS", icon: <CourseIcon id="css" /> },
   { value: "js", label: "JavaScript", icon: <CourseIcon id="javascript" /> },
   { value: "py", label: "Python", icon: <CourseIcon id="python" /> },
+  { value: "sql", label: "SQL", icon: <CourseIcon id="sql" /> },
   { value: "react", label: "React", icon: <CourseIcon id="react" /> },
 ];
 
@@ -54,6 +55,10 @@ for (const name of names) {
 
 for name in names:
     print(f"Hello, {name}!")`,
+  sql: `-- Practice tables: students, courses, enrollments
+SELECT name, city, age
+FROM students
+ORDER BY name;`,
   react: `import { useState } from "react";
 import { createRoot } from "react-dom/client";
 

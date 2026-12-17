@@ -22,19 +22,6 @@ const lesson = {
       caption: "A ref remembers a value quietly. State changes the screen."
     },
 
-    {
-      steps: {
-        lanes: ["ref.current", "State", "Screen"],
-        frames: [
-          { lanes: [["clicks = 0"], ["count = 0"], ["Screen: 0"]], note: "The ref holds clicks = 0. The state holds count = 0. The screen shows 0." },
-          { lanes: [["clicks = 1"], ["count = 0"], ["Screen: 0"]], mark: ["clicks = 1"], note: "A click sets ref.current to 1. React is not told, so it does not render again." },
-          { lanes: [["clicks = 2"], ["count = 0"], ["Screen: 0"]], mark: ["clicks = 2"], note: "Another click: ref.current is 2. The screen still shows 0." },
-          { lanes: [["clicks = 2"], ["count = 1"], ["Screen: 0"]], mark: ["count = 1"], note: "Now a different click calls setCount(1). A state change tells React to render." },
-          { lanes: [["clicks = 2"], ["count = 1"], ["Screen: 1"]], mark: ["Screen: 1"], note: "The screen updates. The ref kept clicks = 2 through the render." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "const ref = useRef(initialValue);\n\nref.current = newValue;\n\n<input ref={inputRef} />" },
     {

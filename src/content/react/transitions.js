@@ -21,19 +21,6 @@ const lesson = {
       caption: "The urgent update goes first. The transition can be interrupted by the next key press."
     },
 
-    {
-      steps: {
-        lanes: ["Urgent: the box", "Transition: the list", "Screen"],
-        frames: [
-          { lanes: [["key: a"], ["filter: a"], []], mark: ["key: a"], note: "You type a. The box update is urgent. The list update is marked as a transition." },
-          { lanes: [[], ["filter: a"], ["box: a"]], mark: ["box: a"], note: "The box shows a at once. React starts the slow list update in the background." },
-          { lanes: [["key: b"], ["filter: a"], ["box: a"]], mark: ["key: b"], note: "You type b before the list has finished." },
-          { lanes: [[], ["filter: ab"], ["box: ab"]], mark: ["filter: ab"], note: "The box shows ab at once. React drops the old, unfinished list update and starts the new one." },
-          { lanes: [[], [], ["box: ab", "list: ab"]], mark: ["list: ab"], note: "When React is free, the list shows the result for ab. Typing never felt stuck." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "const [isPending, startTransition] = useTransition();\n\nstartTransition(() => {\n  setBigState(value);\n});\n\nconst deferred = useDeferredValue(value);" },
     {

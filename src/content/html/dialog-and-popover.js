@@ -33,29 +33,7 @@ const lesson = {
       caption: "Both appear in the top layer, above everything else on the page. A modal dialog blocks the page behind it. A popover does not."
     },
 
-    "A modal dialog opens on top of the page. Step through what happens when it opens and closes.",
-    {
-      steps: {
-        stack: true,
-        frames: [
-          { cells: ["page"], note: "You see the page. The `<dialog>` is closed, so it is hidden." },
-          {
-            cells: ["page", "backdrop", "dialog"],
-            mark: ["dialog"],
-            note: "`showModal()` opens the dialog on top of everything. A `::backdrop` dims the page behind it.",
-          },
-          {
-            cells: ["page", "backdrop", "dialog"],
-            mark: ["dialog"],
-            note: "While it is open, you cannot click the page behind it, and the keyboard focus stays inside the dialog.",
-          },
-          {
-            cells: ["page"],
-            note: "`close()`, the Escape key, or a form with `method=\"dialog\"` closes it. The page is yours again.",
-          },
-        ],
-      },
-    },
+    "A modal dialog opens on top of the page.",
 
     { heading: "Syntax" },
     {

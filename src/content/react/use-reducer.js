@@ -18,19 +18,6 @@ const lesson = {
       caption: "The handler says what happened. The reducer decides how the state changes."
     },
 
-    {
-      steps: {
-        lanes: ["Event handler", "Reducer", "State"],
-        frames: [
-          { lanes: [[], [], ["count = 0"]], note: "The state is count = 0." },
-          { lanes: [["add"], [], ["count = 0"]], mark: ["add"], note: "The user clicks. The handler only says what happened: dispatch an action called add." },
-          { lanes: [[], ["add"], ["count = 0"]], mark: ["add"], note: "React gives the reducer two things: the current state and the action." },
-          { lanes: [[], [], ["count = 1"]], mark: ["count = 1"], note: "The reducer returns the next state, count = 1. It does not change the old state." },
-          { lanes: [[], [], ["count = 1"]], note: "React renders again with count = 1." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "function reducer(state, action) {\n  switch (action.type) {\n    case \"name\":\n      return newState;\n    default:\n      throw new Error(\"Unknown action\");\n  }\n}\n\nconst [state, dispatch] = useReducer(reducer, initialState);\n\ndispatch({ type: \"name\" });" },
     {

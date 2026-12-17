@@ -29,18 +29,6 @@ const lesson = {
       caption: "A weak collection never blocks the garbage collector",
     },
 
-    "Watch a `WeakMap` let go of an object.",
-    {
-      steps: {
-        lanes: ["Variables", "Memory"],
-        frames: [
-          { lanes: [["user"], ["object"]], note: "The variable `user` points to an object in memory." },
-          { lanes: [["user"], ["object", "weak entry"]], mark: ["weak entry"], note: "`weak.set(user, \"data\")` adds an entry. A `WeakMap` holds its key weakly, so the entry does not keep the object alive." },
-          { lanes: [[], ["object", "weak entry"]], note: "`user = null`. Nothing points to the object any more, so the garbage collector is allowed to remove it." },
-          { lanes: [[], []], note: "Some time later, the object is removed, and the `WeakMap` entry goes with it. You cannot see exactly when this happens." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const weakMap = new WeakMap();\nweakMap.set(object, value);\nweakMap.get(object);\nweakMap.has(object);\nweakMap.delete(object);\n\nconst weakSet = new WeakSet();\nweakSet.add(object);" },
     {

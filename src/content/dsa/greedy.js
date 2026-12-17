@@ -24,21 +24,6 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        lanes: ["Left to look at", "Taken", "Skipped"],
-        frames: [
-          { lanes: [["1-4", "3-5", "0-6", "5-7", "8-9", "5-9"], [], []], note: "Meetings sorted by end time. The rule: take a meeting if it starts after the last taken one has ended." },
-          { lanes: [["3-5", "0-6", "5-7", "8-9", "5-9"], ["1-4"], []], mark: ["1-4"], note: "1-4 is the first, so take it. The last end is now 4." },
-          { lanes: [["0-6", "5-7", "8-9", "5-9"], ["1-4"], ["3-5"]], mark: ["3-5"], note: "3-5 starts at 3, before the last end, 4. Skip it." },
-          { lanes: [["5-7", "8-9", "5-9"], ["1-4"], ["3-5", "0-6"]], mark: ["0-6"], note: "0-6 starts at 0, before the last end, 4. Skip it." },
-          { lanes: [["8-9", "5-9"], ["1-4", "5-7"], ["3-5", "0-6"]], mark: ["5-7"], note: "5-7 starts at 5, which is not before the end 4, so take it. The last end is now 7." },
-          { lanes: [["5-9"], ["1-4", "5-7", "8-9"], ["3-5", "0-6"]], mark: ["8-9"], note: "8-9 starts at 8, which is not before the end 7, so take it. The last end is now 9." },
-          { lanes: [[], ["1-4", "5-7", "8-9"], ["3-5", "0-6", "5-9"]], mark: ["5-9"], note: "5-9 starts at 5, before the last end, 9. Skip it." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `items.sort(byBestFirst);
 

@@ -24,21 +24,6 @@ const lesson = {
 
     { cells: ["f(1)", "f(2)", "f(3)"], vertical: true, under: ["runs", "waits", "waits"], labels: { 0: "top" }, mark: [0], caption: "The call stack at the deepest point of `factorial(3)`." },
 
-    {
-      steps: {
-        lanes: ["Call stack"],
-        stack: true,
-        frames: [
-          { cells: ["f(3)"], mark: ["f(3)"], note: "factorial(3) starts. It needs factorial(2), so it waits." },
-          { cells: ["f(3)", "f(2)"], mark: ["f(2)"], note: "factorial(2) starts. It needs factorial(1), so it waits too." },
-          { cells: ["f(3)", "f(2)", "f(1)"], mark: ["f(1)"], note: "factorial(1) is the base case. It does not call itself. It can return 1 right away." },
-          { cells: ["f(3)", "f(2)"], mark: ["f(2)"], note: "f(1) returns 1 and leaves the stack." },
-          { cells: ["f(3)"], mark: ["f(3)"], note: "f(2) returns 2 × 1 = 2 and leaves the stack." },
-          { cells: [], note: "f(3) returns 3 × 2 = 6. The stack is empty and the answer is 6." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `function solve(problem) {
   if (isSmall(problem)) {

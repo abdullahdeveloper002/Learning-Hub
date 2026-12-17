@@ -30,18 +30,6 @@ const lesson = {
       caption: "A path alone is not enough. The end mark tells a word from a prefix.",
     },
 
-    {
-      steps: {
-        lanes: ["Level 1", "Level 2", "Level 3"],
-        frames: [
-          { lanes: [[], [], []], note: "An empty trie. The rows are the levels below the root: first letters, second letters, third letters." },
-          { lanes: [["c"], ["a"], ["t"]], mark: ["t"], note: "Insert cat. Every letter is new, so we make three nodes. The last letter, t, is marked as the end of a word." },
-          { lanes: [["c"], ["a"], ["t", "r"]], mark: ["r"], note: "Insert car. c and a already exist, so only r is new. r is the end of a word." },
-          { lanes: [["c", "d"], ["a", "o"], ["t", "r", "g"]], mark: ["g"], note: "Insert dog. Every letter is new, so we make three nodes. The last letter, g, is marked as the end of a word." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `const root = { children: {}, end: false };
 

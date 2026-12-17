@@ -13,17 +13,6 @@ const lesson = {
       caption: "`Box` draws the frame. Whatever you write between its tags arrives as `children`."
     },
 
-    {
-      steps: {
-        lanes: ["You write", "Inside Box", "On the screen"],
-        frames: [
-          { lanes: [["<Box>Hello</Box>"], [], []], mark: ["<Box>Hello</Box>"], note: "You write Hello between the opening and closing tags of Box." },
-          { lanes: [["<Box>Hello</Box>"], ["children: Hello"], []], mark: ["children: Hello"], note: "React gives Box a prop called children. It holds Hello." },
-          { lanes: [["<Box>Hello</Box>"], ["children: Hello"], ["frame + Hello"]], mark: ["frame + Hello"], note: "Box draws its own frame and puts {children} inside it. Box does not need to know what is inside." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "function Box({ children }) {\n  return <div className=\"box\">{children}</div>;\n}\n\n<Box>\n  <p>Any content</p>\n</Box>" },
     {

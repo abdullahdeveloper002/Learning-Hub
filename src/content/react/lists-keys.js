@@ -23,17 +23,6 @@ const lesson = {
       ],
       caption: "A key tells React which item is which, even when the list changes order."
     },
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["Ana", "Ben", "Cy"], note: "A list of three items. Each one has its own key, so React can tell them apart." },
-          { cells: ["Dee", "Ana", "Ben", "Cy"], mark: ["Dee"], note: "You add Dee at the top. React sees that the keys of Ana, Ben and Cy already exist, so those items just move down. Only Dee is new." },
-          { cells: ["Dee", "Ana", "Cy"], note: "You remove Ben. React removes only Ben's element and keeps the others as they are." },
-          { cells: ["Ana", "Cy", "Dee"], done: ["Ana", "Cy", "Dee"], note: "You sort the list. The same items take new places. React moves the existing elements. It does not make them again." },
-        ],
-      },
-    },
 
     { heading: "Syntax" },
     { syntax: "<ul>\n  {items.map((item) => (\n    <li key={item.id}>{item.name}</li>\n  ))}\n</ul>" },

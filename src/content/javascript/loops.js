@@ -8,18 +8,6 @@ const lesson = {
     { definition: "A loop is code that runs again and again, as long as a condition is true or once for each item in a list." },
     "A loop repeats code. A `for` loop has a start, a condition and a step. `for...of` walks through a list.",
     "Each run of the loop is called an iteration.",
-    "Watch `i` walk through `nums = [10, 20, 30, 40]` in `for (let i = 0; i < nums.length; i++)`.",
-    {
-      steps: {
-        frames: [
-          { cells: [10, 20, 30, 40], labels: { i: 0 }, mark: [10], note: "`i` is 0. The check `0 < 4` is true, so the loop body runs with `nums[0]`, which is 10." },
-          { cells: [10, 20, 30, 40], labels: { i: 1 }, mark: [20], done: [10], note: "`i++` makes `i` equal to 1. `1 < 4` is true, so the body runs with 20." },
-          { cells: [10, 20, 30, 40], labels: { i: 2 }, mark: [30], done: [10, 20], note: "`i` is 2. `2 < 4` is true, so the body runs with 30." },
-          { cells: [10, 20, 30, 40], labels: { i: 3 }, mark: [40], done: [10, 20, 30], note: "`i` is 3. `3 < 4` is true, so the body runs with 40." },
-          { cells: [10, 20, 30, 40], done: [10, 20, 30, 40], note: "`i` becomes 4. `4 < 4` is false, so the loop stops. The body ran 4 times." },
-        ],
-      },
-    },
 
     { heading: "Syntax" },
     { syntax: "for (start; condition; step) {\n  // code to repeat\n}\n\nfor (const item of list) { }\n\nwhile (condition) { }\n\ndo { } while (condition);" },

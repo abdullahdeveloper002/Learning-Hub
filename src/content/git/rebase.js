@@ -28,18 +28,6 @@ const lesson = {
     },
     "C' and D' are new commits. They have the same changes as C and D, but different IDs, because their parent changed. This is why rebase rewrites history.",
 
-    {
-      steps: {
-        lanes: ["main", "feature"],
-        frames: [
-          { lanes: [["M1", "M2", "M3"], ["F1", "F2"]], note: "feature started from M2. Since then main has moved on with a new commit, M3." },
-          { lanes: [["M1", "M2", "M3"], ["F1", "F2"]], mark: ["F1", "F2"], note: "You want your work to sit on top of M3. `git rebase main` picks up your commits." },
-          { lanes: [["M1", "M2", "M3"], ["F1'", "F2'"]], mark: ["F1'", "F2'"], note: "Git replays them one by one on top of M3. They are new commits, so their IDs change. The ' mark shows this." },
-          { lanes: [["M1", "M2", "M3"], ["F1'", "F2'"]], done: ["M1", "M2", "M3"], note: "The history is one straight line now. The old F1 and F2 are no longer used." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `git switch <your-branch>
 git rebase <base-branch>` },

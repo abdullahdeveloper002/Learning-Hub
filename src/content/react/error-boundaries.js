@@ -21,18 +21,6 @@ const lesson = {
       caption: "An error in `Avatar` is caught by `ErrorBoundary`. `App` and `Footer` stay on the screen."
     },
 
-    {
-      steps: {
-        lanes: ["Avatar", "ErrorBoundary", "Screen"],
-        frames: [
-          { lanes: [["renders"], ["watching"], ["Profile"]], note: "Avatar renders inside an ErrorBoundary. Everything works." },
-          { lanes: [["error"], ["watching"], ["Profile"]], mark: ["error"], note: "While rendering, Avatar throws an error." },
-          { lanes: [[], ["error"], ["Profile"]], mark: ["error"], note: "React looks up the tree for the nearest error boundary. This one catches the error." },
-          { lanes: [[], ["error"], ["Fallback"]], mark: ["Fallback"], note: "The boundary shows its backup screen in place of its children. App and Footer stay on the screen." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "class ErrorBoundary extends Component {\n  state = { hasError: false };\n\n  static getDerivedStateFromError() {\n    return { hasError: true };\n  }\n\n  componentDidCatch(error, info) {\n    console.log(error.message);\n  }\n\n  render() {\n    if (this.state.hasError) return this.props.fallback;\n    return this.props.children;\n  }\n}" },
     {

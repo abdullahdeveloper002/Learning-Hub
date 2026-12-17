@@ -15,5 +15,4 @@ function Loading() {
   );
 }
 
-export const Steps = dynamic(() => import("@/modules/learn/components/StepViewer"), { loading: Loading });
 export const Scene = dynamic(() => import("@/modules/learn/components/Scene3D"), { ssr: false, loading: Loading });

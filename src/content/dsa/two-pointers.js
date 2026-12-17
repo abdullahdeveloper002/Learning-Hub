@@ -25,19 +25,6 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        frames: [
-          { cells: [1, 3, 4, 6, 8, 11], labels: { left: 0, right: 5 }, note: "Find two numbers that add up to 10. Put left at the start and right at the end." },
-          { cells: [1, 3, 4, 6, 8, 11], mark: [1, 11], labels: { left: 0, right: 5 }, note: "1 + 11 = 12. That is too big, so move right back one place." },
-          { cells: [1, 3, 4, 6, 8, 11], mark: [1, 8], labels: { left: 0, right: 4 }, note: "1 + 8 = 9. That is too small, so move left forward one place." },
-          { cells: [1, 3, 4, 6, 8, 11], mark: [3, 8], labels: { left: 1, right: 4 }, note: "3 + 8 = 11. That is too big, so move right back one place." },
-          { cells: [1, 3, 4, 6, 8, 11], mark: [3, 6], labels: { left: 1, right: 3 }, note: "3 + 6 = 9. That is too small, so move left forward one place." },
-          { cells: [1, 3, 4, 6, 8, 11], mark: [4, 6], labels: { left: 2, right: 3 }, note: "4 + 6 = 10. That is the target. The pair is 4 and 6." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `// Opposite ends, moving inwards
 let left = 0;

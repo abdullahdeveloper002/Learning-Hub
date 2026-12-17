@@ -70,19 +70,7 @@ print(greet("sara"))`,
       },
       caption: "After `@shout`, the name `greet` points to `wrapper`. The wrapper calls the real `greet` inside.",
     },
-    "Watch the call stack when `greet(\"sara\")` runs after `@shout`. The name `greet` now points to `wrapper`.",
-    {
-      steps: {
-        stack: true,
-        frames: [
-          { cells: [], note: "The program is about to run `print(greet(\"sara\"))`. The call stack is empty." },
-          { cells: ["wrapper"], mark: ["wrapper"], note: "You call `greet(\"sara\")`, but `greet` is now the wrapper. So `wrapper` goes on the call stack." },
-          { cells: ["wrapper", "greet"], mark: ["greet"], note: "The wrapper calls the real `greet` with the same arguments." },
-          { cells: ["wrapper"], mark: ["wrapper"], note: "The real `greet` returns `\"hello, sara\"` and leaves the stack. The wrapper has that result." },
-          { cells: [], note: "The wrapper changes the result with `upper()` and returns `\"HELLO, SARA\"`. That is what `print` shows." },
-        ],
-      },
-    },
+    "After `@shout`, the name `greet` points to `wrapper`.",
     "`@shout` above `def greet` does the same as writing `greet = shout(greet)` after the function. It is only a shorter way to write it.",
 
     { heading: "Keep the function's name" },

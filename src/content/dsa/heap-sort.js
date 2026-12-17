@@ -28,26 +28,6 @@ const lesson = {
     },
     { cells: [5, 3, 2, 1, 8, 9], braces: [[4, 5, "sorted"], [0, 3, "heap"]], caption: "After two rounds: 9 and 8 are in place, and the rest is still a heap." },
 
-    {
-      steps: {
-        frames: [
-          { cells: [5, 3, 8, 1, 9, 2], note: "An unsorted list. First we turn it into a max-heap: every parent is at least as big as its children." },
-          { cells: [5, 9, 8, 1, 3, 2], mark: [3, 9], note: "3 has a bigger child, 9. Swap them." },
-          { cells: [9, 5, 8, 1, 3, 2], mark: [5, 9], note: "5 has a bigger child, 9. Swap them." },
-          { cells: [9, 5, 8, 1, 3, 2], mark: [9], note: "The max-heap is ready. The largest item, 9, is first." },
-          { cells: [2, 5, 8, 1, 3, 9], mark: [9, 2], done: [9], note: "Swap the largest, 9, with the last item of the heap, 2. 9 is now in its final place." },
-          { cells: [8, 5, 2, 1, 3, 9], mark: [2, 8], done: [9], note: "2 has a bigger child, 8. Swap them." },
-          { cells: [3, 5, 2, 1, 8, 9], mark: [8, 3], done: [8, 9], note: "Swap the largest, 8, with the last item of the heap, 3. 8 is now in its final place." },
-          { cells: [5, 3, 2, 1, 8, 9], mark: [3, 5], done: [8, 9], note: "3 has a bigger child, 5. Swap them." },
-          { cells: [1, 3, 2, 5, 8, 9], mark: [5, 1], done: [5, 8, 9], note: "Swap the largest, 5, with the last item of the heap, 1. 5 is now in its final place." },
-          { cells: [3, 1, 2, 5, 8, 9], mark: [1, 3], done: [5, 8, 9], note: "1 has a bigger child, 3. Swap them." },
-          { cells: [2, 1, 3, 5, 8, 9], mark: [3, 2], done: [3, 5, 8, 9], note: "Swap the largest, 3, with the last item of the heap, 2. 3 is now in its final place." },
-          { cells: [1, 2, 3, 5, 8, 9], mark: [2, 1], done: [2, 3, 5, 8, 9], note: "Swap the largest, 2, with the last item of the heap, 1. 2 is now in its final place." },
-          { cells: [1, 2, 3, 5, 8, 9], done: [1, 2, 3, 5, 8, 9], note: "Only one item is left, so it is in place. The list is sorted." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `function siftDown(a, i, size) {
   while (true) {

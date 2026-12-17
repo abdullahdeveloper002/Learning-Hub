@@ -27,22 +27,6 @@ const lesson = {
       caption: "After reading `{[(`. The next closing bracket must be `)`.",
     },
 
-    {
-      steps: {
-        lanes: ["Text left to read", "Stack"],
-        stack: [1],
-        frames: [
-          { lanes: [["{", "[", "(", ")", "]", "}"], []], note: "Check that the brackets in { [ ( ) ] } match. The stack is empty at the start." },
-          { lanes: [["[", "(", ")", "]", "}"], ["{"]], mark: ["{"], note: "Read {. It is an opening bracket, so push it on the stack." },
-          { lanes: [["(", ")", "]", "}"], ["{", "["]], mark: ["["], note: "Read [. It is an opening bracket, so push it on the stack." },
-          { lanes: [[")", "]", "}"], ["{", "[", "("]], mark: ["("], note: "Read (. It is an opening bracket, so push it on the stack." },
-          { lanes: [["]", "}"], ["{", "["]], note: "Read ). It is a closing bracket. The top of the stack is (, its partner, so pop it. They match." },
-          { lanes: [["}"], ["{"]], note: "Read ]. It is a closing bracket. The top of the stack is [, its partner, so pop it. They match." },
-          { lanes: [[], []], note: "Read }. It is a closing bracket. The top of the stack is {, its partner, so pop it. They match. The text is finished and the stack is empty, so every bracket matched." },
-        ],
-      },
-    },
-
     { heading: "Infix, prefix and postfix" },
     {
       table: [

@@ -22,18 +22,6 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        frames: [
-          { cells: [7, 3, 9, 5, 1], note: "Look for 5. Start at index 0 and check one item after another." },
-          { cells: [7, 3, 9, 5, 1], mark: [7], labels: { i: 0 }, note: "i is 0. Is 7 equal to 5? No, so move on." },
-          { cells: [7, 3, 9, 5, 1], mark: [3], labels: { i: 1 }, note: "i is 1. Is 3 equal to 5? No, so move on." },
-          { cells: [7, 3, 9, 5, 1], mark: [9], labels: { i: 2 }, note: "i is 2. Is 9 equal to 5? No, so move on." },
-          { cells: [7, 3, 9, 5, 1], mark: [5], labels: { i: 3 }, note: "i is 3. 5 is equal to 5. Found it at index 3." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `function linearSearch(list, target) {
   for (let i = 0; i < list.length; i++) {

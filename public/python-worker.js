@@ -1,6 +1,6 @@
 // Runs the learner's Python with Pyodide (CPython built for the browser) in a
 // background thread, so a long loop never freezes the page. Pyodide is about
-// 10 MB and comes from a public CDN the first time it is needed.
+// 10 MB (SQLite included, which the SQL lessons use) and comes from a public CDN the first time it is needed.
 // It has no access to the page or its saved data (localStorage).
 const BASE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 const LINE_LIMIT = 200;
@@ -62,7 +62,7 @@ async function run({ id, code }) {
     pyodide = await load();
   } catch {
     loading = undefined; // try again on the next run
-    send({ type: "log", level: "error", text: "Python could not be loaded. Check your internet connection and press Run." });
+    send({ type: "log", level: "error", text: "The code runner could not be loaded. Check your internet connection and press Run." });
     send({ type: "done" });
     return;
   }

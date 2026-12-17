@@ -49,21 +49,6 @@ const lesson = {
     },
     { tree: ["div", "h2", ["p", "strong"]], caption: "The div is the parent. The h2 and the p are its children." },
     "The browser reads the page from the top and keeps a pile of the elements that are open. A start tag puts an element on the pile. An end tag takes the newest one off. That is why elements must close in the opposite order they opened.",
-    {
-      steps: {
-        lanes: ["Open elements"],
-        stack: true,
-        frames: [
-          { cells: [], note: "The browser starts reading. Nothing is open yet." },
-          { cells: ["div"], mark: ["div"], note: "It reads <div>. The div is open." },
-          { cells: ["div", "p"], mark: ["p"], note: "It reads <p>. The p opens inside the div." },
-          { cells: ["div", "p", "strong"], mark: ["strong"], note: "It reads <strong>. The strong opens inside the p." },
-          { cells: ["div", "p"], note: "It reads </strong>. The newest open element closes first." },
-          { cells: ["div"], note: "It reads </p>. Now the p closes." },
-          { cells: [], note: "It reads </div>. Everything is closed. The elements closed in the opposite order they opened." },
-        ],
-      },
-    },
     "Void elements stand alone. `<br>` starts a new line and `<hr>` draws a dividing line.",
     {
       code: `<p>Line one<br>Line two</p>

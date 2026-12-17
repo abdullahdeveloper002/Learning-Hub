@@ -8,19 +8,6 @@ const lesson = {
     { definition: "A condition lets your program run some lines only when something is true." },
     "Python uses `if`, `elif` (short for else if) and `else`. The lines that belong to each one are indented, usually by four spaces.",
 
-    "Watch Python check the tests from the top. `score` is 72.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["score >= 90", "score >= 60", "else"], note: "Python checks the tests in order, one at a time." },
-          { cells: ["score >= 90", "score >= 60", "else"], mark: ["score >= 90"], note: "Is 72 >= 90? No. Skip this block." },
-          { cells: ["score >= 90", "score >= 60", "else"], done: ["score >= 90"], mark: ["score >= 60"], note: "Is 72 >= 60? Yes. Run this block." },
-          { cells: ["score >= 90", "score >= 60", "else"], done: ["score >= 90"], mark: ["score >= 60"], note: "Only one block runs. Python never looks at `else`, and carries on after the whole `if`." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "if condition:\n    first block\nelif other_condition:\n    second block\nelse:\n    last block" },
     {

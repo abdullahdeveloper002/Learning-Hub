@@ -7,18 +7,6 @@ const lesson = {
   body: [
     { definition: "A list holds many values in order, under one name. You can change it after you make it." },
     "Lists are written with square brackets. Like strings, they count positions from `0`.",
-    "Watch a list change. The numbers under the boxes are the index of each place.",
-    {
-      steps: {
-        frames: [
-          { cells: [10, 20, 30], note: "The list is `[10, 20, 30]`. The items sit at index 0, 1 and 2." },
-          { cells: [10, 20, 30, 40], mark: [40], note: "`append(40)` adds 40 at the end." },
-          { cells: [10, 15, 20, 30, 40], mark: [15], note: "`insert(1, 15)` puts 15 at index 1. The items after it move one place to the right." },
-          { cells: [10, 15, 20, 30], note: "`pop()` removes the last item, 40, and gives it back." },
-          { cells: [10, 15, 30], mark: [30], note: "`remove(20)` takes out the first 20 it finds. 30 moves left to fill the gap." },
-        ],
-      },
-    },
 
     { heading: "Syntax" },
     { syntax: "items = [first, second, third]\nitems[index]\nitems.method(value)" },

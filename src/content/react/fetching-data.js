@@ -22,19 +22,6 @@ const lesson = {
       caption: "The screen first shows loading. The data arrives later and sets state."
     },
 
-    {
-      steps: {
-        lanes: ["State", "Screen", "Server"],
-        frames: [
-          { lanes: [["loading"], ["Loading..."], []], mark: ["Loading..."], note: "The first render shows Loading... because there is no data yet." },
-          { lanes: [["loading"], ["Loading..."], ["request"]], mark: ["request"], note: "An effect runs after the render and sends a request to the server." },
-          { lanes: [["loading"], ["Loading..."], ["answer"]], mark: ["answer"], note: "Some time later the server answers. The page stayed usable while it waited." },
-          { lanes: [["data"], ["Loading..."], []], mark: ["data"], note: "The effect calls setData with the answer. The data is now in state." },
-          { lanes: [["data"], ["User list"], []], mark: ["User list"], note: "React renders again. The screen shows the list instead of Loading..." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "useEffect(() => {\n  let ignore = false;\n\n  loadSomething().then((result) => {\n    if (!ignore) setData(result);\n  });\n\n  return () => {\n    ignore = true;\n  };\n}, []);" },
     {

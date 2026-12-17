@@ -17,18 +17,6 @@ const lesson = {
       caption: "Explicit conversion is a call you write. Implicit conversion happens by itself when two types meet.",
     },
 
-    "Watch JavaScript change the type of a value to make an operation work.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["'5' + 2", "'5' - 2", "true + 1", "'3' * '4'"], mark: ["'5' + 2"], note: "`'5' + 2`: when one side is text, `+` joins. The number 2 becomes \"2\", so the result is the text \"52\"." },
-          { cells: ["'5' + 2", "'5' - 2", "true + 1", "'3' * '4'"], mark: ["'5' - 2"], done: ["'5' + 2"], note: "`'5' - 2`: `-` only works with numbers. The text \"5\" becomes the number 5. The result is 3." },
-          { cells: ["'5' + 2", "'5' - 2", "true + 1", "'3' * '4'"], mark: ["true + 1"], done: ["'5' + 2", "'5' - 2"], note: "`true + 1`: `true` becomes 1. The result is 2." },
-          { cells: ["'5' + 2", "'5' - 2", "true + 1", "'3' * '4'"], mark: ["'3' * '4'"], done: ["'5' + 2", "'5' - 2", "true + 1"], note: "`'3' * '4'`: both texts become numbers. The result is 12." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "Number(value)\nString(value)\nBoolean(value)\n\nparseInt(text, 10)\nparseFloat(text)\nvalue.toString()" },
     {

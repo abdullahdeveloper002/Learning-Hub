@@ -7,13 +7,14 @@ import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
 import react from "@/content/react/index";
+import sql from "@/content/sql/index";
 import { codeLanguage, highlight } from "@/modules/learn/lib/highlight";
 
 const join = (pieces) => pieces.map((piece) => piece.text).join("");
 const typed = (code, language) => highlight(code, language).filter((p) => p.type).map((p) => `${p.type}:${p.text}`);
 
 test("colouring never changes the code of any lesson", () => {
-  for (const course of [html, css, javascript, react, python, dsa, git]) {
+  for (const course of [html, css, javascript, react, python, sql, dsa, git]) {
     for (const lesson of course.sections.flatMap((section) => section.lessons)) {
       for (const block of lesson.body) {
         const code = block.syntax ?? block.code;

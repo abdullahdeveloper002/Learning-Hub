@@ -18,17 +18,6 @@ const lesson = {
     },
     "An arrow function has no `this` of its own. It uses the one from the code around it.",
 
-    "Watch what `this` is for three calls.",
-    {
-      steps: {
-        lanes: ["The call", "this is"],
-        frames: [
-          { lanes: [["dog.speak()"], ["dog"]], mark: ["dog"], note: "`dog.speak()` has `dog` before the dot, so inside `speak`, `this` is `dog`." },
-          { lanes: [["cat.speak()"], ["cat"]], mark: ["cat"], note: "`cat.speak()` has `cat` before the dot, so `this` is `cat`. It is the same function with a different `this`." },
-          { lanes: [["f()"], ["undefined"]], mark: ["undefined"], note: "`const f = dog.speak; f()` has nothing before the dot. `this` is lost. In strict code and in modules it is `undefined`." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const object = {\n  value: 1,\n  method() {\n    return this.value;\n  },\n};\n\nobject.method();\n\nfunc.call(thisValue, arg1);\nconst bound = func.bind(thisValue);" },
     {

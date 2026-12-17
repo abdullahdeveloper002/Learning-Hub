@@ -21,19 +21,6 @@ const lesson = {
       caption: "You hand React the function. React calls it when the click happens."
     },
 
-    {
-      steps: {
-        lanes: ["Button", "Parent div"],
-        frames: [
-          { lanes: [["button onClick"], ["div onClick"]], note: "A button is inside a div. Each one has an onClick handler." },
-          { lanes: [["button onClick", "click"], ["div onClick"]], mark: ["click"], note: "You click the button. The event starts at the button." },
-          { lanes: [["button onClick", "click"], ["div onClick"]], mark: ["button onClick"], note: "The button's handler runs first." },
-          { lanes: [["button onClick"], ["div onClick", "click"]], mark: ["click"], done: ["button onClick"], note: "The event bubbles up to the parent, like a bubble rising in water." },
-          { lanes: [["button onClick"], ["div onClick", "click"]], mark: ["div onClick"], done: ["button onClick"], note: "The parent's handler runs second. event.stopPropagation() in the button's handler would stop this." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "function handleClick(event) {\n  // do something\n}\n\n<button onClick={handleClick}>Press</button>" },
     {

@@ -8,19 +8,6 @@ const lesson = {
     { definition: "An array is a value that holds many values in order. Each value is called an item or element, and each has a numbered position called an index." },
     "An array is an ordered list. Positions start at 0.",
     "An array can grow and shrink while the program runs.",
-    "Watch an array change. The numbers under the boxes are the index of each place.",
-    {
-      steps: {
-        frames: [
-          { cells: [10, 20, 30], note: "The array is `[10, 20, 30]`. The items sit at index 0, 1 and 2." },
-          { cells: [10, 20, 30, 40], mark: [40], note: "`push(40)` adds 40 at the end." },
-          { cells: [5, 10, 20, 30, 40], mark: [5], note: "`unshift(5)` adds 5 at the start. Every other item moves one place to the right." },
-          { cells: [10, 20, 30, 40], note: "`shift()` removes the first item, 5. Every other item moves one place to the left." },
-          { cells: [10, 20, 30], note: "`pop()` removes the last item, 40." },
-          { cells: [10, 30], mark: [30], note: "`splice(1, 1)` removes 1 item at index 1. That is 20, and 30 moves left to fill the gap." },
-        ],
-      },
-    },
 
     { heading: "Syntax" },
     { syntax: "const list = [item1, item2, item3];\n\nlist[0]\nlist[0] = newValue;\nlist.length" },

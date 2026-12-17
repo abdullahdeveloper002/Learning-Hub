@@ -10,16 +10,6 @@ const lesson = {
     "For a short either-or, the ternary operator `condition ? a : b` fits on one line.",
     "`&&` means and, `||` means or, `!` means not.",
 
-    "Watch the chain run for `score = 72`.",
-    {
-      steps: {
-        frames: [
-          { cells: ["score >= 90", "score >= 70", "else"], labels: { test: 0 }, mark: ["score >= 90"], note: "`score` is 72. The first test, `72 >= 90`, is false. So JavaScript skips this block." },
-          { cells: ["score >= 90", "score >= 70", "else"], labels: { test: 1 }, mark: ["score >= 70"], done: ["score >= 90"], note: "The next test, `72 >= 70`, is true. This block runs, and `grade` becomes \"B\"." },
-          { cells: ["score >= 90", "score >= 70", "else"], mark: ["score >= 70"], done: ["score >= 90", "else"], note: "JavaScript stops here. The rest of the chain, including `else`, is skipped. Only one block runs." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "if (condition) {\n  // runs when condition is true\n} else if (otherCondition) {\n  // runs when only the second test is true\n} else {\n  // runs when no test is true\n}" },
     {

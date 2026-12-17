@@ -37,18 +37,6 @@ const lesson = {
       ],
     },
 
-    "Watch what `npm install express` changes.",
-    {
-      steps: {
-        lanes: ["package.json", "package-lock.json", "node_modules"],
-        frames: [
-          { lanes: [[], [], []], note: "A new project has no packages." },
-          { lanes: [["express"], [], []], mark: ["express"], note: "`npm install express` first writes the name `express` in `package.json`, the list of what the project needs." },
-          { lanes: [["express"], ["exact versions"], []], mark: ["exact versions"], note: "npm works out which versions to use and saves them in `package-lock.json`, so everyone gets the same ones." },
-          { lanes: [["express"], ["exact versions"], ["express", "its helpers"]], mark: ["express", "its helpers"], note: "Then npm downloads `express` and the packages it needs into `node_modules`." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { code: "npm init -y\nnpm install express\nnpm install --save-dev vite\nnpm run start\nnpm uninstall express", language: "terminal" },
     {

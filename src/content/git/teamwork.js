@@ -8,19 +8,6 @@ const lesson = {
     { definition: "In a team, everyone works on their own local copy and shares changes through one remote repository. Each piece of work lives on its own branch and reaches `main` through a pull request." },
     "Git was built for this. Nobody edits the same folder at the same time. Each person commits locally, then pushes and pulls.",
 
-    {
-      steps: {
-        lanes: ["main", "feature branch", "Pull request"],
-        frames: [
-          { lanes: [["A", "B"], [], []], note: "The team's main branch has two commits, A and B." },
-          { lanes: [["A", "B"], ["C"], []], mark: ["C"], note: "You make a feature branch and commit your work, C. main is not touched." },
-          { lanes: [["A", "B"], ["C"], ["PR: add C"]], mark: ["PR: add C"], note: "You push the branch and open a pull request. Teammates can now read your work." },
-          { lanes: [["A", "B"], ["C"], ["PR approved"]], mark: ["PR approved"], note: "The team reviews it and approves." },
-          { lanes: [["A", "B", "C"], [], ["PR merged"]], mark: ["C"], note: "The pull request is merged. C is now on main. The feature branch can be deleted." },
-        ],
-      },
-    },
-
     { heading: "Sharing code" },
     {
       table: [

@@ -7,11 +7,12 @@ import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
 import react from "@/content/react/index";
-import { DIAGRAM_KINDS, SCENE_NAMES, layoutCommits, layoutGraph, layoutSequence, layoutSteps, layoutTree } from "@/modules/learn/lib/diagram";
+import sql from "@/content/sql/index";
+import { DIAGRAM_KINDS, SCENE_NAMES, layoutCommits, layoutGraph, layoutSequence, layoutTree } from "@/modules/learn/lib/diagram";
 
 const KINDS = ["heading", "definition", "syntax", "code", "list", "note", "table", ...DIAGRAM_KINDS];
 
-const lessons = [html, css, javascript, react, python, dsa, git].flatMap((course) =>
+const lessons = [html, css, javascript, react, python, sql, dsa, git].flatMap((course) =>
   course.sections.flatMap((section) =>
     section.lessons.map((lesson) => ({ at: `${course.id}/${lesson.id}`, lesson, tryIt: course.playground !== false })),
   ),
@@ -77,20 +78,6 @@ test("every picture has the numbers it needs to be drawn", () => {
       }
       if (block.compare) {
         assert.ok(block.compare.length >= 2 && block.compare.every((card) => card.title && card.lines?.length), `${at}: bad compare`);
-      }
-      if (block.steps) {
-        const { frames, lanes } = block.steps;
-        assert.ok(frames?.length >= 2, `${at}: steps need at least 2 frames`);
-        for (const frame of frames) {
-          const lists = frame.lanes ?? [frame.cells];
-          assert.ok(lists.every(Array.isArray) && lists.length === (lanes?.length ?? 1), `${at}: a frame must have one list for each lane`);
-          assert.ok(frame.note, `${at}: every step needs a note`);
-          const all = new Set(lists.flat().map(String));
-          for (const value of [...(frame.mark ?? []), ...(frame.done ?? [])]) assert.ok(all.has(String(value)), `${at}: marked value ${value} is not in the frame`);
-          for (const place of Object.values(frame.labels ?? {})) assert.ok(Number.isInteger(place) && place >= 0, `${at}: bad label place`);
-        }
-        const laid = layoutSteps(block.steps);
-        assert.equal(laid.frames.length, frames.length, at);
       }
       if (block.live) {
         const { controls, parent, code, items } = block.live;

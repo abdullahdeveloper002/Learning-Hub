@@ -15,19 +15,6 @@ const lesson = {
       caption: "The pattern `^\\d{3}-\\d{4}$` read one piece at a time. It matches `555-1234`.",
     },
 
-    "Watch `/\\d+/` look for digits in the text `ab12c`.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["a", "b", "1", "2", "c"], labels: { try: 0 }, mark: ["a"], note: "The engine tries to match at each position, from left to right. `a` is not a digit, so there is no match here." },
-          { cells: ["a", "b", "1", "2", "c"], labels: { try: 1 }, mark: ["b"], note: "`b` is not a digit either. It moves on." },
-          { cells: ["a", "b", "1", "2", "c"], labels: { try: 2 }, mark: ["1"], note: "`1` is a digit, so `\\d` matches and a match starts here." },
-          { cells: ["a", "b", "1", "2", "c"], labels: { try: 3 }, mark: ["1", "2"], note: "`+` means one or more, so the match takes `2` as well." },
-          { cells: ["a", "b", "1", "2", "c"], labels: { try: 4 }, mark: ["1", "2"], done: ["a", "b"], note: "`c` is not a digit, so the match ends. The result is \"12\", found at index 2." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const pattern = /abc/flags;\nconst other = new RegExp(\"abc\", \"flags\");\n\npattern.test(text)\ntext.match(pattern)\ntext.replace(pattern, newText)" },
     {

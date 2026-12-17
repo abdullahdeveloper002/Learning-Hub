@@ -22,21 +22,6 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        lanes: ["Numbers", "Prefix sums"],
-        frames: [
-          { lanes: [[4, 1, 6, 2, 7], [0]], note: "We will build the prefix list for these numbers. It starts with 0, which means no items yet." },
-          { lanes: [[4, 1, 6, 2, 7], [0, 4]], note: "Add the next number: 0 + 4 = 4. Store it in the prefix list." },
-          { lanes: [[4, 1, 6, 2, 7], [0, 4, 5]], note: "Add the next number: 4 + 1 = 5. Store it in the prefix list." },
-          { lanes: [[4, 1, 6, 2, 7], [0, 4, 5, 11]], note: "Add the next number: 5 + 6 = 11. Store it in the prefix list." },
-          { lanes: [[4, 1, 6, 2, 7], [0, 4, 5, 11, 13]], note: "Add the next number: 11 + 2 = 13. Store it in the prefix list." },
-          { lanes: [[4, 1, 6, 2, 7], [0, 4, 5, 11, 13, 20]], note: "Add the next number: 13 + 7 = 20. Store it in the prefix list." },
-          { lanes: [[4, 1, 6, 2, 7], [0, 4, 5, 11, 13, 20]], mark: [20, 5, 6, 2, 7], note: "Sum of the items at index 2 to 4 (6, 2, 7): prefix[5] - prefix[2] = 20 - 5 = 15. One subtraction." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `const prefix = [0];
 for (const n of list) {

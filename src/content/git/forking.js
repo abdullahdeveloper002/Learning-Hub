@@ -8,20 +8,6 @@ const lesson = {
     { definition: "A fork is your own copy of someone else's GitHub repository, stored under your account. A pull request is a request to the owners to take your changes into their project." },
     "Most open source projects do not let strangers write to them. A fork solves that. You copy the project, change your copy freely, and then ask the maintainers to review your work.",
 
-    {
-      steps: {
-        lanes: ["Original project", "Your fork", "Your computer"],
-        frames: [
-          { lanes: [["C1", "C2"], [], []], note: "A project on GitHub that belongs to someone else." },
-          { lanes: [["C1", "C2"], ["C1​", "C2​"], []], mark: ["C1​", "C2​"], note: "You fork it. GitHub copies the whole project into your own account." },
-          { lanes: [["C1", "C2"], ["C1​", "C2​"], ["C1‌", "C2‌"]], mark: ["C1‌", "C2‌"], note: "You clone your fork to your computer." },
-          { lanes: [["C1", "C2"], ["C1​", "C2​"], ["C1‌", "C2‌", "C3‌"]], mark: ["C3‌"], note: "You make a change and commit it, C3. It is only on your computer so far." },
-          { lanes: [["C1", "C2"], ["C1​", "C2​", "C3​"], ["C1‌", "C2‌", "C3‌"]], mark: ["C3​"], note: "You push to your fork. Your fork now has C3. The original project does not." },
-          { lanes: [["C1", "C2", "C3"], ["C1​", "C2​", "C3​"], ["C1‌", "C2‌", "C3‌"]], mark: ["C3"], note: "You open a pull request. If the owner accepts it, C3 joins the original project." },
-        ],
-      },
-    },
-
     { heading: "What a fork gives you" },
     {
       list: [

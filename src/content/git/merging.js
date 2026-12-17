@@ -25,17 +25,6 @@ git merge feature/search`,
     },
     "Git then does one of two things, depending on what happened to `main` in the meantime.",
 
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["C1", "C2", "C3", "C4"], mark: ["C3", "C4"], labels: { main: 1, dev: 3 }, note: "main is at C2. dev has two more commits. Nobody added anything to main in the meantime." },
-          { cells: ["C1", "C2", "C3", "C4"], mark: ["C2"], labels: { main: 1, dev: 3 }, note: "You switch to main and run `git merge dev`." },
-          { cells: ["C1", "C2", "C3", "C4"], mark: ["C4"], labels: { main: 3, dev: 3 }, note: "Fast-forward: main had no work of its own, so Git just moves the main label up to C4. No new commit is needed." },
-        ],
-      },
-    },
-
     { heading: "Fast-forward merge" },
     "This happens when `main` has no new commits since the branch was created. Nothing needs to be combined, so Git just moves the `main` label forward to the end of the feature branch. No merge commit is made.",
     {
@@ -54,18 +43,6 @@ git merge feature/search`,
       output: `Fast-forward
  search.js | 12 ++++++++++++
  1 file changed, 12 insertions(+)`,
-    },
-
-    {
-      steps: {
-        lanes: ["main", "dev"],
-        frames: [
-          { lanes: [["C1", "C2"], []], note: "Work starts on main with two commits, C1 and C2." },
-          { lanes: [["C1", "C2"], ["C3"]], mark: ["C3"], note: "You branch off at C2 and make a commit, C3, on dev." },
-          { lanes: [["C1", "C2", "C4"], ["C3"]], mark: ["C4"], note: "Meanwhile someone adds C4 to main. Now both branches have new work, so Git cannot just move a label." },
-          { lanes: [["C1", "C2", "C4", "M"], ["C3"]], mark: ["M"], note: "`git merge dev` joins the two lines in a merge commit, M. It has two parents: C4 and C3." },
-        ],
-      },
     },
 
     { heading: "Merge commit" },

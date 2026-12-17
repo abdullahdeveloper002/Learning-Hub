@@ -20,20 +20,6 @@ const lesson = {
       caption: "In a controlled input, state is the single source of truth for what the field shows."
     },
 
-    {
-      steps: {
-        lanes: ["The user types", "State", "The input shows"],
-        frames: [
-          { lanes: [[], ["text = (empty)"], ["(empty box)"]], note: "The state is empty, so the box shows nothing." },
-          { lanes: [["key: A"], ["text = (empty)"], ["(empty box)"]], mark: ["key: A"], note: "The user types the letter A." },
-          { lanes: [["key: A"], ["text = A"], ["(empty box)"]], mark: ["text = A"], note: "onChange runs and calls setText with the new value, A. The box has not changed yet." },
-          { lanes: [[], ["text = A"], ["A"]], mark: ["A"], note: "React renders again. The input shows the value from state, A." },
-          { lanes: [["key: B"], ["text = A"], ["A"]], mark: ["key: B"], note: "The user types B. The same loop runs again." },
-          { lanes: [[], ["text = AB"], ["AB"]], mark: ["AB"], note: "State becomes AB and the input shows AB. State is always the source of truth." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "const [text, setText] = useState(\"\");\n\n<input value={text} onChange={(event) => setText(event.target.value)} />" },
     {

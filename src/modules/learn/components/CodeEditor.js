@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { pythonLoaded, runPython } from "@/modules/learn/lib/python";
 import { reactDocument } from "@/modules/learn/lib/react";
 import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, webDocument } from "@/modules/learn/lib/runner";
+import { sqlProgram } from "@/modules/learn/lib/sql";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 import CopyButton from "@/shared/components/ui/copy-button";
@@ -15,13 +16,13 @@ const LINE_REM = 1.5;
 const MIN_LINES = 10;
 const MAX_LINES = 22;
 
-const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js", py: "main.py", react: "App.jsx" };
+const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js", py: "main.py", sql: "query.sql", react: "App.jsx" };
 const LEVELS = { error: "text-danger", warn: "text-warning", log: "text-foreground", info: "text-foreground" };
 
 // "Try it yourself": edit the code on the left, see the result on the right
 // (below on narrow screens). `kind`: "web" shows the code as a page, "css"
-// styles a sample page with it, "js" and "py" show what it prints, "react" renders
-// its components. It runs once when the page opens, then on Run or
+// styles a sample page with it, "js" and "py" show what it prints, "sql" shows the
+// rows it finds, "react" renders its components. It runs once when the page opens, then on Run or
 // Ctrl + Enter. "Reset" goes back to `initialCode`; `startCode` is what the box
 // holds at first (a saved draft, if there is one). `stacked` keeps the result
 // under the code at every width; `fixedHeight` stops the box sizing itself to
@@ -41,9 +42,10 @@ export default function CodeEditor({
   const [code, setCode] = useState(startCode);
   const [run, setRun] = useState({ id: 0, code: startCode });
   const [output, setOutput] = useState([]);
-  const [running, setRunning] = useState(kind === "py");
+  const inPython = kind === "py" || kind === "sql"; // SQL runs inside Python
+  const [running, setRunning] = useState(inPython);
   const [preview, setPreview] = useState(null); // the built React page
-  const prints = kind === "js" || kind === "py";
+  const prints = kind === "js" || inPython;
   const stopPython = useRef(null);
   // The frames are only made in the browser, so their load event can't be missed.
   const inBrowser = useInBrowser();
@@ -67,17 +69,17 @@ export default function CodeEditor({
     return () => window.removeEventListener("message", onMessage);
   }, [kind]);
 
-  // What a Python run prints. `listen` also runs the code once when the page opens.
+  // What a Python or SQL run prints. `listen` also runs the code once when the page opens.
   function listen(source) {
     stopPython.current?.();
-    stopPython.current = runPython(source, (message) => {
+    stopPython.current = runPython(kind === "sql" ? sqlProgram(source) : source, (message) => {
       if (message.type === "done") setRunning(false);
       else if (message.type === "log") setOutput((lines) => [...lines, message]);
     });
   }
 
   useEffect(() => {
-    if (kind !== "py") return;
+    if (!inPython) return;
     listen(startCode);
     return () => stopPython.current?.();
     // Only on opening: later runs come from the Run button.
@@ -99,7 +101,7 @@ export default function CodeEditor({
     if (!prints) return;
     setOutput([]);
     setRunning(true);
-    if (kind === "py") listen(source);
+    if (inPython) listen(source);
     else frameRef.current?.contentWindow?.postMessage({ code: source, run: runId.current }, "*");
   }
 
@@ -192,7 +194,7 @@ export default function CodeEditor({
               className="h-0 min-h-0 flex-1 overflow-auto px-4 py-3 font-mono sm:px-6 text-[0.8125rem] leading-6"
             >
               {output.map((line, i) => (
-                <p key={i} className={`whitespace-pre-wrap break-words ${LEVELS[line.level]}`}>
+                <p key={i} className={`min-h-6 ${kind === "sql" && line.level === "log" ? "whitespace-pre" : "whitespace-pre-wrap break-words"} ${LEVELS[line.level]}`}>
                   {line.text}
                 </p>
               ))}
@@ -200,8 +202,8 @@ export default function CodeEditor({
                 <p className="text-fg-subtle">
                   {!running
                     ? t("nothingPrinted")
-                    : kind === "py" && inBrowser && !pythonLoaded()
-                      ? t("loadingPython")
+                    : inPython && inBrowser && !pythonLoaded()
+                      ? t(kind === "sql" ? "loadingSql" : "loadingPython")
                       : t("running")}
                 </p>
               )}

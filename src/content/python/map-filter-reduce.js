@@ -37,19 +37,7 @@ squares = map(lambda n: n * n, numbers)
 print(list(squares))`,
       output: "[1, 4, 9, 16]",
     },
-    "Watch `map(lambda n: n * 10, [1, 2, 3])` work through the items. `map` gives the results one by one, and `list()` collects them.",
-    {
-      steps: {
-        lanes: ["numbers", "map results"],
-        frames: [
-          { lanes: [[1, 2, 3], []], note: "`map` has the function `lambda n: n * 10` and the items 1, 2 and 3." },
-          { lanes: [[1, 2, 3], [10]], mark: [1], note: "The first item is 1. The lambda gives `1 * 10`, which is 10." },
-          { lanes: [[1, 2, 3], [10, 20]], mark: [2], note: "The next item is 2. The lambda gives 20." },
-          { lanes: [[1, 2, 3], [10, 20, 30]], mark: [3], note: "The last item is 3. The lambda gives 30." },
-          { lanes: [[1, 2, 3], [10, 20, 30]], done: [10, 20, 30], note: "`list(...)` shows `[10, 20, 30]`. The first list is not changed." },
-        ],
-      },
-    },
+    "`map` gives the results one by one, and `list()` collects them.",
     "`filter()` keeps the items for which the function returns `True`.",
     {
       code: `marks = [35, 82, 47, 90]
@@ -66,18 +54,6 @@ print(total)`,
       output: "10",
     },
     { flow: ["1, 2, 3, 4", "3, 3, 4", "6, 4", "10"], caption: "reduce() with addition joins one pair at a time." },
-    "Watch `reduce(lambda a, b: a + b, [1, 2, 4, 8])` join the items. The same idea works with the numbers 1, 2, 3, 4 above.",
-    {
-      steps: {
-        frames: [
-          { cells: [1, 2, 4, 8], note: "`reduce` starts with the whole list." },
-          { cells: [1, 2, 4, 8], mark: [1, 2], note: "It takes the first two items, 1 and 2, and adds them: 3." },
-          { cells: [3, 4, 8], mark: [3, 4], note: "3 takes the place of the pair. Now it takes 3 and the next item, 4, and adds them: 7." },
-          { cells: [7, 8], mark: [7, 8], note: "7 takes their place. It adds 7 and 8: 15." },
-          { cells: [15], done: [15], note: "One value is left, so `reduce` returns 15." },
-        ],
-      },
-    },
     "`join()` needs text, so `map(str, ...)` turns numbers into text first. `\\n` puts each one on its own line.",
     {
       code: `table = [3 * n for n in range(1, 4)]

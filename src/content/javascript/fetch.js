@@ -9,19 +9,6 @@ const lesson = {
     "The answer arrives in two stages. First comes the response, with its status. Then you read the body, which takes a second `await`.",
     { flow: ["fetch(url)", "Response", "response.json()", "Your data"], caption: "Two awaits: one for the response, one for its body" },
 
-    "Watch the two stages of a `fetch`.",
-    {
-      steps: {
-        lanes: ["Your code", "Network"],
-        frames: [
-          { lanes: [["fetch(url)"], []], mark: ["fetch(url)"], note: "You call `fetch(url)`. It starts a request and gives you a promise." },
-          { lanes: [["waiting"], ["request"]], mark: ["request"], note: "The request travels to the server. Your code waits at `await`, but the page does not freeze." },
-          { lanes: [["waiting"], ["reply"]], mark: ["reply"], note: "The server answers with a reply, with its status and headers." },
-          { lanes: [["Response"], []], mark: ["Response"], note: "The first `await` finishes. You have a `Response`. You can check `response.ok`, but the body has not been read yet." },
-          { lanes: [["data"], []], mark: ["data"], note: "`await response.json()` reads the body and turns it into data you can use." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const response = await fetch(url, options);\n\nresponse.status\nresponse.ok\nconst data = await response.json();" },
     {

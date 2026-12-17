@@ -65,39 +65,7 @@ const lesson = {
       ],
     },
 
-    "Here is what the browser does for a field that is `required` and has `type=\"email\"`. It checks the value before anything is sent.",
-    {
-      steps: {
-        lanes: ["Field", "The browser", "Result"],
-        frames: [
-          {
-            lanes: [["email: sam@"], [], []],
-            note: "You type `sam@` in a field that is `required` and has `type=\"email\"`.",
-          },
-          {
-            lanes: [["email: sam@"], ["check"], []],
-            mark: ["check"],
-            note: "You press submit. The browser checks the field first.",
-          },
-          {
-            lanes: [["email: sam@"], [], ["Please enter a valid email."]],
-            mark: ["Please enter a valid email."],
-            note: "`sam@` is not a full email, so the browser stops and shows a message. Nothing is sent.",
-          },
-          { lanes: [["email: sam@mail.com"], [], []], note: "You fix the value and type a full email." },
-          {
-            lanes: [["email: sam@mail.com"], ["check"], []],
-            mark: ["check"],
-            note: "You press submit again. The browser checks again.",
-          },
-          {
-            lanes: [["email: sam@mail.com"], [], ["Sent to the server"]],
-            done: ["Sent to the server"],
-            note: "The value is valid, so the form is sent.",
-          },
-        ],
-      },
-    },
+    "For a field that is `required` and has `type=\"email\"`, the browser checks the value before anything is sent. If it is empty or is not an email address, the form is not sent.",
 
     { heading: "Examples" },
     "The browser blocks an empty field and text that is not shaped like an email address.",

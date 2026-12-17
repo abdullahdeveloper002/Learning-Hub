@@ -1,5 +1,5 @@
 // Colours for the code in lessons. Small on purpose: it knows just enough of
-// HTML, CSS, JavaScript/JSX and Python for the short examples we show.
+// HTML, CSS, JavaScript/JSX, Python and SQL for the short examples we show.
 // `highlight` returns [{ text, type }] pieces that join back to the exact code.
 
 // Each rule is [type, pattern]. Where two could start at the same place, the
@@ -60,6 +60,17 @@ const LANGUAGES = {
       /\b(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|False|finally|for|from|global|if|import|in|is|lambda|None|nonlocal|not|or|pass|raise|return|True|try|while|with|yield)\b/,
     ],
     ["attr", /@[\w.]+/],
+    ["number", /\b\d+(?:\.\d+)?\b/],
+    ["function", /[A-Za-z_]\w*(?=\()/],
+  ]),
+  // Keywords are written in capitals in our lessons.
+  sql: rules([
+    ["comment", /--.*|\/\*[\s\S]*?\*\//],
+    ["string", /'(?:''|[^'])*'/],
+    [
+      "keyword",
+      /\b(?:ADD|ALL|ALTER|AND|AS|ASC|BEGIN|BETWEEN|BY|CASE|CHECK|COLUMN|COMMIT|CREATE|CROSS|DEFAULT|DELETE|DESC|DISTINCT|DROP|ELSE|END|EXCEPT|EXISTS|FOREIGN|FROM|GROUP|HAVING|IF|IN|INDEX|INNER|INSERT|INTEGER|INTERSECT|INTO|IS|JOIN|KEY|LEFT|LIKE|LIMIT|NOT|NULL|OFFSET|ON|OR|ORDER|PLAN|PRIMARY|QUERY|REAL|REFERENCES|RENAME|ROLLBACK|SELECT|SET|TABLE|TEXT|THEN|TO|UNION|UNIQUE|UPDATE|VALUES|VIEW|WHEN|WHERE|WITH|EXPLAIN)\b/,
+    ],
     ["number", /\b\d+(?:\.\d+)?\b/],
     ["function", /[A-Za-z_]\w*(?=\()/],
   ]),
@@ -126,6 +137,7 @@ export function codeLanguage(courseId, code, language) {
   if (courseId === "git") return "terminal";
   if (/^(?:npm|npx|pip|node|python|cd) /.test(code)) return "terminal";
   if (courseId === "python") return "python";
+  if (courseId === "sql") return "sql";
   if (courseId === "react") return "jsx";
   if (/^\s*</.test(code)) return "html";
   if (courseId === "css") return "css";

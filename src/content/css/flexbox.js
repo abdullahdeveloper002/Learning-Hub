@@ -50,18 +50,7 @@ const lesson = {
         ["`align-content`", "`center`, `space-between` and others", "Places the lines when items wrap"],
         ["`gap`", "`12px`, `1rem 2rem`", "Space between items"],
     ] },
-    "With `flex-wrap: wrap`, items that do not fit on a line move to a new line. Watch what happens as the container gets narrower.",
-    {
-      steps: {
-        lanes: ["Line 1", "Line 2", "Line 3", "Line 4"],
-        frames: [
-          { lanes: [["A", "B", "C", "D"], [], [], []], note: "The container is wide, so all four items fit on one line." },
-          { lanes: [["A", "B", "C"], ["D"], [], []], mark: ["D"], note: "The container gets narrower. D no longer fits, so it wraps to a new line." },
-          { lanes: [["A", "B"], ["C", "D"], [], []], mark: ["C"], note: "Narrower again. Now only two items fit on a line." },
-          { lanes: [["A"], ["B"], ["C"], ["D"]], mark: ["B", "C", "D"], note: "Very narrow: one item on each line. With `nowrap`, the default, the items would stay on one line and shrink instead." },
-        ],
-      },
-    },
+    "With `flex-wrap: wrap`, items that do not fit on a line move to a new line.",
 
     "Change the menus and the sliders. The three boxes have different heights, so you can see what `align-items` does. Try `column` to turn the main axis.",
     {

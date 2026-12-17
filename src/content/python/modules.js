@@ -9,19 +9,6 @@ const lesson = {
     "Python comes with many ready-made modules, called the standard library. You can also write your own: every `.py` file is a module.",
     "Some examples here use lists, loops and functions, which are explained later. For now, look at the `import` lines.",
 
-    "Watch what `import` puts in your names.",
-    {
-      steps: {
-        lanes: ["math module", "Your names"],
-        frames: [
-          { lanes: [["sqrt", "pi", "floor"], []], note: "The `math` module holds ready-made tools. Your program does not know them yet." },
-          { lanes: [["sqrt", "pi", "floor"], ["math"]], mark: ["math"], note: "`import math` adds one name, `math`, that leads to the whole module." },
-          { lanes: [["sqrt", "pi", "floor"], ["math"]], mark: ["sqrt"], note: "`math.sqrt(16)` reaches into the module by name and gives back 4.0." },
-          { lanes: [["sqrt", "pi", "floor"], ["math", "pi"]], mark: ["pi"], note: "`from math import pi` brings just `pi` into your names, so you can write `pi` without `math.`." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "import module\nimport module as short_name\nfrom module import name" },
     {

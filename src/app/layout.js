@@ -34,7 +34,7 @@ export const metadata = {
     default: "Learning Hub",
     template: "%s – Learning Hub",
   },
-  description: "Learn HTML, CSS, JavaScript, React, Python, DSA and Git with lessons and code you can run in your browser.",
+  description: "Learn HTML, CSS, JavaScript, React, Python, SQL, DSA and Git with lessons and code you can run in your browser.",
 };
 
 export default async function RootLayout({ children }) {

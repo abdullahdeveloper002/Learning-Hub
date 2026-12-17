@@ -28,21 +28,6 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        frames: [
-          { cells: [3, 5, 8, 2], labels: { tail: 3 }, note: "A circular list of 3, 5, 8 and 2. The last node points back to the first one, so there is no null." },
-          { cells: [3, 5, 8, 2], mark: [3], labels: { p: 0 }, note: "Walk the ring: p is on 3." },
-          { cells: [3, 5, 8, 2], mark: [5], labels: { p: 1 }, note: "Walk the ring: p is on 5." },
-          { cells: [3, 5, 8, 2], mark: [8], labels: { p: 2 }, note: "Walk the ring: p is on 8." },
-          { cells: [3, 5, 8, 2], mark: [2], labels: { p: 3 }, note: "Walk the ring: p is on 2." },
-          { cells: [3, 5, 8, 2], mark: [3], labels: { p: 0 }, note: "The last node points to the first, so p goes back to 3. The walk can go round and round." },
-          { cells: [3, 5, 8, 2], mark: [5], labels: { p: 1 }, note: "p is on 5 again." },
-          { cells: [3, 5, 8, 2], labels: { p: 0 }, note: "To stop, remember where you started and quit when p is back there." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `let node = head;
 do {

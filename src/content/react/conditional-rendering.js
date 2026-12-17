@@ -26,18 +26,6 @@ const lesson = {
       caption: "Three ways to decide what to show. All are plain JavaScript."
     },
 
-    {
-      steps: {
-        lanes: ["State", "Screen"],
-        frames: [
-          { lanes: [["loggedIn = false"], ["Log in button"]], note: "loggedIn is false, so the component returns a Log in button." },
-          { lanes: [["loggedIn = false"], ["Log in button"]], mark: ["Log in button"], note: "The user clicks the button. The handler calls setLoggedIn(true)." },
-          { lanes: [["loggedIn = true"], ["Log in button"]], mark: ["loggedIn = true"], note: "The state is now true. React renders the component again." },
-          { lanes: [["loggedIn = true"], ["Welcome back"]], mark: ["Welcome back"], note: "This time the condition picks the other branch. The screen shows Welcome back." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "if (condition) {\n  return <A />;\n}\nreturn <B />;\n\n{condition ? <A /> : <B />}\n\n{condition && <A />}" },
     {

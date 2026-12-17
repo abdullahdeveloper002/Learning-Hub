@@ -19,18 +19,6 @@ const lesson = {
       mark: [2],
       caption: "Calling the setter is what makes React render again."
     },
-    {
-      steps: {
-        lanes: ["Event", "State", "Screen"],
-        frames: [
-          { lanes: [[], ["count = 0"], ["Count: 0"]], note: "The first render uses count = 0, so the screen says Count: 0." },
-          { lanes: [["click"], ["count = 0"], ["Count: 0"]], mark: ["click"], note: "The user clicks. Your handler runs and calls setCount(count + 1)." },
-          { lanes: [[], ["count = 1"], ["Count: 0"]], mark: ["count = 1"], note: "React keeps the new value, 1. The screen has not changed yet." },
-          { lanes: [[], ["count = 1"], ["Count: 1"]], mark: ["Count: 1"], note: "React renders the component again with count = 1 and updates the screen." },
-          { lanes: [["click"], ["count = 1"], ["Count: 1"]], mark: ["click"], note: "Another click starts the same loop again: event, new state, render." },
-        ],
-      },
-    },
 
     { heading: "Syntax" },
     { syntax: "const [value, setValue] = useState(initialValue);" },

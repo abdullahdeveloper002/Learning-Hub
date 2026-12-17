@@ -9,20 +9,6 @@ const lesson = {
     "What you get back is always a string, even when the person types a number.",
     { note: "`input()` does not work in the playground on this site, because there is no keyboard for the program to read from. It stops with an error. Use a variable here, and try `input()` on your own computer." },
 
-    "Watch what `input()` gives back, and why you need `int()`.",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["input()"], note: "`age = input(\"Age? \")` shows the question and waits for the person to type." },
-          { cells: ["\"12\""], mark: ["\"12\""], note: "The person types 12 and presses Enter. You get the string `\"12\"`, not the number." },
-          { cells: ["int(\"12\")"], mark: ["int(\"12\")"], note: "`int(age)` turns the string into a number." },
-          { cells: ["12"], mark: ["12"], note: "Now it is the number 12." },
-          { cells: ["13"], mark: ["13"], note: "`age + 1` is 13. Without `int`, `\"12\" + 1` would stop with a `TypeError`." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "answer = input(\"question \")\nnumber = int(input(\"question \"))" },
     {

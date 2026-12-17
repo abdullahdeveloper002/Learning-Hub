@@ -36,20 +36,6 @@ const lesson = {
         "Before you pop or peek, check whether the stack is empty.",
       ],
     },
-    {
-      steps: {
-        stack: true,
-        frames: [
-          { cells: [], note: "The stack starts empty." },
-          { cells: [1], mark: [1], note: "Push 1. It goes on the top, which is also the bottom for now." },
-          { cells: [1, 2], mark: [2], note: "Push 2. It lands on top of 1." },
-          { cells: [1, 2, 3], mark: [3], note: "Push 3. The newest item is always on the top." },
-          { cells: [1, 2, 3], mark: [3], note: "Peek: look at the top item, 3, without taking it off." },
-          { cells: [1, 2], note: "Pop: 3 leaves and is given back to you. It came last, so it leaves first." },
-          { cells: [1], note: "Pop again: now 2 leaves. Only the top is ever touched." },
-        ],
-      },
-    },
 
     { heading: "Syntax" },
     { syntax: `const stack = [];

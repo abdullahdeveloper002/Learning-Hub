@@ -8,19 +8,6 @@ const lesson = {
     { definition: "A remote is a copy of your repository that lives somewhere else, usually on GitHub. You connect your local repository to it, then send commits with `git push` and receive commits with `git pull`." },
     "Until now everything stayed on your computer. GitHub gives your project a second home online. That is a backup, a way to share, and the place where teams review each other's work.",
 
-    {
-      steps: {
-        lanes: ["Your computer", "GitHub"],
-        frames: [
-          { lanes: [["C1", "C2"], []], note: "Your project, with two commits, is only on your computer." },
-          { lanes: [["C1", "C2"], ["empty repo"]], mark: ["empty repo"], note: "You make an empty repository on GitHub and link it with `git remote add origin`. The link is named origin." },
-          { lanes: [["C1", "C2"], ["C1​", "C2​"]], mark: ["C1​", "C2​"], note: "`git push -u origin main` sends your commits to GitHub." },
-          { lanes: [["C1", "C2", "C3"], ["C1​", "C2​"]], mark: ["C3"], note: "You make a new commit, C3. GitHub does not know about it yet." },
-          { lanes: [["C1", "C2", "C3"], ["C1​", "C2​", "C3​"]], mark: ["C3​"], note: "`git push` sends it. Now both sides match." },
-        ],
-      },
-    },
-
     { heading: "Set up GitHub" },
     {
       list: [

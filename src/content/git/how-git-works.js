@@ -27,21 +27,6 @@ const lesson = {
     "Git sees the edits you make in the working directory, but it does not save them. They are only saved once you stage them and commit.",
     "The staging area gives you control. You can change five files and commit only two of them, so each commit holds one clear idea.",
 
-    {
-      steps: {
-        lanes: ["Working directory", "Staging area", "Local repository", "Remote repository"],
-        frames: [
-          { lanes: [["app.js edit", "style.css edit"], [], [], []], note: "You edit two files. Git sees the changes, but nothing is saved yet." },
-          { lanes: [["style.css edit"], ["app.js edit"], [], []], mark: ["app.js edit"], note: "`git add app.js` moves that change to the staging area. style.css stays behind." },
-          { lanes: [["style.css edit"], [], ["app.js edit"], []], mark: ["app.js edit"], note: "`git commit` saves what is staged as a commit in the local repository." },
-          { lanes: [["style.css edit"], [], ["app.js edit"], ["app.js edit"]], mark: ["app.js edit"], note: "`git push` sends a copy of the commit to the remote repository. Your own copy stays." },
-          { lanes: [[], ["style.css edit"], ["app.js edit"], ["app.js edit"]], mark: ["style.css edit"], note: "Now `git add style.css` stages the other change." },
-          { lanes: [[], [], ["app.js edit", "style.css edit"], ["app.js edit"]], mark: ["style.css edit"], note: "A second commit. Each commit holds one clear idea." },
-          { lanes: [[], [], ["app.js edit", "style.css edit"], ["app.js edit", "style.css edit"]], mark: ["style.css edit"], note: "Another `git push`. Now GitHub has both commits." },
-        ],
-      },
-    },
-
     { heading: "The Git workflow" },
     "A full trip from an edit to GitHub looks like this.",
     { code: "# 1. Edit files in your working directory\n\n# 2. Stage the changes\ngit add .\n\n# 3. Commit to the local repository\ngit commit -m \"describe your change\"\n\n# 4. Push to the remote repository\ngit push origin main" },

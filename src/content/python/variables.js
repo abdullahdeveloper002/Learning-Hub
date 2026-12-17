@@ -8,18 +8,7 @@ const lesson = {
     { definition: "A variable is a name that refers to a value, so you can use the value again later." },
     "In Python you create a variable by giving it a value. There is no special keyword. The same name can get a new value at any time.",
 
-    "Watch the names and the values. A name is a label stuck on a value.",
-    {
-      steps: {
-        lanes: ["Names", "Values"],
-        frames: [
-          { lanes: [[], []], note: "Nothing exists yet." },
-          { lanes: [["age"], ["10"]], mark: ["age", "10"], note: "`age = 10` makes the value 10 and gives it the name `age`." },
-          { lanes: [["age", "name"], ["10", "\"Mia\""]], mark: ["name", "\"Mia\""], note: "`name = \"Mia\"` adds a second name with its own value." },
-          { lanes: [["age", "name"], ["11", "\"Mia\""]], mark: ["age", "11"], note: "`age = 11` moves the name `age` to a new value. The old 10 has no name any more, so Python throws it away." },
-        ],
-      },
-    },
+    "A name is a label stuck on a value.",
 
     { heading: "Syntax" },
     { syntax: "name = value\nfirst, second = value1, value2" },

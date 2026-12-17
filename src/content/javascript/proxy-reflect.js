@@ -20,19 +20,6 @@ const lesson = {
       caption: "Your code talks to the proxy. The proxy decides what reaches the target.",
     },
 
-    "Watch a proxy check a write before it reaches the real object.",
-    {
-      steps: {
-        lanes: ["Your code", "Proxy (set trap)", "Real object"],
-        frames: [
-          { lanes: [["age = 21"], [], ["age: 20"]], mark: ["age = 21"], note: "`watched.age = 21` writes to the proxy, not to the real object." },
-          { lanes: [[], ["age = 21"], ["age: 20"]], mark: ["age = 21"], note: "The `set` trap runs first. It checks that the age is not negative. 21 is fine." },
-          { lanes: [[], [], ["age: 21"]], mark: ["age: 21"], note: "The trap passes the write on with `Reflect.set`. The real object now has `age: 21`." },
-          { lanes: [["age = -5"], [], ["age: 21"]], mark: ["age = -5"], note: "`watched.age = -5` writes to the proxy again." },
-          { lanes: [[], ["age = -5"], ["age: 21"]], mark: ["age = -5"], note: "The trap sees a negative age and throws a `RangeError`. The write is never passed on, so the real object still has `age: 21`." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const proxy = new Proxy(target, {\n  get(target, key) { },\n  set(target, key, value) { },\n  has(target, key) { },\n  deleteProperty(target, key) { },\n});" },
     {

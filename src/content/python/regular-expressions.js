@@ -8,21 +8,6 @@ const lesson = {
     { definition: "A regular expression, or regex, is a pattern that describes text. You use it to find, check or replace parts of a string." },
     "In Python the `re` module does this work. For simple jobs, string tools such as `in` and `replace()` are easier. Use a regex when the text follows a pattern.",
 
-    "Watch the pattern `[cb]at` look at four words. (Python really checks letter by letter. Here each word is one box.)",
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["cat", "dog", "bat", "cow"], note: "`re.findall(r\"[cb]at\", text)` looks for a `c` or a `b`, followed by `at`." },
-          { cells: ["cat", "dog", "bat", "cow"], mark: ["cat"], note: "`cat`: `c` fits `[cb]`, then `at`. It is a match." },
-          { cells: ["cat", "dog", "bat", "cow"], done: ["cat"], mark: ["dog"], note: "`dog`: `d` is not `c` or `b`. No match." },
-          { cells: ["cat", "dog", "bat", "cow"], done: ["cat"], mark: ["bat"], note: "`bat`: `b` fits `[cb]`, then `at`. It is a match." },
-          { cells: ["cat", "dog", "bat", "cow"], done: ["cat", "bat"], mark: ["cow"], note: "`cow`: `c` fits, but `o` is not `a`. No match." },
-          { cells: ["cat", "dog", "bat", "cow"], done: ["cat", "bat"], note: "`findall` gives back the matches: `['cat', 'bat']`." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "import re\n\nre.search(r\"pattern\", text)\nre.findall(r\"pattern\", text)\nre.sub(r\"pattern\", replacement, text)" },
     {

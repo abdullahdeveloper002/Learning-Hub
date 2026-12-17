@@ -9,17 +9,6 @@ const lesson = {
     "A string is text. Put it in quotes, or use backticks to insert values with `${...}`.",
     "Each character has a position, called its index. The first one is at index 0. Strings cannot be changed: string methods give you a new string and leave the old one as it was.",
 
-    "Watch how positions work in the string `\"world\"`.",
-    {
-      steps: {
-        frames: [
-          { cells: ["w", "o", "r", "l", "d"], labels: { "[0]": 0 }, mark: ["w"], note: "`word[0]` is \"w\". Counting starts at 0, not at 1." },
-          { cells: ["w", "o", "r", "l", "d"], labels: { "[4]": 4 }, mark: ["d"], note: "`word[4]` is \"d\", the last letter. The last index is the length minus one." },
-          { cells: ["w", "o", "r", "l", "d"], labels: { start: 1, stop: 4 }, mark: ["o", "r", "l"], note: "`word.slice(1, 4)` gives \"orl\". It starts at index 1 and stops before index 4." },
-          { cells: ["w", "o", "r", "l", "d"], done: ["w", "o", "r", "l", "d"], note: "`word.length` is 5, because there are five letters. The indexes run from 0 to 4." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "const a = \"double quotes\";\nconst b = 'single quotes';\nconst c = `text with ${value}`;\n\ntext.length\ntext[0]\ntext.method()" },
     {

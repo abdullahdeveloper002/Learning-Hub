@@ -8,21 +8,6 @@ const lesson = {
     { definition: "`git bisect` finds the exact commit that introduced a bug. You tell Git one good commit and one bad commit, and it checks the commits in between by binary search." },
     "The app worked last week. Today it is broken. Between then and now there are 200 commits. Reading them all would take hours. Bisect cuts the list in half again and again, so you test only about eight commits.",
 
-    {
-      steps: {
-        indexes: false,
-        frames: [
-          { cells: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], labels: { good: 0, bad: 7 }, note: "c1 worked and c8 is broken. The bug came in somewhere between them." },
-          { cells: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], mark: ["c4"], labels: { good: 0, test: 3, bad: 7 }, note: "Git picks the middle commit, c4, and checks it out. You test it." },
-          { cells: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], labels: { good: 3, bad: 7 }, note: "c4 works, so you say `git bisect good`. The bug came later. Half of the commits are ruled out." },
-          { cells: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], mark: ["c6"], labels: { good: 3, test: 5, bad: 7 }, note: "Git picks the middle again: c6. You test it." },
-          { cells: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], labels: { good: 3, bad: 5 }, note: "c6 is broken, so you say `git bisect bad`. The bug is in c6 or earlier." },
-          { cells: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], mark: ["c5"], labels: { good: 3, test: 4, bad: 5 }, note: "One commit is left to test: c5." },
-          { cells: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], mark: ["c6"], labels: { good: 4, bad: 5 }, note: "c5 works. So c6 is the first bad commit. Three tests found it among eight commits." },
-        ],
-      },
-    },
-
     { heading: "How the search works" },
     {
       cells: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],

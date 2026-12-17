@@ -25,38 +25,6 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        lanes: ["Current answer", "Saved subsets"],
-        stack: [0],
-        frames: [
-          { lanes: [[], []], note: "Find every subset of 1, 2, 3. The left lane is the answer being built. The right lane holds the saved subsets." },
-          { lanes: [[], ["[ ]"]], note: "Start with an empty answer. Save it: [] is a subset too." },
-          { lanes: [["1"], ["[ ]"]], mark: ["1"], note: "Choose 1. Add it to the answer." },
-          { lanes: [["1"], ["[ ]", "[1]"]], mark: ["[1]"], note: "Save a copy of the answer: [1]." },
-          { lanes: [["1", "2"], ["[ ]", "[1]"]], mark: ["2"], note: "Choose 2. Add it to the answer." },
-          { lanes: [["1", "2"], ["[ ]", "[1]", "[1,2]"]], mark: ["[1,2]"], note: "Save a copy of the answer: [1,2]." },
-          { lanes: [["1", "2", "3"], ["[ ]", "[1]", "[1,2]"]], mark: ["3"], note: "Choose 3. Add it to the answer." },
-          { lanes: [["1", "2", "3"], ["[ ]", "[1]", "[1,2]", "[1,2,3]"]], mark: ["[1,2,3]"], note: "Save a copy of the answer: [1,2,3]." },
-          { lanes: [["1", "2"], ["[ ]", "[1]", "[1,2]", "[1,2,3]"]], note: "Un-choose 3. Remove it, so the next choice starts from the same answer." },
-          { lanes: [["1"], ["[ ]", "[1]", "[1,2]", "[1,2,3]"]], note: "Un-choose 2. Remove it, so the next choice starts from the same answer." },
-          { lanes: [["1", "3"], ["[ ]", "[1]", "[1,2]", "[1,2,3]"]], mark: ["3"], note: "Choose 3. Add it to the answer." },
-          { lanes: [["1", "3"], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]"]], mark: ["[1,3]"], note: "Save a copy of the answer: [1,3]." },
-          { lanes: [["1"], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]"]], note: "Un-choose 3. Remove it, so the next choice starts from the same answer." },
-          { lanes: [[], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]"]], note: "Un-choose 1. Remove it, so the next choice starts from the same answer." },
-          { lanes: [["2"], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]"]], mark: ["2"], note: "Choose 2. Add it to the answer." },
-          { lanes: [["2"], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]", "[2]"]], mark: ["[2]"], note: "Save a copy of the answer: [2]." },
-          { lanes: [["2", "3"], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]", "[2]"]], mark: ["3"], note: "Choose 3. Add it to the answer." },
-          { lanes: [["2", "3"], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]", "[2]", "[2,3]"]], mark: ["[2,3]"], note: "Save a copy of the answer: [2,3]." },
-          { lanes: [["2"], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]", "[2]", "[2,3]"]], note: "Un-choose 3. Remove it, so the next choice starts from the same answer." },
-          { lanes: [[], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]", "[2]", "[2,3]"]], note: "Un-choose 2. Remove it, so the next choice starts from the same answer." },
-          { lanes: [["3"], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]", "[2]", "[2,3]"]], mark: ["3"], note: "Choose 3. Add it to the answer." },
-          { lanes: [["3"], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]", "[2]", "[2,3]", "[3]"]], mark: ["[3]"], note: "Save a copy of the answer: [3]." },
-          { lanes: [[], ["[ ]", "[1]", "[1,2]", "[1,2,3]", "[1,3]", "[2]", "[2,3]", "[3]"]], note: "Un-choose 3. Remove it, so the next choice starts from the same answer." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `function solve(picked) {
   if (isComplete(picked)) {

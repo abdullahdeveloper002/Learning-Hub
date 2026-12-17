@@ -9,19 +9,6 @@ const lesson = {
     "A class is a template for objects. `constructor` sets up each new one, and `extends` builds on another class.",
     "A method is written once in the class and shared by every instance.",
 
-    "Watch two objects share one method.",
-    {
-      steps: {
-        lanes: ["Class (written once)", "Objects made with new"],
-        frames: [
-          { lanes: [["Dog", "speak()"], []], note: "The class `Dog` holds the method `speak()`. It is written once." },
-          { lanes: [["Dog", "speak()"], ["rex"]], mark: ["rex"], note: "`new Dog(\"Rex\")` makes an object. It keeps its own `name`." },
-          { lanes: [["Dog", "speak()"], ["rex", "max"]], mark: ["max"], note: "`new Dog(\"Max\")` makes a second object with its own `name`." },
-          { lanes: [["Dog", "speak()"], ["rex", "max"]], mark: ["speak()", "rex"], note: "`rex.speak()` does not find `speak` on `rex`, so it uses the one on the class. It returns \"Rex barks\"." },
-          { lanes: [["Dog", "speak()"], ["rex", "max"]], mark: ["speak()", "max"], note: "`max.speak()` uses the same method and returns \"Max barks\". The method is shared. Only the data is separate." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "class Name extends Parent {\n  field = value;\n\n  constructor(parameter) {\n    super(parameter);\n    this.property = parameter;\n  }\n\n  method() {\n    return this.property;\n  }\n}\n\nconst object = new Name(argument);" },
     {

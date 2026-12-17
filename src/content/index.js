@@ -7,6 +7,7 @@ import html from "@/content/html";
 import javascript from "@/content/javascript";
 import python from "@/content/python";
 import react from "@/content/react";
+import sql from "@/content/sql";
 
 // Every course, in the order they are offered. To add one: make a folder like
 // the others and list it here (and give it an icon in CourseIcon.js).
@@ -35,10 +36,6 @@ import react from "@/content/react";
 //   { chart: { x, series: [["O(n)", values]], xLabel, yLabel } }  up to 5 lines
 //
 // Pictures you can move (they load their own code, only on lessons that use them):
-//   { steps: { frames: [{ cells: [5, 2, 8], mark: [2], labels: { i: 0 }, note: "what happens" }, ...] } }
-//        an animation with Back / Play / Next. The same value is the same box, so it slides.
-//        Other frame fields: done: [values]. More lanes: steps.lanes: ["Call stack", "Queue"]
-//        with frame.lanes: [[...], [...]]; steps.stack: true (or [0]) piles items up like a stack.
 //   { scene: "box-model" | "transform-3d" | "stacking" | "cube" }   a 3D picture to turn, with sliders
 //        (names are listed in lib/diagram.js SCENE_NAMES; the scenes are in components/scenes.js)
 //   { live: { parent: "display: flex; justify-content: {justify}; gap: {gap}px",
@@ -56,6 +53,6 @@ import react from "@/content/react";
 //
 // A lesson reads: definition, short explanation, syntax with its parts, usage,
 // examples, reference table, common mistakes, tip.
-const courses = [html, css, javascript, react, python, dsa, git];
+const courses = [html, css, javascript, react, python, sql, dsa, git];
 
 export default courses;

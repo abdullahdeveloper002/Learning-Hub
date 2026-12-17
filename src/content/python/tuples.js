@@ -8,18 +8,6 @@ const lesson = {
     { definition: "A tuple holds several values in order, like a list, but it cannot be changed after it is made." },
     "Use a tuple for values that belong together, such as a point on a map or a date made of day, month and year.",
 
-    "Watch a tuple get unpacked, and see what happens when you try to change it.",
-    {
-      steps: {
-        frames: [
-          { cells: ["10", "20", "30"], note: "`point = (10, 20, 30)`: three items at index 0, 1 and 2." },
-          { cells: ["10", "20", "30"], labels: { x: 0, y: 1, z: 2 }, note: "`x, y, z = point` unpacks the tuple. Each name gets one item." },
-          { cells: ["10", "20", "30"], mark: ["10"], note: "`point[0] = 99` is not allowed. Python stops with `TypeError: 'tuple' object does not support item assignment`." },
-          { cells: ["99", "20", "30"], mark: ["99"], note: "To get a different tuple, make a new one: `point = (99, 20, 30)`." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "name = (first, second, third)\nsingle = (value,)\na, b, c = name" },
     {

@@ -8,20 +8,6 @@ const lesson = {
     { definition: "A dictionary stores pairs of a key and a value. You use the key to find the value." },
     "It works like a phone book: you look up a name and get a number. Each key appears only once. Pairs stay in the order you added them.",
 
-    "Watch a dictionary: look up a key, add a pair, change a value and delete a pair.",
-    {
-      steps: {
-        lanes: ["Keys", "Values"],
-        frames: [
-          { lanes: [["apple", "pear"], ["3", "5"]], note: "`stock = {\"apple\": 3, \"pear\": 5}`. Each key is joined to one value." },
-          { lanes: [["apple", "pear"], ["3", "5"]], mark: ["pear", "5"], note: "`stock[\"pear\"]` finds the key `pear` and gives back its value, 5." },
-          { lanes: [["apple", "pear", "plum"], ["3", "5", "8"]], mark: ["plum", "8"], note: "`stock[\"plum\"] = 8` adds a new pair, because there was no key `plum`." },
-          { lanes: [["apple", "pear", "plum"], ["4", "5", "8"]], mark: ["apple", "4"], note: "`stock[\"apple\"] = 4` changes the value. A key appears only once, so it replaces the 3." },
-          { lanes: [["apple", "plum"], ["4", "8"]], note: "`del stock[\"pear\"]` removes the key and its value." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: "name = {key: value, key2: value2}\nname[key]\nname[key] = new_value" },
     {

@@ -8,6 +8,7 @@ import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
 import react from "@/content/react/index";
+import sql from "@/content/sql/index";
 import { withLessons } from "@/modules/learn/data/catalog";
 import { FILES, PAGES, filesIn, lessonPaths } from "@/modules/offline/lib/offline";
 
@@ -20,7 +21,7 @@ test("the service worker reads the same two stores the Save button fills", () =>
 });
 
 test("every lesson is on the list to save, once", () => {
-  const courses = withLessons([html, css, javascript, react, python, dsa, git]);
+  const courses = withLessons([html, css, javascript, react, python, sql, dsa, git]);
   const paths = lessonPaths(courses);
   assert.equal(paths.length, courses.reduce((total, course) => total + course.lessons.length, 0));
   assert.equal(new Set(paths).size, paths.length);

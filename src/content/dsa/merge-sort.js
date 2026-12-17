@@ -26,20 +26,6 @@ const lesson = {
       ],
     },
 
-    {
-      steps: {
-        lanes: ["Left half", "Right half", "Merged"],
-        frames: [
-          { lanes: [[6, 3], [8, 2], []], note: "Split the list 6, 3, 8, 2 into two halves. Merge sort sorts each half on its own." },
-          { lanes: [[3, 6], [2, 8], []], note: "Each half is now sorted. Merge sort joins two sorted halves by comparing their front items." },
-          { lanes: [[3, 6], [8], [2]], mark: [2], note: "Compare the fronts, 3 and 2. 2 is smaller, so move it to the merged list." },
-          { lanes: [[6], [8], [2, 3]], mark: [3], note: "Compare the fronts, 3 and 8. 3 is smaller, so move it to the merged list." },
-          { lanes: [[], [8], [2, 3, 6]], mark: [6], note: "Compare the fronts, 6 and 8. 6 is smaller, so move it to the merged list." },
-          { lanes: [[], [], [2, 3, 6, 8]], mark: [8], note: "The left half is empty. Move the rest of the right half: 8. The merged list is sorted." },
-        ],
-      },
-    },
-
     { heading: "Syntax" },
     { syntax: `function mergeSort(list) {
   if (list.length <= 1) return list;           // base case

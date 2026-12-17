@@ -15,17 +15,6 @@ const lesson = {
       caption: "The number under each month is what `getMonth()` returns. January is 0 and December is 11.",
     },
 
-    "Watch which month a number means in a `Date`.",
-    {
-      steps: {
-        frames: [
-          { cells: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], note: "A `Date` counts months from 0. January is 0 and December is 11. The number under each month is its index." },
-          { cells: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], labels: { month: 0 }, mark: ["Jan"], note: "`new Date(2025, 0, 15).getMonth()` is 0. That is January." },
-          { cells: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], labels: { month: 2 }, mark: ["Mar"], note: "`new Date(2025, 2, 1).getMonth()` is 2. That is March, not February." },
-          { cells: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], labels: { month: 11 }, mark: ["Dec"], note: "`new Date(2025, 11, 25).getMonth()` is 11. That is December. The day of the month is different: it starts at 1." },
-        ],
-      },
-    },
     { heading: "Syntax" },
     { syntax: "new Date()\nnew Date(year, monthIndex, day, hours, minutes)\nnew Date(\"2026-03-15T14:30:00\")\n\ndate.getFullYear()" },
     {

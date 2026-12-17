@@ -22,19 +22,6 @@ const lesson = {
       caption: "A runner is a temporary computer that GitHub starts for each run and throws away afterwards.",
     },
 
-    {
-      steps: {
-        lanes: ["Event", "Steps on the runner", "Result"],
-        frames: [
-          { lanes: [["push"], [], []], mark: ["push"], note: "You push code to GitHub. A push is an event that can start a workflow." },
-          { lanes: [["push"], ["checkout"], []], mark: ["checkout"], note: "A workflow starts on a fresh runner. Step one: get a copy of your code." },
-          { lanes: [["push"], ["checkout", "install"], []], mark: ["install"], note: "Step two: install what the project needs." },
-          { lanes: [["push"], ["checkout", "install", "test"], []], mark: ["test"], note: "Step three: run the tests." },
-          { lanes: [["push"], ["checkout", "install", "test"], ["green tick"]], mark: ["green tick"], done: ["checkout", "install", "test"], note: "All steps passed. A green tick appears next to your commit. A failed step would show a red cross." },
-        ],
-      },
-    },
-
     { heading: "The parts" },
     {
       table: [

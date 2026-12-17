@@ -47,22 +47,7 @@ console.log(labels);
 console.log(prices);`,
       output: `["$10","$25"]\n[3,10,25]`,
     },
-    "Here is that chain, step by step. `filter` makes a new array, and then `map` makes another one. The first array never changes.",
-    {
-      steps: {
-        lanes: ["prices", "after filter", "after map"],
-        frames: [
-          { lanes: [[3, 10, 25], [], []], note: "`prices` holds 3, 10 and 25." },
-          { lanes: [[3, 10, 25], [], []], mark: [3], note: "`filter` asks: is `3 >= 10`? No, so 3 is left out." },
-          { lanes: [[3, 10, 25], [10], []], mark: [10], note: "Is `10 >= 10`? Yes, so 10 goes into the new array." },
-          { lanes: [[3, 10, 25], [10, 25], []], mark: [25], note: "Is `25 >= 10`? Yes, so 25 is kept too." },
-          { lanes: [[3, 10, 25], [10, 25], []], note: "`filter` is done. It made a new array, `[10, 25]`." },
-          { lanes: [[3, 10, 25], [10, 25], ["$10"]], mark: ["$10"], note: "Now `map` changes each item. 10 becomes `\"$10\"`." },
-          { lanes: [[3, 10, 25], [10, 25], ["$10", "$25"]], mark: ["$25"], note: "25 becomes `\"$25\"`." },
-          { lanes: [[3, 10, 25], [10, 25], ["$10", "$25"]], done: ["$10", "$25"], note: "The result is `[\"$10\", \"$25\"]`. `prices` is still `[3, 10, 25]`." },
-        ],
-      },
-    },
+    "In that chain, `filter` makes a new array, and then `map` makes another one. The first array never changes.",
     "`some` asks if at least one item passes. `every` asks if all items pass.",
     {
       code: `const ages = [15, 22, 31];

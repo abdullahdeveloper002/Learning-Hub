@@ -11,19 +11,6 @@ const lesson = {
       flow: ["Half-done work", "git stash", "Fix the urgent bug", "git stash pop"],
       caption: "Park your work, do the other job, then restore your work.",
     },
-    {
-      steps: {
-        lanes: ["Working directory", "Stash"],
-        stack: [1],
-        frames: [
-          { lanes: [["login.js edit", "notes.txt edit"], []], note: "You are halfway through a feature. Two files have changes that are not committed." },
-          { lanes: [[], ["login.js edit", "notes.txt edit"]], mark: ["login.js edit", "notes.txt edit"], note: "`git stash` puts both changes on the shelf. The working directory is clean again." },
-          { lanes: [["bugfix.js edit"], ["login.js edit", "notes.txt edit"]], mark: ["bugfix.js edit"], note: "Now you can fix the urgent bug on a clean working directory." },
-          { lanes: [[], ["login.js edit", "notes.txt edit"]], note: "You commit the fix. Your half-done work is still safe on the shelf." },
-          { lanes: [["login.js edit", "notes.txt edit"], []], mark: ["login.js edit", "notes.txt edit"], note: "`git stash pop` brings your changes back and removes them from the stash. You carry on where you stopped." },
-        ],
-      },
-    },
 
     { heading: "Saving work" },
     { syntax: `git stash
