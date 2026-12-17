@@ -16,13 +16,6 @@ git merge <source-branch>` },
         ["`git merge <source-branch>`", "Bring that branch's commits into the current one"],
       ],
     },
-    {
-      code: `# switch to the branch you want to merge INTO
-git switch main
-
-# bring in the feature branch
-git merge feature/search`,
-    },
     "Git then does one of two things, depending on what happened to `main` in the meantime.",
 
     { heading: "Fast-forward merge" },

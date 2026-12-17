@@ -6,8 +6,8 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "A graph is a set of nodes (also called vertices) and edges, where each edge connects two nodes." },
-    "A graph is a set of points (nodes) joined by lines (edges). Maps, friends and web links are all graphs.",
-    "A common way to store one is an adjacency list: for each node, the list of its neighbours.",
+    "Maps, friends and web links are all graphs.",
+    "A common way to store a graph is an adjacency list: for each node, the list of its neighbours.",
     "In an undirected graph an edge works both ways, like a friendship. In a directed graph it points one way, like following someone. In a weighted graph each edge has a number, such as a distance.",
 
     {

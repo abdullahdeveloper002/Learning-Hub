@@ -6,7 +6,7 @@ const lesson = {
   minutes: 12,
   body: [
     { definition: "Flexbox is a layout method that places the children of a container in one direction, a row or a column, and shares the free space between them." },
-    "Flexbox lays items out in one direction: a row or a column. Set `display: flex` on the parent.",
+    "Set `display: flex` on the parent.",
     "The parent is called the flex container and its children are flex items. The direction of the items is the main axis. The other direction is the cross axis.",
     { graph: { nodes: { start: [0, 0], "main axis": [3, 0], "cross axis": [0, 2] }, edges: [["start", "main axis"], ["start", "cross axis"]], directed: true }, caption: "With flex-direction: row. With column, the main axis points down and the cross axis points across." },
 

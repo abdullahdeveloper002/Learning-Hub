@@ -6,7 +6,6 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "Dynamic programming is a method that breaks a problem into smaller overlapping problems, solves each one once and reuses the saved answers." },
-    "Dynamic programming solves a big problem by saving the answers to smaller ones, so each is worked out once.",
     "Use it when the same smaller problem comes up again and again, and the big answer can be built from the small answers.",
     "There are two styles. Memoization starts from the big problem, uses recursion and remembers results. Tabulation starts from the smallest problem and fills a table upwards.",
 

@@ -6,7 +6,7 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "Tree traversal means visiting every node of a tree exactly once, in a chosen order." },
-    "Traversal means visiting every node. The order decides what you get.",
+    "The order decides what you get.",
     "Depth-first orders go down one branch before the next. Level order goes across the tree, one level at a time.",
     {
       table: [

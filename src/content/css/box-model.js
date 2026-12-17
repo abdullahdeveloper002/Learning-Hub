@@ -6,7 +6,6 @@ const lesson = {
   minutes: 11,
   body: [
     { definition: "The box model is the way CSS treats every element as a rectangle made of content, padding, border and margin." },
-    "Every element is a box made of four layers, from the inside out: content, `padding`, `border` and `margin`.",
     "`padding` is space inside the border. `margin` is space outside it. With `box-sizing: border-box`, the width you set includes padding and border, which is almost always what you want.",
     { layers: ["margin", "border", "padding", "content"], caption: "The four layers of every box, from the outside to the middle." },
 

@@ -90,7 +90,7 @@ export default function LessonView({
       {children}
 
       {/* key: each lesson starts with its own code and fresh answers. */}
-      {kind && <CodeEditor key={`code-${key}`} initialCode={code} kind={kind} stacked />}
+      {kind && <CodeEditor key={`code-${key}`} initialCode={code} kind={kind} />}
 
       <Quiz key={`quiz-${key}`} questions={questions} lessonKey={key} />
 

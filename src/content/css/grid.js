@@ -6,7 +6,7 @@ const lesson = {
   minutes: 12,
   body: [
     { definition: "CSS Grid is a layout method that places the children of a container into rows and columns." },
-    "Grid lays items out in rows and columns at the same time. `grid-template-columns` describes the columns.",
+    "Set `display: grid` on the parent. `grid-template-columns` describes the columns.",
     "`repeat(3, 1fr)` makes three equal columns. The `fr` unit means one share of the free space.",
     "Only the direct children of a grid container become grid items. Elements deeper inside are not placed by the grid.",
 

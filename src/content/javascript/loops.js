@@ -6,7 +6,7 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "A loop is code that runs again and again, as long as a condition is true or once for each item in a list." },
-    "A loop repeats code. A `for` loop has a start, a condition and a step. `for...of` walks through a list.",
+    "A `for` loop has a start, a condition and a step. `for...of` walks through a list.",
     "Each run of the loop is called an iteration.",
 
     { heading: "Syntax" },

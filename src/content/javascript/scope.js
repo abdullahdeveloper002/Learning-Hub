@@ -6,7 +6,7 @@ const lesson = {
   minutes: 6,
   body: [
     { definition: "Scope is the part of a program where a name, such as a variable or function name, can be used." },
-    "Scope is where a name can be used. `let` and `const` live inside the nearest `{ }` block.",
+    "`let` and `const` live inside the nearest `{ }` block.",
     "Inner code can see outer names, but outer code cannot see inner ones.",
 
     { heading: "Syntax" },

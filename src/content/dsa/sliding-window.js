@@ -6,7 +6,7 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "A sliding window is a run of neighbouring items that moves along an array or string, updating its result instead of recalculating it." },
-    "A sliding window looks at a run of neighbouring items. Instead of adding the whole run again, add the new item and remove the old one.",
+    "Instead of adding the whole run again, add the new item and remove the old one.",
     "For a window of size `k`, this turns an `O(n × k)` solution into `O(n)`.",
     "A fixed window always has the same size. A flexible window grows and shrinks to keep a rule true, such as no repeated letters.",
 

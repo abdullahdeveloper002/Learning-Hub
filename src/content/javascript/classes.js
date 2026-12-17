@@ -6,7 +6,7 @@ const lesson = {
   minutes: 11,
   body: [
     { definition: "A class is a plan for making objects that have the same kind of data and methods. Each object made from it is called an instance." },
-    "A class is a template for objects. `constructor` sets up each new one, and `extends` builds on another class.",
+    "`constructor` sets up each new object, and `extends` builds on another class.",
     "A method is written once in the class and shared by every instance.",
 
     { heading: "Syntax" },

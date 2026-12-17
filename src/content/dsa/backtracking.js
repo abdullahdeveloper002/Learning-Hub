@@ -6,7 +6,6 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "Backtracking is a way of searching for answers by building them one choice at a time and undoing a choice before trying the next one." },
-    "Backtracking builds an answer step by step. When a choice cannot lead further, it undoes it and tries another.",
     "It is used for puzzles, permutations and combinations.",
     "You can picture the choices as a tree. Backtracking is a depth-first search of that tree.",
 

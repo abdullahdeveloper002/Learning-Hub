@@ -6,7 +6,7 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "Space complexity describes how much extra memory an algorithm needs as its input gets bigger." },
-    "Space complexity is the extra memory an algorithm needs as the input grows. It is written with Big-O, just like time.",
+    "Space complexity is written with Big-O, just like time.",
     "A few variables is `O(1)`. A new array as long as the input is `O(n)`.",
     "Extra memory means memory used on top of the input itself. Function calls that are still waiting also use memory, on a part called the call stack.",
 

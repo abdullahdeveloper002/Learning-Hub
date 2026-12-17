@@ -1,17 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { codeLanguage, highlight } from "@/modules/learn/lib/highlight";
+import ColouredCode from "@/modules/learn/components/ColouredCode";
+import { codeLanguage } from "@/modules/learn/lib/highlight";
 import CopyButton from "@/shared/components/ui/copy-button";
 
 const NAMES = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX", python: "Python", sql: "SQL", terminal: "Terminal", ignore: ".gitignore", text: "Text" };
-const COLOURS = {
-  comment: "text-fg-subtle",
-  tag: "text-code-keyword",
-  keyword: "text-code-keyword",
-  attr: "text-code-name",
-  function: "text-code-name",
-  string: "text-code-string",
-  number: "text-code-number",
-};
 
 const CODE = "overflow-x-auto px-4 py-3 sm:px-6 font-mono text-[0.8125rem] leading-6 text-foreground";
 
@@ -29,15 +21,7 @@ export default async function CodeBlock({ courseId, code, output, language: name
         <CopyButton value={code} label={common("copyCode")} />
       </div>
       <pre className={CODE}>
-        {highlight(code, language).map((piece, i) =>
-          piece.type ? (
-            <span key={i} className={COLOURS[piece.type]}>
-              {piece.text}
-            </span>
-          ) : (
-            piece.text
-          ),
-        )}
+        <ColouredCode code={code} language={language} />
       </pre>
       {output && (
         <div className="border-t border-border bg-muted/60">

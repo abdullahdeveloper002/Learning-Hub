@@ -6,6 +6,8 @@ export const lessonKey = (courseId, lessonId) => `${courseId}/${lessonId}`;
 
 export const lessonHref = (courseId, lessonId) => `/dashboard/courses/${courseId}/${lessonId}`;
 
+export const challengeHref = (id) => `/dashboard/challenges/${id}`;
+
 // Opens the course's first topic.
 export const courseHref = (courseId) => `/dashboard/courses/${courseId}`;
 

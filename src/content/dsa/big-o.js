@@ -6,7 +6,7 @@ const lesson = {
   minutes: 14,
   body: [
     { definition: "Big-O notation describes how the number of steps (or the amount of memory) an algorithm needs grows as its input gets bigger." },
-    "Big-O describes how the work grows as the input gets bigger. It ignores small details and keeps the shape of the growth.",
+    "Big-O ignores small details and keeps the shape of the growth.",
     "The letter `n` stands for the size of the input, such as the number of items in an array. Big-O does not measure seconds, because seconds depend on the computer.",
     "Time complexity is the study of how the running time of an algorithm grows with the size of its input. Big-O is the usual way to write it.",
     "The same algorithm can be lucky or unlucky. Searching a list can find the item first (best case) or last (worst case). When nothing else is said, a Big-O for an algorithm usually means the worst case.",

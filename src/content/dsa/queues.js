@@ -6,7 +6,7 @@ const lesson = {
   minutes: 7,
   body: [
     { definition: "A queue is a collection where the item added first is the first one removed. This rule is called FIFO: first in, first out." },
-    "A queue is first in, first out, like a line at a shop. You add at the back and remove from the front.",
+    "Think of a line at a shop. You add at the back and remove from the front.",
     "Adding is often called enqueue, and removing is called dequeue. A JavaScript array can be used as a queue.",
 
     { cells: ["Sara", "Ali", "Hina"], under: ["", "", ""], labels: { 0: "front", 2: "back" }, mark: [0], caption: "Sara has waited longest, so Sara leaves next. New people join at the back." },

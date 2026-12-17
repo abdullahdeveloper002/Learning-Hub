@@ -6,7 +6,7 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "An array is a value that holds many values in order. Each value is called an item or element, and each has a numbered position called an index." },
-    "An array is an ordered list. Positions start at 0.",
+    "Positions start at 0.",
     "An array can grow and shrink while the program runs.",
 
     { heading: "Syntax" },

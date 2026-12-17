@@ -6,7 +6,7 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "A hash map is a data structure that stores key and value pairs and can usually find a value from its key in constant time." },
-    "A hash map stores key and value pairs and finds a key in `O(1)` on average. In JavaScript, use `Map`.",
+    "Finding a key takes `O(1)` on average. In JavaScript, use `Map`.",
     "Inside, a hash function turns each key into a number that picks a storage place. Two keys can pick the same place, which is called a collision. Collisions are why the worst case is slower than the average.",
     "A common trick: remember what you have seen so you never need a second loop.",
 

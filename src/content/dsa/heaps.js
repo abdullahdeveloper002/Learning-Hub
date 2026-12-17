@@ -6,7 +6,7 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "A heap is a binary tree, usually stored in an array, where every parent is in order with its children. In a min-heap no parent is larger than its children." },
-    "A heap is a tree kept in an array where each parent is smaller than or equal to its children (a min-heap). The smallest item is always first. A max-heap is the opposite: the largest item is first.",
+    "In a min-heap the smallest item is always first. A max-heap is the opposite: the largest item is first.",
     "Adding an item and removing the first item cost `O(log n)`. Heaps are used for priority queues, where the most important item leaves first.",
     "A heap is not fully sorted. Only each parent and its children are in order. JavaScript has no built-in heap, so you write one.",
 

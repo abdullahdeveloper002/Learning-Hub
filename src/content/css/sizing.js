@@ -14,7 +14,6 @@ const lesson = {
       ],
       caption: "A limit adapts to the screen. A fixed size does not.",
     },
-    "When content does not fit, `overflow` decides what happens: `visible`, `hidden` or `auto` (adds a scrollbar).",
 
     "Try it. The box wants to be a share of the width, but `min-width` and `max-width` keep it inside limits. If the two limits disagree, `min-width` wins.",
     {
@@ -54,8 +53,6 @@ const lesson = {
     { code: ".page {\n  max-width: 600px;\n  margin: 0 auto;\n}" },
     "These two lines stop a big picture from sticking out of its parent, and keep its shape.",
     { code: "img {\n  max-width: 100%;\n  height: auto;\n}" },
-    "A long line stays on one line, and its end is replaced by three dots. All three declarations are needed.",
-    { code: ".title {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}" },
 
     "`min-height` is used when the content is shorter than that height. When there is more content, the box grows. `min-width`, `max-width` and `max-height` are limits in the same way.",
     { code: ".card {\n  min-height: 200px;\n}" },
@@ -91,7 +88,6 @@ const lesson = {
   quiz: [
     ask("Which `overflow` value adds a scrollbar when needed?", ["`auto`", "`visible`"], 0, "`visible` lets content spill out."),
     ask("Why use `max-width`?", ["The box can still shrink", "It makes it taller"], 0, "It caps the size without forcing it."),
-    ask("What is the default value of `overflow`?", ["`hidden`", "`visible`", "`auto`"], 1, "By default, extra content spills out of the box."),
     ask("A box has `width: 100%` and `max-width: 300px` in a wide parent. How wide is it?", ["As wide as the parent", "`100px`", "`300px`"], 2, "The maximum limits the width."),
   ],
 };

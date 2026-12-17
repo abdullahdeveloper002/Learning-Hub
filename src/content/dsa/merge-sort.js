@@ -6,8 +6,7 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "Merge sort is a sorting algorithm that splits a list into halves, sorts each half and then merges the two sorted halves." },
-    "Merge sort splits the list in half, sorts each half, then merges the two sorted halves.",
-    "It always costs `O(n log n)` and needs `O(n)` extra space.",
+    "Merge sort always costs `O(n log n)` and needs `O(n)` extra space.",
     "This style is called divide and conquer: break a problem into smaller ones, solve them and combine the answers. A list with one item is already sorted, so the splitting stops there.",
 
     {

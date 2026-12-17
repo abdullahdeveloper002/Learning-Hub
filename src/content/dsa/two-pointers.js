@@ -6,7 +6,7 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "The two pointers technique uses two positions that move through an array to solve a problem, often in a single pass." },
-    "Many array problems can be solved with two positions that move towards each other, in one pass instead of nested loops.",
+    "One pass with two pointers can replace nested loops.",
     "A pointer here is just a number: the index of an item. The two can start at opposite ends and move inwards, or start together and move forwards at different speeds.",
 
     { cells: [1, 3, 4, 6, 8, 11], mark: [0, 5], labels: { 0: "left", 5: "right" }, caption: "Looking for a pair that adds up to 10. At the start, 1 + 11 = 12 is too big, so `right` moves back." },

@@ -6,7 +6,6 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "Binary search is a way to find a value in a sorted array by checking the middle item and then keeping only the half that can contain the value." },
-    "Binary search finds a value in a sorted array by looking in the middle and throwing away half each time.",
     "A million items need at most 20 looks. A linear search, which checks one item after another, may need a million.",
 
     { heading: "A search for 42" },

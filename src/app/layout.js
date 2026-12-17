@@ -9,8 +9,8 @@ import Splash from "@/shared/components/Splash";
 import TooltipHost from "@/shared/components/ui/tooltip-host";
 import "./globals.css";
 
-// The app's two fonts (see globals.css): Poppins for text and headings, Red Hat
-// Mono for code.
+// The app's two fonts (see globals.css): Poppins for text and headings, Droid
+// Sans Mono for code.
 // Poppins isn't a variable font, so each weight the app uses is listed.
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -18,12 +18,12 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
-// Taken from an installed package instead of Google, so it doesn't depend on a
-// download that can time out and leave code in a fallback font.
-const redHatMono = localFont({
-  src: "../../node_modules/@fontsource-variable/red-hat-mono/files/red-hat-mono-latin-wght-normal.woff2",
-  variable: "--font-red-hat-mono",
-  weight: "300 700",
+// Kept in the project (from Google Fonts, Apache License 2.0), so it doesn't
+// depend on a download that can time out and leave code in a fallback font.
+const droidSansMono = localFont({
+  src: "./fonts/droid-sans-mono.woff2",
+  variable: "--font-droid-sans-mono",
+  weight: "400",
   // Without this the stand-in while loading is a proportional font.
   adjustFontFallback: false,
   fallback: ["ui-monospace", "monospace"],
@@ -49,7 +49,7 @@ export default async function RootLayout({ children }) {
       // Smooth scrolling (globals.css) is only for in-page links; page changes jump straight to the top.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${poppins.variable} ${redHatMono.variable} h-full antialiased`}
+      className={`${poppins.variable} ${droidSansMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

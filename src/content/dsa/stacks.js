@@ -6,7 +6,7 @@ const lesson = {
   minutes: 10,
   body: [
     { definition: "A stack is a collection where the item added last is the first one removed. This rule is called LIFO: last in, first out." },
-    "A stack is last in, first out, like a pile of plates. You push onto the top and pop from the top.",
+    "Think of a pile of plates. You push onto the top and pop from the top.",
     "Stacks power undo buttons, the browser's back button and function calls. In JavaScript an array works well as a stack.",
 
     { cells: [3, 2, 1], vertical: true, under: ["", "", "bottom"], labels: { 0: "top" }, mark: [0], caption: "Items go in and out at the top only. 3 came last, so it leaves first." },

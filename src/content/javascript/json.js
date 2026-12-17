@@ -6,7 +6,7 @@ const lesson = {
   minutes: 6,
   body: [
     { definition: "JSON (JavaScript Object Notation) is a way to write data as text. The text looks like a JavaScript object or array, and many programming languages can read it." },
-    "JSON is a text format for data. Servers and apps use it to talk to each other.",
+    "Servers and apps use JSON to talk to each other.",
     "`JSON.stringify` turns a value into text. `JSON.parse` turns text back into a value.",
 
     {

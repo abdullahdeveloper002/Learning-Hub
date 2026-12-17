@@ -6,7 +6,6 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "Destructuring is a short way to take values out of an array or object and put them into variables. The `...` syntax can copy values out of one array or object into another, or collect the rest of them." },
-    "Destructuring takes values out of arrays and objects into variables.",
     "The spread operator `...` copies items into a new array or object. On the left side of `=`, the same dots mean rest: they collect what is left over.",
 
     { heading: "Syntax" },

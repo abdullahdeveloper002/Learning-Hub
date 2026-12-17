@@ -7,8 +7,7 @@ const lesson = {
   kind: "web",
   body: [
     { definition: "The DOM (Document Object Model) is a set of objects that represents a web page. JavaScript uses it to read and change what you see." },
-    "The DOM is the page as JavaScript sees it: a tree of elements you can read and change.",
-    "The browser builds this tree from your HTML. The `document` object is the starting point.",
+    "The browser builds the DOM from your HTML, as a tree of elements. The `document` object is the starting point.",
 
     { tree: ["document", ["html", ["head", "title"], ["body", "h1", "p"]]], mark: ["document"], caption: "The page as a tree of objects" },
 

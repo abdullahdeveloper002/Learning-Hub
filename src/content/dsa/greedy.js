@@ -6,7 +6,6 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "A greedy algorithm builds an answer by always taking the choice that looks best right now, without changing earlier choices." },
-    "A greedy algorithm takes the best choice available right now and never goes back.",
     "It is fast and simple, but only correct for some problems.",
     "It works when the best choice now can always be part of a best final answer. To trust a greedy rule you need a reason why that is true, not only a few good tests.",
 

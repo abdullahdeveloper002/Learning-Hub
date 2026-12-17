@@ -7,7 +7,7 @@ const lesson = {
   kind: "web",
   body: [
     { definition: "An event is a signal from the browser that something happened. An event listener is a function that runs when that signal arrives." },
-    "An event is something that happens, like a click or typing. `addEventListener` runs your function when it does.",
+    "`addEventListener` runs your function when something happens, like a click or typing.",
     "The browser gives your function an event object with details about what happened.",
 
     "A click travels up from the button to the elements around it.",

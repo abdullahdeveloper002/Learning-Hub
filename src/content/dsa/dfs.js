@@ -6,7 +6,7 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "Depth-first search (DFS) explores a graph by following one path as far as possible before going back to try another." },
-    "DFS follows one path as far as it can, then goes back and tries the next. It uses recursion or a stack.",
+    "DFS uses recursion or a stack.",
     "It is useful for finding whether a path exists and for exploring every possibility.",
 
     {

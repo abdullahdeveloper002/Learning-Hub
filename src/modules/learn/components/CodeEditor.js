@@ -1,15 +1,18 @@
 "use client";
 
-import { Play, RotateCcw } from "lucide-react";
+import { IndentIncrease, Play, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import ColouredCode from "@/modules/learn/components/ColouredCode";
+import { KIND_LANGUAGE } from "@/modules/learn/lib/highlight";
 import { pythonLoaded, runPython } from "@/modules/learn/lib/python";
 import { reactDocument } from "@/modules/learn/lib/react";
-import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, webDocument } from "@/modules/learn/lib/runner";
+import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, linkedDocument, webDocument } from "@/modules/learn/lib/runner";
 import { sqlProgram } from "@/modules/learn/lib/sql";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 import CopyButton from "@/shared/components/ui/copy-button";
+import SegmentedControl from "@/shared/components/ui/segmented";
 import { useInBrowser } from "@/shared/hooks/useInBrowser";
 
 const LINE_REM = 1.5;
@@ -17,45 +20,72 @@ const MIN_LINES = 10;
 const MAX_LINES = 22;
 
 const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js", py: "main.py", sql: "query.sql", react: "App.jsx" };
+// Signs that are slow to find on a phone's keyboard, the most used first.
+const SYMBOLS = {
+  web: ["<", ">", "/", "=", '"', "{", "}", ":", ";", "(", ")", "'", "#", "."],
+  css: ["{", "}", ":", ";", "#", ".", "(", ")", "-", "%", "*"],
+  js: ["(", ")", "{", "}", ";", "=", '"', "`", "[", "]", ">", "<", "+", "$", "'"],
+  py: [":", "(", ")", '"', "=", "[", "]", "_", "#", "'", "{", "}", "+"],
+  sql: ["*", ",", "(", ")", "'", "=", "<", ">", ";", "-"],
+  react: ["<", ">", "/", "{", "}", "(", ")", "=", '"', ";", "[", "]", "'"],
+};
 const LEVELS = { error: "text-danger", warn: "text-warning", log: "text-foreground", info: "text-foreground" };
 
-// "Try it yourself": edit the code on the left, see the result on the right
-// (below on narrow screens). `kind`: "web" shows the code as a page, "css"
-// styles a sample page with it, "js" and "py" show what it prints, "sql" shows the
-// rows it finds, "react" renders its components. It runs once when the page opens, then on Run or
+// "Try it yourself": edit the code and see the result. With little room (a
+// phone) it shows one of them at a time, with a switch, and running the code
+// opens the result. With more room the result is under the code, or beside it
+// when `split`.
+//
+// `kind`: "web" shows the code as a page, "css" styles a sample page with it,
+// "js" and "py" show what it prints, "sql" shows the rows it finds, "react"
+// renders its components. It runs once when the page opens, then on Run or
 // Ctrl + Enter. "Reset" goes back to `initialCode`; `startCode` is what the box
-// holds at first (a saved draft, if there is one). `stacked` keeps the result
-// under the code at every width; `fixedHeight` stops the box sizing itself to
-// the code.
+// holds at first (a saved draft, if there is one).
+//
+// In a lesson it is a card as tall as its code. `fill` is for a page made of
+// panels (the playground, a challenge): no card, as tall as its place. `toolbar`
+// takes the place of the title, and `footer` goes at the bottom.
+//
+// `linked` is the other file of a page made of two: the style.css of an HTML
+// page, or the index.html that the CSS belongs to.
 export default function CodeEditor({
   initialCode,
   startCode = initialCode,
   kind,
-  title,
   onChange,
-  stacked = false,
-  fixedHeight,
+  fill = false,
+  split = false,
+  toolbar,
+  footer,
+  linked,
 }) {
   const t = useTranslations("editor");
   const common = useTranslations("common");
-  const heading = title ?? t("tryIt");
   const [code, setCode] = useState(startCode);
   const [run, setRun] = useState({ id: 0, code: startCode });
+  const [view, setView] = useState("code"); // what a phone shows: code | result
   const [output, setOutput] = useState([]);
   const inPython = kind === "py" || kind === "sql"; // SQL runs inside Python
   const [running, setRunning] = useState(inPython);
   const [preview, setPreview] = useState(null); // the built React page
+  // The page a web or css run shows.
+  function pageFor(source) {
+    if (linked !== undefined) return kind === "css" ? linkedDocument(linked, source) : linkedDocument(source, linked);
+    return kind === "css" ? cssDocument(source) : webDocument(source);
+  }
   const prints = kind === "js" || inPython;
   const stopPython = useRef(null);
   // The frames are only made in the browser, so their load event can't be missed.
   const inBrowser = useInBrowser();
   const frameRef = useRef(null);
+  const boxRef = useRef(null);
   const gutterRef = useRef(null);
+  const coloursRef = useRef(null);
   const leaveOnTab = useRef(false);
   const runId = useRef(0);
 
   const lineCount = code.split("\n").length;
-  const height = fixedHeight ?? `${Math.min(Math.max(lineCount, MIN_LINES), MAX_LINES) * LINE_REM + 1.5}rem`;
+  const height = `${Math.min(Math.max(lineCount, MIN_LINES), MAX_LINES) * LINE_REM + 1.5}rem`;
 
   // What a JavaScript run prints.
   useEffect(() => {
@@ -110,6 +140,21 @@ export default function CodeEditor({
     onChange?.(next);
   }
 
+  function runCode() {
+    setView("result");
+    start(code);
+  }
+
+  // Puts `text` where the cursor is.
+  function type(text) {
+    const box = boxRef.current;
+    box.setRangeText(text, box.selectionStart, box.selectionEnd, "end");
+    edit(box.value);
+  }
+
+  // Python is usually indented by four spaces, the rest by two.
+  const indent = kind === "py" ? "    " : "  ";
+
   function reset() {
     edit(initialCode);
     start(initialCode);
@@ -118,80 +163,127 @@ export default function CodeEditor({
   function onKeyDown(event) {
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
       event.preventDefault();
-      start(code);
+      runCode();
     } else if (event.key === "Escape") {
       leaveOnTab.current = true; // the next Tab moves on, as usual
     } else if (event.key === "Tab" && !event.shiftKey && !leaveOnTab.current) {
       event.preventDefault();
-      const box = event.currentTarget;
-      // Python is usually indented by four spaces, the rest by two.
-      box.setRangeText(kind === "py" ? "    " : "  ", box.selectionStart, box.selectionEnd, "end");
-      edit(box.value);
+      type(indent);
     } else {
       leaveOnTab.current = false;
     }
   }
 
-  return (
-    <Card className="@container" aria-label={heading}>
-      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
-        <div className="min-w-0">
-          <h2 className="truncate text-[0.9375rem] font-semibold text-foreground">{heading}</h2>
-          <p className="hidden truncate text-xs text-fg-subtle @md:block">{t("hint")}</p>
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <CopyButton value={code} label={common("copyCode")} />
-          <Button size="sm" onClick={reset} disabled={code === initialCode} aria-label={t("reset")} data-tip={t("reset")}>
-            <RotateCcw />
-            <span className="hidden @md:inline">{t("reset")}</span>
-          </Button>
-          <Button size="sm" variant="primary" onClick={() => start(code)}>
-            <Play />
-            {t("run")}
-          </Button>
-        </div>
-      </div>
+  const resultName = prints ? t("console") : t("result");
+  // HTML with nothing in it yet makes a blank page: say what to do instead.
+  const blank = kind === "web" && !run.code.replace(/<!--[\s\S]*?(?:-->|$)/g, "").trim();
+  // Beside the title or the toolbar; a challenge has neither, so there it joins the other buttons.
+  const hasTopBar = !fill || Boolean(toolbar);
+  const runButton = (
+    <Button size="sm" variant={hasTopBar ? "primary" : "secondary"} onClick={runCode}>
+      <Play />
+      {t("run")}
+    </Button>
+  );
+  const beside = "@lg:grid-rows-[auto_minmax(0,3fr)_auto_minmax(0,2fr)] @2xl:grid-cols-2 @2xl:grid-rows-[auto_minmax(0,1fr)]";
+  const under = "@lg:grid-rows-[auto_minmax(0,1fr)_auto_minmax(0,8rem)]";
+  const rows = fill
+    ? `grid-rows-[auto_minmax(0,1fr)] ${split ? beside : under}`
+    : "grid-rows-[auto_var(--code-height)] @lg:grid-rows-[auto_var(--code-height)_auto_auto]";
 
-      <div dir="ltr" className={`grid grid-cols-1 ${stacked ? "" : "@3xl:grid-cols-2"}`}>
-        <div className="flex min-w-0 flex-col">
-          <PaneTitle>
-            <span className="font-mono">{FILE_NAMES[kind]}</span>
-          </PaneTitle>
-          <div className="flex min-w-0 font-mono text-[0.8125rem] leading-6" style={{ height }}>
+  return (
+    <Card
+      className={`@container flex min-w-0 flex-col ${fill ? "min-h-[20rem] flex-1 rounded-none border-0" : ""}`}
+      aria-label={fill ? t("yourCode") : t("tryIt")}
+    >
+      {hasTopBar && (
+        <div className="flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-2">
+          {toolbar ?? <h2 className="min-w-0 truncate text-[0.9375rem] font-semibold text-foreground">{t("tryIt")}</h2>}
+          <div className="flex shrink-0 items-center gap-4">
+            <p className={`hidden text-xs text-fg-subtle pointer-coarse:hidden ${toolbar ? "@5xl:block" : "@lg:block"}`}>{t("hint")}</p>
+            {runButton}
+          </div>
+        </div>
+      )}
+
+      <div dir="ltr" className={`grid min-h-0 flex-1 grid-cols-1 ${rows}`} style={fill ? undefined : { "--code-height": height }}>
+        <PaneBar>
+          <SegmentedControl
+            label={t("yourCode")}
+            options={[
+              { value: "code", label: t("code") },
+              { value: "result", label: resultName },
+            ]}
+            value={view}
+            onChange={setView}
+            className="@lg:hidden"
+          />
+          <span className="truncate font-mono text-xs text-fg-muted @max-lg:hidden">{FILE_NAMES[kind]}</span>
+          <div className="ms-auto flex shrink-0 items-center gap-1">
+            {hasTopBar && <CopyButton value={code} label={common("copyCode")} />}
+            <Button size="sm" variant="ghost" onClick={reset} disabled={code === initialCode} aria-label={t("reset")} data-tip={t("reset")}>
+              <RotateCcw />
+              <span className="hidden @lg:inline">{t("reset")}</span>
+            </Button>
+            {!hasTopBar && runButton}
+          </div>
+        </PaneBar>
+
+        <div className={`flex min-h-0 min-w-0 flex-col bg-surface ${view === "code" ? "" : "@max-lg:hidden"}`}>
+          <SymbolKeys symbols={SYMBOLS[kind]} indent={indent} onType={type} />
+          {/* 16px letters on touch screens: with smaller ones an iPhone zooms the page when you tap the box. */}
+          <div className="flex min-h-0 min-w-0 flex-1 font-mono text-[0.8125rem] leading-6 pointer-coarse:text-[1rem]">
             <pre
               ref={gutterRef}
               aria-hidden="true"
-              className="w-11 shrink-0 select-none overflow-hidden border-r border-border bg-muted/50 py-3 pr-2.5 text-right text-fg-faint"
+              className="w-10 shrink-0 select-none overflow-hidden py-3 pr-2 text-right text-fg-faint @lg:w-12 @lg:pr-3"
             >
               {Array.from({ length: lineCount }, (_, i) => i + 1).join("\n")}
               {"\n\n"}
             </pre>
-            <textarea
-              aria-label={t("code")}
-              value={code}
-              onChange={(e) => edit(e.target.value)}
-              onKeyDown={onKeyDown}
-              onScroll={(e) => {
-                gutterRef.current.scrollTop = e.currentTarget.scrollTop;
-              }}
-              wrap="off"
-              spellCheck={false}
-              autoCapitalize="off"
-              autoComplete="off"
-              autoCorrect="off"
-              className="min-w-0 flex-1 resize-none whitespace-pre bg-surface px-3 py-3 text-foreground outline-none focus:bg-background"
-            />
+            {/* The coloured code lies under the box you type in, whose own letters
+                are invisible. Both use the same letters and spacing, and scroll together. */}
+            <div className="relative min-w-0 flex-1">
+              <pre ref={coloursRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden px-2 py-3 text-foreground">
+                <ColouredCode code={code} language={KIND_LANGUAGE[kind]} />
+                {"\n\n"}
+              </pre>
+              <textarea
+                ref={boxRef}
+                aria-label={t("code")}
+                value={code}
+                onChange={(e) => edit(e.target.value)}
+                onKeyDown={onKeyDown}
+                onScroll={(e) => {
+                  gutterRef.current.scrollTop = e.currentTarget.scrollTop;
+                  coloursRef.current.scrollTop = e.currentTarget.scrollTop;
+                  coloursRef.current.scrollLeft = e.currentTarget.scrollLeft;
+                }}
+                wrap="off"
+                spellCheck={false}
+                autoCapitalize="off"
+                autoComplete="off"
+                autoCorrect="off"
+                className="absolute inset-0 size-full resize-none whitespace-pre bg-transparent px-2 py-3 text-transparent caret-foreground outline-none selection:bg-brand/25 selection:text-transparent"
+              />
+            </div>
           </div>
         </div>
 
-        <div className={`flex min-h-56 min-w-0 flex-col border-t border-border ${stacked ? "" : "@3xl:border-l @3xl:border-t-0"}`}>
-          <PaneTitle>{prints ? t("console") : t("result")}</PaneTitle>
+        <PaneBar className={`border-t @max-lg:hidden ${split ? "@2xl:col-start-2 @2xl:row-start-1 @2xl:border-l @2xl:border-t-0" : ""}`}>
+          <span className="text-xs font-medium text-fg-muted">{resultName}</span>
+        </PaneBar>
 
+        <div
+          className={`min-h-0 min-w-0 ${view === "result" ? "" : "@max-lg:hidden"} ${fill ? "" : kind === "react" ? "@lg:h-72" : "@lg:h-56"} ${
+            split ? "border-border @2xl:col-start-2 @2xl:border-l" : ""
+          }`}
+        >
           {prints ? (
             <div
               role="log"
               aria-label={t("consoleOutput")}
-              className="h-0 min-h-0 flex-1 overflow-auto px-4 py-3 font-mono sm:px-6 text-[0.8125rem] leading-6"
+              className="h-full overflow-auto bg-surface px-4 py-3 font-mono text-[0.8125rem] leading-6"
             >
               {output.map((line, i) => (
                 <p key={i} className={`min-h-6 ${kind === "sql" && line.level === "log" ? "whitespace-pre" : "whitespace-pre-wrap break-words"} ${LEVELS[line.level]}`}>
@@ -219,13 +311,14 @@ export default function CodeEditor({
               )}
             </div>
           ) : (
-            <div className={`h-0 min-h-0 flex-1 bg-white ${kind === "react" ? "min-h-72" : ""}`}>
-              {inBrowser && (kind !== "react" || preview) && (
+            <div className={`h-full ${blank ? "flex items-center justify-center bg-surface p-6" : "bg-white"}`}>
+              {blank && <p dir="auto" className="text-center text-sm text-fg-subtle">{t("blank")}</p>}
+              {!blank && inBrowser && (kind !== "react" || preview) && (
                 <iframe
                   key={kind === "react" ? preview.id : run.id}
                   title={t("resultOfCode")}
                   sandbox={WEB_SANDBOX}
-                  srcDoc={kind === "react" ? preview.doc : kind === "css" ? cssDocument(run.code) : webDocument(run.code)}
+                  srcDoc={kind === "react" ? preview.doc : pageFor(run.code)}
                   className="size-full"
                 />
               )}
@@ -233,11 +326,39 @@ export default function CodeEditor({
           )}
         </div>
       </div>
+      {footer}
     </Card>
   );
 }
 
-// The small bar naming each half of the editor.
-function PaneTitle({ children }) {
-  return <p className="border-b border-border bg-muted/50 px-4 py-1.5 sm:px-6 text-xs font-medium text-fg-muted">{children}</p>;
+// The bar above the code, and above the result.
+function PaneBar({ className = "", children }) {
+  return (
+    <div className={`flex min-h-10 min-w-0 items-center gap-3 border-b border-border bg-muted/50 py-1 pl-4 pr-2 @lg:pr-3 ${className}`}>{children}</div>
+  );
+}
+
+// Touch screens only: the signs code is full of, one tap away.
+function SymbolKeys({ symbols, indent, onType }) {
+  const t = useTranslations("editor");
+  const key = "flex h-10 min-w-10 shrink-0 items-center justify-center rounded-md font-mono text-base text-foreground active:bg-accent";
+
+  return (
+    <div
+      role="group"
+      aria-label={t("symbols")}
+      // Keeps the cursor in the code, so the phone's keyboard stays open.
+      onMouseDown={(event) => event.preventDefault()}
+      className="hidden shrink-0 overflow-x-auto border-b border-border px-2 [scrollbar-width:none] pointer-coarse:flex [&::-webkit-scrollbar]:hidden"
+    >
+      <button type="button" aria-label="Tab" onClick={() => onType(indent)} className={key}>
+        <IndentIncrease />
+      </button>
+      {symbols.map((symbol) => (
+        <button key={symbol} type="button" onClick={() => onType(symbol)} className={key}>
+          {symbol}
+        </button>
+      ))}
+    </div>
+  );
 }

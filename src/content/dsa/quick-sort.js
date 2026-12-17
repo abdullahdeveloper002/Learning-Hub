@@ -6,7 +6,7 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "Quick sort is a sorting algorithm that places items on two sides of a chosen item, called the pivot, and then sorts each side." },
-    "Quick sort picks one item, the pivot, puts smaller items before it and larger ones after it, then sorts both sides.",
+    "Smaller items go before the pivot and larger ones go after it.",
     "On average it takes `O(n log n)`. A bad pivot every time makes it `O(n²)`.",
     "The version in the editor builds new arrays, which is easy to read. Most real quick sorts rearrange the items inside the same array, which is called sorting in place.",
 

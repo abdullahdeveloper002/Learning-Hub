@@ -8,8 +8,8 @@ export const WEB_SANDBOX = "allow-scripts allow-forms allow-modals";
 // The preview is a page of its own and can't use the app's font files, so it
 // asks Google Fonts for the same two. Offline it falls back to system fonts.
 export const FONTS =
-  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&display=swap">';
-export const CODE_FONT = "'Red Hat Mono',ui-monospace,monospace";
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Droid+Sans+Mono&display=swap">';
+export const CODE_FONT = "'Droid Sans Mono',ui-monospace,monospace";
 
 // Wraps HTML code in a small base page. <base> keeps "#" links inside the
 // preview (they would otherwise load this app into it). The learner's own CSS
@@ -27,7 +27,7 @@ export function webDocument(code) {
     : `<!DOCTYPE html>${base}${code}`;
 }
 
-// The page the CSS playground styles.
+// The page a CSS lesson styles.
 const CSS_SAMPLE = `<h1>Sample page</h1>
 <p>Your CSS styles this page.</p>
 <div class="card">
@@ -43,6 +43,16 @@ const CSS_SAMPLE = `<h1>Sample page</h1>
 
 export function cssDocument(code) {
   return webDocument(`<style>${code}</style>${CSS_SAMPLE}`);
+}
+
+// The playground's index.html with its style.css: the CSS goes in where the page
+// links to it. No <link> to style.css means no styles, as on a real website.
+export function linkedDocument(html, css) {
+  return webDocument(
+    html.replace(/<link\b[^>]*>/gi, (tag) =>
+      /\brel\s*=\s*["']?stylesheet\b/i.test(tag) && /\bhref\s*=\s*["']?(?:\.\/)?style\.css["'\s/>]/i.test(tag) ? `<style>${css}</style>` : tag,
+    ),
+  );
 }
 
 const TIME_LIMIT_MS = 4000;

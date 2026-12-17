@@ -6,7 +6,6 @@ const lesson = {
   minutes: 6,
   body: [
     { definition: "A `Set` is a collection of values where each value appears only once. A `Map` is a collection of key and value pairs where a key can be any type." },
-    "A `Set` keeps unique values. A `Map` keeps pairs of key and value, and the key can be any type.",
     "Both remember the order in which items were added.",
 
     {

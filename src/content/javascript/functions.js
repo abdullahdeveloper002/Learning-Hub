@@ -6,7 +6,7 @@ const lesson = {
   minutes: 10,
   body: [
     { definition: "A function is a named block of code that does one job. You write it once and run it, or call it, whenever you need it." },
-    "A function is a reusable piece of code. It takes parameters and can `return` a result.",
+    "A function takes parameters and can `return` a result.",
     "Arrow functions are a shorter way to write them: `(a, b) => a + b`.",
 
     { heading: "Syntax" },

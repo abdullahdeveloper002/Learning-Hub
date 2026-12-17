@@ -130,6 +130,9 @@ export function highlight(code, language) {
   return pieces;
 }
 
+// The language of each kind of code the editor runs.
+export const KIND_LANGUAGE = { web: "html", css: "css", js: "js", py: "python", sql: "sql", react: "jsx" };
+
 // Which language a lesson example is written in, from its course and its text.
 // A block can name its own with `language` ("text" is plain, "ignore" a .gitignore file).
 export function codeLanguage(courseId, code, language) {

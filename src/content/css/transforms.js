@@ -6,7 +6,7 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "The `transform` property moves, turns, resizes or slants an element's box visually." },
-    "`transform` moves, turns or resizes a box without moving its neighbours. The space the box had in the layout stays the same.",
+    "The neighbours do not move. The space the box had in the layout stays the same.",
 
     "Turn the card with the sliders. CSS does the same with `rotateX`, `rotateY` and `rotateZ`. The thin lines are the three axes. Notice that y points down in CSS.",
     { scene: "transform-3d" },

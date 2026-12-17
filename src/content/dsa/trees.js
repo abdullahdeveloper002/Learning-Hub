@@ -6,7 +6,7 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "A tree is a structure of nodes where one node is the root and every other node has exactly one parent. A binary search tree is a tree where each node has at most two children, kept in sorted order." },
-    "A tree starts at a root, and each node can have children. In a binary search tree, smaller values go left and larger values go right.",
+    "In a binary search tree, smaller values go left and larger values go right.",
     "A node with no children is a leaf. The height of a tree is the number of levels from the root down to the deepest leaf. Each node together with everything below it is a subtree.",
     "Visiting left, then the node, then right (in-order) gives the values sorted. Equal values need a rule. The code in the editor sends them to the right.",
 

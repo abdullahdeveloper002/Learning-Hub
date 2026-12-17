@@ -6,7 +6,7 @@ const lesson = {
   minutes: 10,
   body: [
     { definition: "CSS (Cascading Style Sheets) is the language that describes how the content of a web page looks." },
-    "CSS stands for Cascading Style Sheets. HTML says what is on a page, and CSS says how it looks: colours, fonts, spacing and layout.",
+    "HTML says what is on a page, and CSS says how it looks: colours, fonts, spacing and layout.",
     "The same HTML can look completely different with different CSS. You can change the look of a whole website by editing one CSS file.",
 
     { heading: "HTML first, then CSS" },

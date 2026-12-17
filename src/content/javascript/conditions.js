@@ -6,7 +6,7 @@ const lesson = {
   minutes: 9,
   body: [
     { definition: "A condition is a test that is true or false. A conditional statement runs some code only when its condition is true." },
-    "`if`, `else if` and `else` run code only when something is true. JavaScript checks the tests from top to bottom and runs only the first block that matches.",
+    "With `if`, `else if` and `else`, JavaScript checks the tests from top to bottom and runs only the first block that matches.",
     "For a short either-or, the ternary operator `condition ? a : b` fits on one line.",
     "`&&` means and, `||` means or, `!` means not.",
 

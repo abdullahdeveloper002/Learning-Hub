@@ -18,11 +18,11 @@ const listeners = new Set();
 let cache = null; // { raw, value }, so an unchanged record keeps its identity
 
 // Work saved while the app still had accounts had the account id in its name
-// ("learn-progress:<id>"). Take it over, so nothing a learner did is lost.
+// ("learn-progress:<id>", "learn-playground:<id>:css"). Take it over, so nothing a learner did is lost.
 function adoptAccountWork() {
   try {
     const old = Object.keys(localStorage)
-      .filter((key) => /^learn-(progress|seen|playground):/.test(key))
+      .filter((key) => /^learn-(?:(?:progress|seen):|playground:[^:]+:)/.test(key))
       // The fullest record wins if there was more than one account.
       .sort((a, b) => localStorage.getItem(b).length - localStorage.getItem(a).length);
     for (const key of old) {

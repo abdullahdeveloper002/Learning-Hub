@@ -6,7 +6,7 @@ const lesson = {
   minutes: 8,
   body: [
     { definition: "Recursion is when a function calls itself to solve a smaller version of the same problem." },
-    "A recursive function calls itself on a smaller problem. It needs a base case that stops it.",
+    "A recursive function needs a base case that stops it.",
     "Without a base case it calls itself until the program runs out of stack space.",
     "The part that calls the function again is the recursive case. Each call has its own variables and waits on the call stack until the calls inside it return.",
 

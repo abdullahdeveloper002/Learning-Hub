@@ -6,7 +6,7 @@ const lesson = {
   minutes: 10,
   body: [
     { definition: "A string is a value that holds text: letters, digits, spaces and symbols in order." },
-    "A string is text. Put it in quotes, or use backticks to insert values with `${...}`.",
+    "Put a string in quotes, or use backticks to insert values with `${...}`.",
     "Each character has a position, called its index. The first one is at index 0. Strings cannot be changed: string methods give you a new string and leave the old one as it was.",
 
     { heading: "Syntax" },

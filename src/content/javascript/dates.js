@@ -6,7 +6,7 @@ const lesson = {
   minutes: 7,
   body: [
     { definition: "A `Date` is an object that stores one moment in time as the number of milliseconds since 1 January 1970 (UTC)." },
-    "A `Date` holds a moment in time. `new Date()` is now.",
+    "`new Date()` is now.",
     "Months are counted from 0, so January is 0 and December is 11. Days of the month start at 1.",
 
     {

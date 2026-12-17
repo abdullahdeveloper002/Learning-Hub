@@ -6,7 +6,7 @@ const lesson = {
   minutes: 10,
   body: [
     { definition: "A linked list is a sequence of nodes, where each node holds a value and a link to the node after it." },
-    "A linked list is a chain of nodes. Each node holds a value and a pointer to the next node.",
+    "The link to the next node is also called a pointer.",
     "Adding at the front is `O(1)`, but finding the item at position `k` means walking `k` nodes.",
     "The first node is called the head. The last node's `next` is `null`, which marks the end. JavaScript has no built-in linked list, so you build one from objects.",
 

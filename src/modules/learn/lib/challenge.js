@@ -80,6 +80,17 @@ function runWeb(challenge, code) {
   });
 }
 
+// The tests of a js/py challenge one by one: [{ call: "double(4)", expected: "8" }].
+// Empty for a challenge without `tests`. Each line of `tests` prints one call.
+export function testCases({ tests, expect }) {
+  if (!tests) return [];
+  const expected = expect.split("\n");
+  return tests
+    .split(/;\s*|\n/)
+    .filter(Boolean)
+    .map((line, i) => ({ call: line.replace(/^(?:console\.log|print)\((.*)\)$/, "$1"), expected: expected[i] }));
+}
+
 // Resolves { ok, got }. `got` is what a js/py run printed (to show when it is wrong).
 export async function checkChallenge(challenge, code) {
   if (challenge.kind === "web" || challenge.kind === "css") return runWeb(challenge, code);

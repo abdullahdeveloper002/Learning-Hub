@@ -6,8 +6,7 @@ const lesson = {
   minutes: 6,
   body: [
     { definition: "A closure is a function together with the variables that were around it when it was created. The function can still use them later." },
-    "A closure is a function that remembers the variables around it, even after the outer function has finished.",
-    "It is a simple way to keep data private.",
+    "A closure is a simple way to keep data private.",
 
     {
       layers: ["makeCounter() scope: count = 0", "returned function: can still read count"],

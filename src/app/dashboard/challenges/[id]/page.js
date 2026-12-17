@@ -12,6 +12,13 @@ export default async function ChallengePage({ params }) {
   const challenge = findChallenge(id);
   if (!challenge) notFound();
 
-  const after = challenges[challenges.indexOf(challenge) + 1];
-  return <ChallengeView challenge={challenge} next={after && { id: after.id }} />;
+  return (
+    <ChallengeView
+      key={id} // a new challenge starts with its own code and no result
+      challenge={challenge}
+      // Only the names of the others; each one loads with its own page.
+      challenges={challenges.map(({ id, course, title }) => ({ id, course, title }))}
+      next={challenges[challenges.indexOf(challenge) + 1]?.id}
+    />
+  );
 }

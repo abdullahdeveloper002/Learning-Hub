@@ -6,7 +6,7 @@ const lesson = {
   minutes: 6,
   body: [
     { definition: "A CSS variable, also called a custom property, is a named value that you set once and reuse in other declarations." },
-    "A variable stores a value so you can reuse it. Its name starts with `--`, and `var()` reads it.",
+    "The name of a variable starts with `--`, and `var()` reads it.",
     "Change the value in one place and everything using it follows. This is how light and dark themes are made.",
     {
       tree: [":root", ["nav", ["a"]], [".danger", ["button"]]],

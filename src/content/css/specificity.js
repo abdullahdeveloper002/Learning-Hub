@@ -6,7 +6,7 @@ const lesson = {
   minutes: 7,
   body: [
     { definition: "Specificity is the score a browser gives to a selector, to decide which rule wins when two rules set the same property." },
-    "When two rules set the same property, the more specific selector wins. If the scores are equal, the rule written later wins.",
+    "The higher score wins. If the scores are equal, the rule written later wins.",
     {
       flow: [["p", "(0, 0, 1)"], [".note", "(0, 1, 0)"], ["#main", "(1, 0, 0)"], ["style=\"...\"", "inline"]],
       via: ["loses to", "loses to", "loses to"],

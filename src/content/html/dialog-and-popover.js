@@ -33,8 +33,6 @@ const lesson = {
       caption: "Both appear in the top layer, above everything else on the page. A modal dialog blocks the page behind it. A popover does not."
     },
 
-    "A modal dialog opens on top of the page.",
-
     { heading: "Syntax" },
     {
       syntax: `<dialog id="box">

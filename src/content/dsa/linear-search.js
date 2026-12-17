@@ -6,7 +6,7 @@ const lesson = {
   minutes: 6,
   body: [
     { definition: "Linear search is a way to find a value by checking the items one at a time, from the first, until you find it or reach the end." },
-    "Linear search is the simplest search. It looks at the first item, then the second, then the third, and so on.",
+    "Linear search is the simplest search.",
     "It does not need sorted data. It works on anything you can read one item at a time, such as an array, a string or a linked list.",
 
     { cells: [7, 10, 2, 9, 11], mark: [2], caption: "Searching for 2: check 7, then 10, then 2. Found at index 2." },
