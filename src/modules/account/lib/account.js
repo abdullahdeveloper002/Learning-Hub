@@ -57,9 +57,11 @@ export const signUp = (details) => enter("/api/auth/signup", details);
 export const logIn = (details) => enter("/api/auth/login", details);
 
 export async function logOut() {
-  if (state.status === "in") await leaveAccount(state.user.id); // needs the session, so before it ends
+  // Needs the session, so before it ends.
+  if (state.status === "in" && !(await leaveAccount(state.user.id))) return { error: "network" };
   await send("/api/auth/logout");
   set({ status: "out", user: null });
+  return {};
 }
 
 // Delete the account (the password is asked again). On success this device is

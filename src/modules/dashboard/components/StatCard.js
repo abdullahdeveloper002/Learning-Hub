@@ -1,22 +1,22 @@
 import { Skeleton } from "@/shared/components/ui/layout";
 
 // The numbers at the top of the Overview page: ONE bordered strip, split into
-// cells by hairlines (side by side on wide screens, stacked on phones). Put
-// <StatCard>s inside so screen readers pair each label with its value.
+// cells by hairlines, side by side. Put <StatCard>s inside so screen readers pair each label with its value.
 export function StatGrid({ children }) {
   return (
-    <dl className="grid grid-cols-1 divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface md:grid-cols-3 md:divide-x md:divide-y-0">
+    <dl className="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-lg border border-border bg-surface">
       {children}
     </dl>
   );
 }
 
 // A cell, top to bottom: label, big number, a thin bar, then a hint. Cells in a
-// row stretch to the same height, so the bars line up.
-const CELL = "flex min-w-0 flex-col gap-3 p-5";
-const LABEL = "text-sm font-medium text-fg-muted";
-const VALUE = "text-3xl font-semibold leading-none tracking-tight text-foreground tabular-nums";
-const HINT = "min-w-0 text-xs text-fg-subtle";
+// row stretch to the same height, so the bars line up. Phones leave out the hint,
+// so the courses are on the first screen too.
+const CELL = "flex min-w-0 flex-col gap-2.5 p-3 md:gap-3 md:p-5";
+const LABEL = "flex-1 hyphens-auto break-words text-[0.6875rem] font-medium text-fg-muted sm:text-xs md:text-sm";
+const VALUE = "text-2xl font-semibold leading-none tracking-tight text-foreground tabular-nums md:text-3xl";
+const HINT = "min-w-0 text-xs text-fg-subtle max-md:hidden";
 
 // One cell. `bar` is a <ProgressBar />.
 export default function StatCard({ label, value, bar, hint }) {

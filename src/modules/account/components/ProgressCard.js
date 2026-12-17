@@ -49,7 +49,10 @@ export default function ProgressCard() {
                   <IconTile size="md">
                     <CourseIcon id={course.id} />
                   </IconTile>
-                  <span className="truncate text-sm font-medium text-foreground">{course.name}</span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium text-foreground">{course.name}</span>
+                    <span className="block truncate text-xs text-fg-subtle">{progress.ready ? t("progress.of", { done: finished, total }) : "–"}</span>
+                  </span>
                 </Link>
                 {progress.ready && finished === total && (
                   <Button
@@ -61,15 +64,16 @@ export default function ProgressCard() {
                     <span className="hidden sm:inline">{t("certificate.button")}</span>
                   </Button>
                 )}
-                <Button
-                  variant="danger"
-                  size="sm"
-                  aria-label={t("progress.resetCourseLabel", { course: course.name })}
-                  onClick={() => setCourseToReset(course)}
-                  disabled={!progress.ready || finished === 0}
-                >
-                  {t("progress.resetCourse")}
-                </Button>
+                {finished > 0 && (
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    aria-label={t("progress.resetCourseLabel", { course: course.name })}
+                    onClick={() => setCourseToReset(course)}
+                  >
+                    {t("progress.resetCourse")}
+                  </Button>
+                )}
               </li>
             );
           })}
@@ -77,9 +81,11 @@ export default function ProgressCard() {
         <BackupControls />
         <CardFooter>
           <p>{t("savedInBrowser")}</p>
-          <Button variant="danger" size="sm" onClick={() => setConfirming(true)} disabled={count === 0}>
-            {t("progress.reset")}
-          </Button>
+          {count > 0 && (
+            <Button variant="danger" size="sm" onClick={() => setConfirming(true)}>
+              {t("progress.reset")}
+            </Button>
+          )}
         </CardFooter>
       </SettingsSection>
       <CertificateDialog course={certificateFor} onClose={() => setCertificateFor(null)} />

@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { LogIn, LogOut } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { logOut, useAccount } from "@/modules/account/lib/account";
+import { useAccount } from "@/modules/account/lib/account";
+import { authHref } from "@/modules/account/lib/return-path";
+import { useLogOut } from "@/modules/account/lib/useLogOut";
 
 const ROW =
   "flex items-center rounded-md text-sm text-fg-muted transition-colors hover:bg-muted hover:text-foreground [&_svg]:text-fg-subtle hover:[&_svg]:text-foreground";
@@ -14,6 +17,8 @@ export default function SidebarAccount({ collapsed = false, onNavigate, bordered
   const t = useTranslations("nav");
   const account = useTranslations("account");
   const { status } = useAccount();
+  const pathname = usePathname();
+  const logOut = useLogOut();
   const wrap = `${bordered ? "border-t border-border py-3" : "pb-3"} ${
     collapsed ? "flex flex-col items-center gap-1" : "flex flex-col gap-1 px-3"
   }`;
@@ -22,7 +27,7 @@ export default function SidebarAccount({ collapsed = false, onNavigate, bordered
     return (
       <div className={wrap}>
         <Link
-          href="/login"
+          href={authHref("/login", pathname)}
           onClick={onNavigate}
           aria-label={collapsed ? t("login") : undefined}
           data-tip={collapsed ? t("login") : undefined}

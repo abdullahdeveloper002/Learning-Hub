@@ -18,6 +18,7 @@
     "openPlayground": "Ouvrir le bac à sable"
   },
   "nav": {
+    "skipToContent": "Aller au contenu",
     "learn": "Apprendre",
     "courses": "Cours",
     "more": "Plus",
@@ -219,6 +220,8 @@
     }
   },
   "account": {
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
     "title": "Compte",
     "signedOutText": "Connecte-toi pour garder ta progression sur tous tes appareils. Tu peux utiliser le site sans compte.",
     "signedInText": "Ta progression est enregistrée dans ton compte.",

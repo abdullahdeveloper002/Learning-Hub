@@ -18,6 +18,7 @@
     "openPlayground": "打开练习场"
   },
   "nav": {
+    "skipToContent": "跳到内容",
     "learn": "学习",
     "courses": "课程",
     "more": "更多",
@@ -219,6 +220,8 @@
     }
   },
   "account": {
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
     "title": "账号",
     "signedOutText": "登录后，可以在所有设备上保存你的进度。不登录也可以使用本网站。",
     "signedInText": "你的进度已保存到你的账号。",

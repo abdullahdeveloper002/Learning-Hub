@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import SettingsSection from "@/modules/account/components/SettingsSection";
-import { logOut, useAccount } from "@/modules/account/lib/account";
+import { useAccount } from "@/modules/account/lib/account";
+import { useLogOut } from "@/modules/account/lib/useLogOut";
+import { authHref } from "@/modules/account/lib/return-path";
 import { Button, ButtonLink } from "@/shared/components/ui/button";
 
 // Settings: log in or out. The site works without an account; an account keeps
@@ -11,6 +13,7 @@ import { Button, ButtonLink } from "@/shared/components/ui/button";
 export default function AccountCard() {
   const t = useTranslations("account");
   const { status, user } = useAccount();
+  const logOut = useLogOut();
 
   return (
     <SettingsSection
@@ -23,8 +26,8 @@ export default function AccountCard() {
         ) : (
           status === "out" && (
             <div className="flex gap-2">
-              <ButtonLink href="/login">{t("login")}</ButtonLink>
-              <ButtonLink href="/signup" variant="primary">
+              <ButtonLink href={authHref("/login", "/dashboard/settings")}>{t("login")}</ButtonLink>
+              <ButtonLink href={authHref("/signup", "/dashboard/settings")} variant="primary">
                 {t("signup")}
               </ButtonLink>
             </div>

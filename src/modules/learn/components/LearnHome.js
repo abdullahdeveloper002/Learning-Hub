@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { saveLayout } from "@/modules/dashboard/lib/layout";
 import StatCard, { StatGrid } from "@/modules/dashboard/components/StatCard";
+import ContinueLink from "@/modules/learn/components/ContinueLink";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import LessonSearch from "@/modules/learn/components/LessonSearch";
 import ProgressBar from "@/modules/learn/components/ProgressBar";
@@ -50,7 +51,8 @@ export default function LearnHome({ initialLayout = "cards" }) {
 
   return (
     <>
-      <PageHeader title={t("welcome")} />
+      {/* On wide screens the sidebar has this button. */}
+      <PageHeader title={t("welcome")} actions={progress.ready && <ContinueLink variant="primary" className="lg:hidden" />} />
 
       <Container className="flex flex-col gap-6 py-6">
         <StatGrid>
@@ -85,7 +87,7 @@ export default function LearnHome({ initialLayout = "cards" }) {
               {t("courses")}
             </h2>
             {/* Too narrow for all three: these two move to their own line. */}
-            <div className="flex min-w-64 flex-1 items-center justify-end gap-2">
+            <div className="flex min-w-[min(16rem,100%)] flex-1 items-center justify-end gap-2">
               <LessonSearch />
               <SegmentedControl
                 label={t("courseLayout")}
@@ -171,8 +173,8 @@ function CourseCards({ items }) {
 
   return (
     // The number of columns follows the room this list has (not the window, the
-    // sidebar takes some). 1, 2 or 3 across, and all six on a very wide screen.
-    <ul className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @4xl:grid-cols-3 @min-[108rem]:grid-cols-6">
+    // sidebar takes some): 1 to 4 across.
+    <ul className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @4xl:grid-cols-3 @min-[76rem]:grid-cols-4">
       {items.map(({ course, href, finished, total, percent }) => (
         <li key={course.id}>
           <Link

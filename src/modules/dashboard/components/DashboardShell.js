@@ -67,6 +67,13 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
     // `dash` gives everything inside the dashboard's tighter shape (see globals.css).
     <div className="dash flex flex-1">
       <ProgressSync />
+      {/* For the keyboard: the first Tab offers a way past the menu. */}
+      <a
+        href="#content"
+        className="fixed start-3 top-2 z-50 -translate-y-20 rounded-(--radius-control) bg-brand px-4 py-2 text-sm font-medium text-brand-contrast focus:translate-y-0"
+      >
+        {t("skipToContent")}
+      </a>
       {/* Desktop sidebar. Its width and the page's left padding slide together
           when it collapses. */}
       <aside
@@ -84,7 +91,7 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
         }`}
       >
         <Header page={pageFor(pathname, courses, t)} navOpen={navOpen} onOpenNav={() => setNavOpen(true)} />
-        <main className="flex-1">{children}</main>
+        <main id="content" tabIndex={-1} className="flex-1 outline-none">{children}</main>
       </div>
 
       <MobileNav open={navOpen} onClose={() => setNavOpen(false)}>
@@ -129,7 +136,8 @@ function Header({ page, navOpen, onOpenNav }) {
       <div className="@max-[18.5rem]:hidden">
         <ThemeToggle />
       </div>
-      <AccountButton />
+      {/* On a phone the menu has "Log in", and the page's name needs the room. */}
+      <AccountButton loginClass="max-sm:hidden" />
     </header>
   );
 }

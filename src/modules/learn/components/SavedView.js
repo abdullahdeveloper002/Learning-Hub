@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Bookmark, NotebookPen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCatalog } from "@/modules/learn/components/CatalogProvider";
+import ContinueLink from "@/modules/learn/components/ContinueLink";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { lessonHref } from "@/modules/learn/data/paths";
 import { toggleSaved, useProgress } from "@/modules/learn/lib/progress";
@@ -30,13 +31,20 @@ export default function SavedView() {
   return (
     <>
       <PageHeader title={t("title")} />
-      <Container className="flex flex-col gap-6 py-6">
+      <Container className="flex flex-col gap-6 pb-6 pt-2">
         <p className="max-w-2xl text-sm text-fg-muted">{t("intro")}</p>
 
         <Card aria-label={t("lessons")}>
           <CardHeader title={t("lessons")} />
           {savedItems.length === 0 ? (
-            <p className="px-6 py-6 text-sm text-fg-muted">{ready ? t("emptyLessons") : ""}</p>
+            <div className="flex min-h-[4.75rem] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 py-4 text-sm text-fg-muted">
+              {ready && (
+                <>
+                  <p>{t("emptyLessons")}</p>
+                  <ContinueLink size="sm" />
+                </>
+              )}
+            </div>
           ) : (
             <ul className="divide-y divide-border">
               {savedItems.map(({ key, course, lesson }) => (

@@ -18,6 +18,7 @@
     "openPlayground": "Abrir el área de pruebas"
   },
   "nav": {
+    "skipToContent": "Ir al contenido",
     "learn": "Aprender",
     "courses": "Cursos",
     "more": "Más",
@@ -219,6 +220,8 @@
     }
   },
   "account": {
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
     "title": "Cuenta",
     "signedOutText": "Inicia sesión para conservar tu progreso en todos tus dispositivos. Puedes usar el sitio sin cuenta.",
     "signedInText": "Tu progreso se guarda en tu cuenta.",

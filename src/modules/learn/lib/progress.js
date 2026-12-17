@@ -127,8 +127,11 @@ export function solveChallenge(id) {
   write({ ...progress, challenges: { ...progress.challenges, [id]: day() }, days: withToday(progress.days) });
 }
 
+// Lessons, quiz scores and the streak start again. Saved lessons, notes and solved
+// challenges stay: the question before it doesn't mention them.
 export function resetProgress() {
-  write(null);
+  const { saved, notes, challenges } = read();
+  write({ ...EMPTY, saved, notes, challenges });
 }
 
 // Clear one course only. The streak and the other courses stay.

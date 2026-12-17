@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LayoutGrid, LogOut, Settings } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { logOut, useAccount } from "@/modules/account/lib/account";
+import { useAccount } from "@/modules/account/lib/account";
+import { authHref } from "@/modules/account/lib/return-path";
+import { useLogOut } from "@/modules/account/lib/useLogOut";
 import { buttonStyles } from "@/shared/components/ui/button";
 import { useDismiss } from "@/shared/hooks/useDismiss";
 
@@ -15,11 +18,13 @@ const ITEM =
 
 // In a header: "Log in" for a guest, for someone logged in the first letter of
 // the name; clicking it opens a menu (Dashboard, Settings, Log out). Nothing
-// while it is not known yet.
-export default function AccountButton() {
+// while it is not known yet. `loginClass` is for a header with no room for "Log in".
+export default function AccountButton({ loginClass = "" }) {
   const t = useTranslations("nav");
   const account = useTranslations("account");
   const { status, user } = useAccount();
+  const pathname = usePathname();
+  const logOut = useLogOut();
   const [open, setOpen] = useState(false);
   const boxRef = useRef(null);
   const buttonRef = useRef(null);
@@ -32,7 +37,7 @@ export default function AccountButton() {
 
   if (status === "out") {
     return (
-      <Link href="/login" className={buttonStyles({ variant: "ghost", size: "sm", className: "hidden sm:inline-flex" })}>
+      <Link href={authHref("/login", pathname)} className={buttonStyles({ variant: "ghost", size: "sm", className: loginClass })}>
         {t("login")}
       </Link>
     );

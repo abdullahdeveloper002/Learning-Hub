@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import ContinueLink from "@/modules/learn/components/ContinueLink";
 import { QuestionOptions } from "@/modules/learn/components/Quiz";
 import Rich from "@/modules/learn/components/Rich";
 import { clearMissed, useProgress } from "@/modules/learn/lib/progress";
@@ -53,14 +54,17 @@ export default function PracticeView() {
   return (
     <>
       <PageHeader title={t("title")} />
-      <Container className="flex flex-col gap-4 py-6">
+      <Container className="flex flex-col gap-4 pb-6 pt-2">
         <p className="max-w-2xl text-sm text-fg-muted">{t("intro")}</p>
 
         {shown === null && <p className="text-sm text-fg-subtle">{t("loading")}</p>}
         {items === "error" && <p className="text-sm text-danger">{t("failed")}</p>}
         {Array.isArray(shown) && shown.length === 0 && (
           <Card>
-            <p className="px-6 py-8 text-center text-sm text-fg-muted">{t("empty")}</p>
+            <div className="flex flex-col items-center gap-4 px-6 py-8 text-center text-sm text-fg-muted">
+              <p>{t("empty")}</p>
+              <ContinueLink size="sm" />
+            </div>
           </Card>
         )}
 

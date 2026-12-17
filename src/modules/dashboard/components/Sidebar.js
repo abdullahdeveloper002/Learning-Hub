@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   ArrowLeft,
+  Award,
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
@@ -19,11 +20,12 @@ import {
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCatalog } from "@/modules/learn/components/CatalogProvider";
+import { useContinue } from "@/modules/learn/components/ContinueLink";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import ProgressBar from "@/modules/learn/components/ProgressBar";
 import Topics from "@/modules/learn/components/Topics";
 import { courseHref, parseCoursePath } from "@/modules/learn/data/paths";
-import { continueTarget, courseStats, resumeHref, useProgress } from "@/modules/learn/lib/progress";
+import { courseStats, resumeHref, useProgress } from "@/modules/learn/lib/progress";
 import SidebarAccount from "@/modules/account/components/SidebarAccount";
 import { useAccount } from "@/modules/account/lib/account";
 import Logo from "@/shared/components/Logo";
@@ -95,6 +97,7 @@ function RailTip({ children }) {
 export default function Sidebar({ pathname, onNavigate, onClose, collapsed = false, onToggleCollapse }) {
   const t = useTranslations("nav");
   const common = useTranslations("common");
+  const settings = useTranslations("settings");
   const { courses } = useCatalog();
   // Kept between renders, so the course icons aren't remounted each time.
   const { status } = useAccount();
@@ -102,8 +105,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
   const all = useMemo(() => navFor(courses, t), [courses, t]);
   const nav = useMemo(() => all.filter((item) => !item.loginOnly || status === "in"), [all, status]);
   const progress = useProgress();
-  const { next, href: continueHref, started } = continueTarget(progress, courses);
-  const continueLabel = !next ? common("openPlayground") : started ? t("continueLearning") : common("startLearning");
+  const { href: continueHref, label: continueLabel } = useContinue();
   const { course, lessonId } = parseCoursePath(pathname, courses);
   // "Back to menu" shows the main menu without leaving the lesson. Moving to
   // another page brings the course's topics back.
@@ -113,15 +115,15 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
   const inCourse = Boolean(course) && !collapsed && !view.menu;
   const scrollRef = useRef(null);
 
-  // Long courses: keep the open topic in sight, without moving the page itself.
+  // Keep the open topic (or page) in sight, without moving the page itself.
   useEffect(() => {
     const box = scrollRef.current;
     const link = box?.querySelector("[aria-current=page]");
-    if (!inCourse || !link) return;
+    if (!link) return;
     const outer = box.getBoundingClientRect();
     const inner = link.getBoundingClientRect();
     if (inner.top < outer.top || inner.bottom > outer.bottom) box.scrollTop += inner.top - outer.top - outer.height / 2;
-  }, [pathname, inCourse]);
+  }, [pathname, inCourse, status]); // `status`: the account row makes the list shorter
 
   const header = (
     // Same height as the page header, so the two line up.
@@ -178,6 +180,12 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
             </div>
           </div>
           <ProgressBar percent={stats.percent} label={common("percentComplete", { percent: stats.percent })} className="mt-3" />
+          {progress.ready && stats.finished === stats.total && (
+            <Link href="/dashboard/settings#progress" onClick={onNavigate} className={buttonStyles({ size: "sm", className: "mt-4 w-full" })}>
+              <Award />
+              {settings("certificate.button")}
+            </Link>
+          )}
         </div>
 
         <nav
@@ -228,6 +236,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
       {/* Collapsed: nothing to scroll, and the hover names must be free to
           stick out past the rail, so the box doesn't clip. */}
       <div
+        ref={collapsed ? undefined : scrollRef}
         className={`flex min-h-0 flex-1 flex-col py-4 ${
           collapsed ? "items-center overflow-visible" : "sidebar-scroll overflow-y-auto overflow-x-hidden px-3"
         }`}

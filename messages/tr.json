@@ -18,6 +18,7 @@
     "openPlayground": "Deneme alanını aç"
   },
   "nav": {
+    "skipToContent": "İçeriğe geç",
     "learn": "Öğren",
     "courses": "Kurslar",
     "more": "Daha fazla",
@@ -219,6 +220,8 @@
     }
   },
   "account": {
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
     "title": "Hesap",
     "signedOutText": "İlerlemeni tüm cihazlarda saklamak için giriş yap. Siteyi hesap olmadan da kullanabilirsin.",
     "signedInText": "İlerlemen hesabına kaydediliyor.",

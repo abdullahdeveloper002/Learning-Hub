@@ -18,13 +18,13 @@ export default function DashboardLoading() {
         <div className="@container">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <Skeleton className="h-5 w-20" />
-            <div className="flex min-w-64 flex-1 justify-end gap-2">
+            <div className="flex min-w-[min(16rem,100%)] flex-1 justify-end gap-2">
               <Skeleton className="h-9 min-w-0 flex-1 sm:max-w-xs" />
               <Skeleton className="h-9 w-20" />
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @4xl:grid-cols-3 @min-[108rem]:grid-cols-6">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
+          <div className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @4xl:grid-cols-3 @min-[76rem]:grid-cols-4">
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
               <div key={i} className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-5">
                 <div className="flex items-center gap-3">
                   <Skeleton className="size-10" />

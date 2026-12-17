@@ -18,6 +18,7 @@
     "openPlayground": "Open playground"
   },
   "nav": {
+    "skipToContent": "Skip to content",
     "learn": "Learn",
     "courses": "Courses",
     "more": "More",
@@ -219,6 +220,8 @@
     }
   },
   "account": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "title": "Account",
     "signedOutText": "Log in to keep your progress on every device. You can use the site without an account.",
     "signedInText": "Your progress is saved to your account.",

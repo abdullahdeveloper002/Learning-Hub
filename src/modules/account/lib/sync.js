@@ -43,15 +43,16 @@ async function request(method, body) {
     });
     return response.ok ? await response.json() : null;
   } catch {
-    return null; // offline: the change stays marked, and goes next time
+    return undefined; // offline: the change stays marked, and goes next time
   }
 }
 
 async function push(userId) {
   const sent = await request("PUT", { data: currentProgress() });
-  if (!sent) return;
+  if (!sent) return sent;
   writeStored(MARK, JSON.stringify({ user: userId, at: sent.updatedAt }));
   writeStored(DIRTY, null);
+  return sent;
 }
 
 async function pull(userId) {
@@ -103,11 +104,13 @@ export function startSync(userId) {
 
 // Logging out: send what has not been sent yet, then empty this device, so the
 // next person on this computer doesn't see this learner's progress (or have it
-// copied into their own account when they log in).
+// copied into their own account when they log in). Returns false, and changes
+// nothing, when the server can't be reached: the unsent work would be lost.
 export async function leaveAccount(userId) {
-  if (readStored(DIRTY) === "1") await push(userId);
+  if (readStored(DIRTY) === "1" && (await push(userId)) === undefined) return false;
   forgetAccount();
   apply(null);
+  return true;
 }
 
 // This device is no longer matched with an account.

@@ -18,6 +18,7 @@
     "openPlayground": "Playground kholein"
   },
   "nav": {
+    "skipToContent": "Seedha content par jayein",
     "learn": "Seekhein",
     "courses": "Courses",
     "more": "Mazeed",
@@ -219,6 +220,8 @@
     }
   },
   "account": {
+    "showPassword": "Password dikhayein",
+    "hidePassword": "Password chhupayein",
     "title": "Account",
     "signedOutText": "Har device par apni progress rakhne ke liye log in karein. Aap bina account ke bhi site istemal kar sakte hain.",
     "signedInText": "Aap ki progress aap ke account mein mehfooz hai.",
