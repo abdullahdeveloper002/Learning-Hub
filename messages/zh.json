@@ -100,7 +100,6 @@
     "yourCode": "你的代码",
     "hint": "按 Ctrl + Enter 运行代码",
     "blank": "写一些代码，然后点击“运行”，你的页面会显示在这里。",
-    "notLinked": "index.html 没有链接到这个文件，所以它没有被使用。请在 index.html 中添加这一行：",
     "symbols": "符号",
     "reset": "重置",
     "run": "运行",

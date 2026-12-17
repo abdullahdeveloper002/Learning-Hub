@@ -10,9 +10,8 @@ import SegmentedControl from "@/shared/components/ui/segmented";
 import { useInBrowser } from "@/shared/hooks/useInBrowser";
 import { readStored, writeStored } from "@/shared/lib/storage";
 
-// The value is the kind of code, as in CodeEditor.
 const LANGUAGES = [
-  { value: "web", label: "HTML", icon: <CourseIcon id="html" /> },
+  { value: "html", label: "HTML", icon: <CourseIcon id="html" /> },
   { value: "css", label: "CSS", icon: <CourseIcon id="css" /> },
   { value: "js", label: "JavaScript", icon: <CourseIcon id="javascript" /> },
   { value: "py", label: "Python", icon: <CourseIcon id="python" /> },
@@ -20,67 +19,68 @@ const LANGUAGES = [
   { value: "react", label: "React", icon: <CourseIcon id="react" /> },
 ];
 
-// index.html, style.css and script.js are the files of one page: the HTML links to the others.
+// Every language stands alone. HTML and CSS are each a whole page, so a page can
+// have its own <style> and <script>. JavaScript only prints, for solving problems.
 const STARTERS = {
-  web: `<!DOCTYPE html>
+  html: `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My page</title>
-    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <h1>My page</h1>
     <p>Change this text, then press Run.</p>
 
-    <div class="card">
-      <h2>A card</h2>
-      <p>Its colors come from style.css. Its button works because of script.js.</p>
-      <button id="like">Likes: 0</button>
-    </div>
-
-    <script src="script.js"></script>
+    <h2>My list</h2>
+    <ul>
+      <li>First item</li>
+      <li>Second item</li>
+    </ul>
   </body>
 </html>`,
-  css: `/* index.html links to this file:
-   <link rel="stylesheet" href="style.css"> */
-body {
-  margin: 24px;
-  font-family: Poppins, sans-serif;
-  color: #161b18;
+  css: `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My styled page</title>
+    <style>
+      h1 {
+        color: #2f6b4f;
+      }
+
+      .card {
+        max-width: 360px;
+        padding: 16px;
+        border: 1px solid #ccd5cf;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>My styled page</h1>
+
+    <div class="card">
+      <h2>A card</h2>
+      <p>Its border comes from the style tag.</p>
+      <p style="color: #b3261e;">This line has inline CSS.</p>
+    </div>
+  </body>
+</html>`,
+  js: `// Solve a problem: write a function, then test it.
+function sum(numbers) {
+  let total = 0;
+  for (const number of numbers) {
+    total = total + number;
+  }
+  return total;
 }
 
-h1 {
-  color: #2f6b4f;
-}
-
-.card {
-  max-width: 360px;
-  padding: 16px;
-  border: 1px solid #ccd5cf;
-  border-radius: 12px;
-}
-
-button {
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 8px;
-  background: #2f6b4f;
-  color: white;
-}`,
-  js: `// index.html links to this file:
-// <script src="script.js"></script>
-const button = document.querySelector("#like");
-let likes = 0;
-
-button.addEventListener("click", () => {
-  likes = likes + 1;
-  button.textContent = "Likes: " + likes;
-  console.log("The button was clicked");
-});
-
-console.log("script.js is running");`,
+console.log(sum([1, 2, 3])); // 6
+console.log(sum([10, -4])); // 6
+console.log(sum([])); // 0`,
   py: `names = ["Muhammad Abdullah", "Grace", "Linus"]
 
 for name in names:
@@ -110,7 +110,7 @@ createRoot(document.getElementById("root")).render(<App />);`,
 // type is kept in this browser.
 export default function PlaygroundView() {
   const t = useTranslations("playground");
-  const [mode, setMode] = useState("web");
+  const [mode, setMode] = useState("html");
   // The saved draft is only known in the browser.
   const inBrowser = useInBrowser();
   if (!inBrowser) return <PlaygroundSkeleton />;
@@ -137,25 +137,30 @@ export default function PlaygroundView() {
   );
 }
 
-// Where each language's code is saved. HTML is under "html": "web" held only a
-// piece of a page, from before index.html was a whole one.
-const draftKey = (mode) => `learn-playground:${mode === "web" ? "html" : mode}`;
-const readCode = (mode) => readStored(draftKey(mode)) ?? STARTERS[mode];
-const PAGE_FILES = ["web", "css", "js"];
+const isPage = (mode) => mode === "html" || mode === "css";
+// Where each language's code is saved. CSS is under "css-page": "css" held only
+// the rules, from before it was a whole page.
+const draftKey = (mode) => `learn-playground:${mode === "css" ? "css-page" : mode}`;
+
+function readCode(mode) {
+  const saved = readStored(draftKey(mode));
+  if (saved !== null) return saved;
+  const rules = mode === "css" && readStored("learn-playground:css");
+  return rules ? STARTERS.css.replace(/<style>[\s\S]*<\/style>/, () => `<style>\n${rules}\n    </style>`) : STARTERS[mode];
+}
 
 function Editor({ mode, toolbar }) {
   const [startCode] = useState(() => readCode(mode));
-  const [linked] = useState(() => (PAGE_FILES.includes(mode) ? Object.fromEntries(PAGE_FILES.map((file) => [file, readCode(file)])) : undefined));
 
   return (
     <CodeEditor
       fill
       split
       toolbar={toolbar}
-      kind={mode}
+      kind={isPage(mode) ? "web" : mode}
+      wholePage={isPage(mode)}
       initialCode={STARTERS[mode]}
       startCode={startCode}
-      linked={linked}
       onChange={(code) => writeStored(draftKey(mode), code)}
     />
   );

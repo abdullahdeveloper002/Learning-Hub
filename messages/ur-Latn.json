@@ -100,7 +100,6 @@
     "yourCode": "Aap ka code",
     "hint": "Ctrl + Enter se code chalta hai",
     "blank": "Thora code likhein, phir Chalayein dabayein, aap ka page yahan nazar aaye ga.",
-    "notLinked": "index.html is file se juri hui nahi, is liye yeh istemal nahi ho rahi. index.html mein yeh line shamil karein:",
     "symbols": "Nishaan",
     "reset": "Reset",
     "run": "Chalayein",

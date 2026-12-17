@@ -151,29 +151,10 @@ addEventListener("unhandledrejection", (event) => send("error", [event.reason]))
 addEventListener("DOMContentLoaded", () => tell("ready"));
 })()</script>`;
 
-// Does this tag bring in style.css (css) or script.js (js)?
-const TAG = /<(link|script)\b[^>]*>/gi;
-const FILE = {
-  css: (tag) => /^<link/i.test(tag) && /\brel\s*=\s*["']?stylesheet\b/i.test(tag) && /\bhref\s*=\s*["']?(?:\.\/)?style\.css["'\s/>]/i.test(tag),
-  js: (tag) => /^<script/i.test(tag) && /\bsrc\s*=\s*["']?(?:\.\/)?script\.js["'\s>]/i.test(tag),
-};
-
-export function linksTo(html, kind) {
-  return (html.replace(/<!--[\s\S]*?(?:-->|$)/g, "").match(TAG) ?? []).some(FILE[kind]);
-}
-
-// The playground's page: index.html (`web`) with its style.css and script.js put
-// in where the HTML links to them. A file without a link is not used, as on a real
-// website. The script stays a file of its own (a data: address), so `defer` and
-// `type="module"` work as they should.
-export function linkedDocument({ web, css, js }) {
-  const page = web.replace(TAG, (tag) => {
-    if (FILE.css(tag)) return `<style>${css}</style>`;
-    if (FILE.js(tag)) return tag.replace(/\bsrc\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i, () => `src="data:text/javascript;charset=utf-8,${encodeURIComponent(js)}"`);
-    return tag;
-  });
+// A page of the playground, with its console.
+export function pageDocument(code) {
   // Scripts wait for style files, so here the fonts load on the side: slow
   // internet must not look like code that never ends.
   const fonts = FONTS.replace("<link ", `<link media="print" onload="this.media='all'" `);
-  return webDocument(page, PAGE_CONSOLE).replace(FONTS, () => fonts);
+  return webDocument(code, PAGE_CONSOLE).replace(FONTS, () => fonts);
 }

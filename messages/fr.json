@@ -100,7 +100,6 @@
     "yourCode": "Ton code",
     "hint": "Ctrl + Enter exécute ton code",
     "blank": "Écrivez du code, puis appuyez sur Exécuter pour voir votre page ici.",
-    "notLinked": "index.html n'est pas relié à ce fichier, il n'est donc pas utilisé. Ajoutez cette ligne dans index.html :",
     "symbols": "Symboles",
     "reset": "Réinitialiser",
     "run": "Exécuter",

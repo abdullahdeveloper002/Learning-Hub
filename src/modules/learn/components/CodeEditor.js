@@ -56,8 +56,8 @@ const LEVELS = { error: "text-danger", warn: "text-warning", log: "text-foregrou
 //
 // The size of the code and wrapping are the learner's choice (editor-view.js).
 //
-// `linked` holds the other files of a page made of three: { web, css, js }, its
-// index.html, style.css and script.js. Then the result is that whole page.
+// `wholePage` is for a "web" page that is more than an example (the playground):
+// what it prints is shown under it, and an endless loop in it is stopped.
 export default function CodeEditor({
   initialCode,
   startCode = initialCode,
@@ -67,7 +67,7 @@ export default function CodeEditor({
   split = false,
   toolbar,
   footer,
-  linked,
+  wholePage = false,
 }) {
   const t = useTranslations("editor");
   const common = useTranslations("common");
@@ -78,7 +78,7 @@ export default function CodeEditor({
   const inPython = kind === "py" || kind === "sql"; // SQL runs inside Python
   const [running, setRunning] = useState(inPython);
   const [preview, setPreview] = useState(null); // the built React page
-  const prints = inPython || (kind === "js" && !linked);
+  const prints = inPython || kind === "js";
   const stopPython = useRef(null);
   // The frames are only made in the browser, so their load event can't be missed.
   const inBrowser = useInBrowser();
@@ -194,7 +194,7 @@ export default function CodeEditor({
 
   const resultName = prints ? t("console") : t("result");
   // HTML with nothing in it yet makes a blank page: say what to do instead.
-  const blank = kind === "web" && !linked && !run.code.replace(/<!--[\s\S]*?(?:-->|$)/g, "").trim();
+  const blank = kind === "web" && !run.code.replace(/<!--[\s\S]*?(?:-->|$)/g, "").trim();
   // Beside the title or the toolbar; a challenge has neither, so there it joins the other buttons.
   const hasTopBar = !fill || Boolean(toolbar);
   const runButton = (
@@ -349,8 +349,8 @@ export default function CodeEditor({
                 />
               )}
             </div>
-          ) : linked ? (
-            inBrowser && <PagePreview key={run.id} files={{ ...linked, [kind]: run.code }} kind={kind} opening={run.id === 0} />
+          ) : wholePage && !blank ? (
+            inBrowser && <PagePreview key={run.id} code={run.code} opening={run.id === 0} />
           ) : (
             <div className={`h-full ${blank ? "flex items-center justify-center bg-surface p-6" : "bg-white"}`}>
               {blank && <p dir="auto" className="text-center text-sm text-fg-subtle">{t("blank")}</p>}
