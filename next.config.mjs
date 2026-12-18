@@ -24,7 +24,7 @@ const STRICT_CSP = [
   "form-action 'self'",
   "frame-ancestors 'self'",
 ].join("; ");
-const STRICT_PAGES = ["/", "/login", "/signup", "/delete-account", "/privacy", "/dashboard/settings"];
+const STRICT_PAGES = ["/", "/login", "/signup", "/delete-account", "/privacy", "/about", "/faq", "/contact", "/dashboard/settings"];
 
 // Safe browser rules for every page: no guessing file types, no sending the
 // full address to other sites, no camera/microphone/location, and the site can't

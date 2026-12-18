@@ -1,5 +1,6 @@
 import { readProgress, saveProgress, userFor } from "@/modules/account/server/auth";
 import { fail, readJson, reply } from "@/modules/account/server/handlers";
+import { saveScore } from "@/modules/community/server/points";
 
 const MAX_BYTES = 500_000;
 
@@ -31,5 +32,7 @@ export async function PUT(request) {
       (data.saved === undefined || Array.isArray(data.saved));
     if (!valid || JSON.stringify(data).length > MAX_BYTES) return fail("invalid");
   }
-  return reply({ updatedAt: saveProgress(user.id, data) });
+  const updatedAt = saveProgress(user.id, data);
+  saveScore(user.id, data); // the weekly leaderboard
+  return reply({ updatedAt });
 }

@@ -33,6 +33,7 @@ import githubActionsLesson from "@/content/git/github-actions";
 import gitWithAiLesson from "@/content/git/git-with-ai";
 import bestPracticesLesson from "@/content/git/best-practices";
 import cheatSheetLesson from "@/content/git/cheat-sheet";
+import interviewQuestionsLesson from "@/content/git/interview-questions";
 
 // The Git course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -73,7 +74,7 @@ const course = {
     },
     {
       title: "Professional habits",
-      lessons: [gitWithAiLesson, bestPracticesLesson, cheatSheetLesson],
+      lessons: [gitWithAiLesson, bestPracticesLesson, cheatSheetLesson, interviewQuestionsLesson],
     },
   ],
 };

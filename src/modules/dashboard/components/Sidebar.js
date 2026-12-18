@@ -10,9 +10,11 @@ import {
   House,
   LayoutGrid,
   Bookmark,
+  Medal,
   Play,
   Repeat,
   Settings,
+  ShieldCheck,
   SquareTerminal,
   Trophy,
   X,
@@ -39,6 +41,7 @@ const navFor = (courses, t) => [
   { section: "learn", label: t("playground"), href: "/dashboard/playground", icon: SquareTerminal },
   { section: "learn", label: t("challenges"), href: "/dashboard/challenges", icon: Trophy, loginOnly: true },
   { section: "learn", label: t("practice"), href: "/dashboard/practice", icon: Repeat, loginOnly: true },
+  { section: "learn", label: t("leaderboard"), href: "/dashboard/leaderboard", icon: Medal, loginOnly: true },
   ...courses.map((course) => ({
     section: "courses",
     label: course.name,
@@ -48,6 +51,7 @@ const navFor = (courses, t) => [
   })),
   { section: "more", label: t("saved"), href: "/dashboard/saved", icon: Bookmark },
   { section: "more", label: t("settings"), href: "/dashboard/settings", icon: Settings },
+  { section: "more", label: t("admin"), href: "/dashboard/admin", icon: ShieldCheck, adminOnly: true },
 ];
 
 const SECTIONS = ["learn", "courses", "more"];
@@ -100,10 +104,15 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
   const settings = useTranslations("settings");
   const { courses } = useCatalog();
   // Kept between renders, so the course icons aren't remounted each time.
-  const { status } = useAccount();
-  // Challenges and Practice are for people who are logged in.
+  const { status, user } = useAccount();
+  const admin = Boolean(user?.admin);
+  // Challenges, Practice and the Leaderboard are for people who are logged in;
+  // Admin is for the site owner.
   const all = useMemo(() => navFor(courses, t), [courses, t]);
-  const nav = useMemo(() => all.filter((item) => !item.loginOnly || status === "in"), [all, status]);
+  const nav = useMemo(
+    () => all.filter((item) => (!item.loginOnly || status === "in") && (!item.adminOnly || admin)),
+    [all, status, admin],
+  );
   const progress = useProgress();
   const { href: continueHref, label: continueLabel } = useContinue();
   const { course, lessonId } = parseCoursePath(pathname, courses);

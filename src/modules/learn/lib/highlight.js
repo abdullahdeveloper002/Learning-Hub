@@ -22,8 +22,13 @@ const SCRIPT_RULES = [
   ["function", /[A-Za-z_$][\w$]*(?=\()/],
 ];
 
+// TypeScript: JavaScript, plus the words that only describe types.
+const TYPE_WORDS =
+  /\b(?:abstract|any|as|bigint|boolean|declare|enum|implements|infer|interface|is|keyof|namespace|never|number|object|private|protected|public|readonly|satisfies|string|symbol|type|unknown)\b/;
+
 const LANGUAGES = {
   js: rules(SCRIPT_RULES),
+  ts: rules([...SCRIPT_RULES.slice(0, 2), ["keyword", TYPE_WORDS], ...SCRIPT_RULES.slice(2)]),
   jsx: rules([
     ...SCRIPT_RULES.slice(0, 2),
     ["tag", /<\/?[A-Za-z][\w.]*(?=[\s/>])|<\/?>|\/>/],
@@ -45,7 +50,7 @@ const LANGUAGES = {
     ["comment", /(?:^|(?<=\s))#.*/],
     ["string", STRING],
     ["attr", /(?<=\s)--?[A-Za-z][\w-]*/],
-    ["keyword", /^[ 	]*(?:git|sudo|brew|winget|mkdir|cd|ls|echo|touch|apt|xcode-select|npm|npx|pip|node|python)(?=\s|$)/],
+    ["keyword", /^[ 	]*(?:git|sudo|brew|winget|mkdir|cd|ls|echo|touch|apt|xcode-select|npm|npx|pip|node|python|curl|tsc|cat|rm)(?=\s|$)/],
   ]),
   // A .gitignore file: comments, and ! for an exception.
   ignore: rules([
@@ -131,7 +136,7 @@ export function highlight(code, language) {
 }
 
 // The language of each kind of code the editor runs.
-export const KIND_LANGUAGE = { web: "html", css: "css", js: "js", py: "python", sql: "sql", react: "jsx" };
+export const KIND_LANGUAGE = { web: "html", css: "css", js: "js", ts: "ts", py: "python", sql: "sql", react: "jsx", tailwind: "html" };
 
 // Which language a lesson example is written in, from its course and its text.
 // A block can name its own with `language` ("text" is plain, "ignore" a .gitignore file).
@@ -142,8 +147,9 @@ export function codeLanguage(courseId, code, language) {
   if (courseId === "python") return "python";
   if (courseId === "sql") return "sql";
   if (courseId === "react") return "jsx";
+  if (courseId === "typescript") return "ts";
   if (/^\s*</.test(code)) return "html";
-  if (courseId === "css") return "css";
+  if (courseId === "css" || courseId === "tailwind") return "css";
   if (courseId === "html") {
     if (/\b(?:const|let|function)\b|\bdocument\./.test(code)) return "js";
     return /\{[^}]*:[^}]*\}/.test(code) ? "css" : "html";

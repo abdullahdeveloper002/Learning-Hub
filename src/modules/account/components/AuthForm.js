@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
+import GoogleButton from "@/modules/account/components/GoogleButton";
 import { logIn, signUp } from "@/modules/account/lib/account";
 import { authHref } from "@/modules/account/lib/return-path";
 import { Button } from "@/shared/components/ui/button";
@@ -17,13 +18,14 @@ const LABEL = "text-sm font-medium text-foreground";
 const FIELD = { name: "name", email: "email", taken: "email", password: "password", common: "password", wrong: "password" };
 
 // The log in and create account form (`mode`: "login" or "signup"). Afterwards
-// it opens `from`, the page you came from.
-export default function AuthForm({ mode, from }) {
+// it opens `from`, the page you came from. `google` adds "Continue with Google";
+// `problem` is a message to start with (a log in with Google that did not work).
+export default function AuthForm({ mode, from, google = false, problem = null }) {
   const t = useTranslations("account");
   const router = useRouter();
   const signup = mode === "signup";
   const formRef = useRef(null);
-  const [error, setError] = useState(null); // { code, field }
+  const [error, setError] = useState(problem ? { code: problem } : null); // { code, field }
   const [pending, setPending] = useState(false);
   const [visible, setVisible] = useState(false);
 
@@ -120,6 +122,15 @@ export default function AuthForm({ mode, from }) {
           {pending ? t("working") : t(signup ? "signup" : "login")}
         </Button>
       </form>
+
+      {google && (
+        <>
+          <p className="my-4 flex items-center gap-3 text-xs text-fg-subtle before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+            {t("or")}
+          </p>
+          <GoogleButton from={from} label={t("google")} />
+        </>
+      )}
 
       <p className="mt-5 text-center text-sm text-fg-muted">
         {t(signup ? "haveAccount" : "noAccount")}{" "}

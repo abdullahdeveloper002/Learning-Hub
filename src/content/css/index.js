@@ -40,6 +40,8 @@ import filtersAndBlendLesson from "@/content/css/filters-and-blend";
 import scrollSnapAndStickyLesson from "@/content/css/scroll-snap-and-sticky";
 import cssArchitectureLesson from "@/content/css/css-architecture";
 import projectShopLesson from "@/content/css/project-shop";
+import cheatSheetLesson from "@/content/css/cheat-sheet";
+import interviewQuestionsLesson from "@/content/css/interview-questions";
 
 // The CSS course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -88,6 +90,10 @@ const course = {
     {
       title: "Projects",
       lessons: [projectShopLesson],
+    },
+    {
+      title: "Review",
+      lessons: [cheatSheetLesson, interviewQuestionsLesson],
     },
   ],
 };

@@ -44,7 +44,9 @@
     "switchToDark": "Mudar para o tema escuro",
     "challenges": "Desafios",
     "practice": "Praticar",
-    "saved": "Salvos"
+    "saved": "Salvos",
+    "leaderboard": "Classificação",
+    "admin": "Admin"
   },
   "bell": {
     "label": "Notificações",
@@ -92,7 +94,12 @@
     "continue": "Continuar",
     "definition": "Definição",
     "tip": "Dica",
-    "output": "Saída"
+    "output": "Saída",
+    "report": "Informar um erro",
+    "reportLabel": "O que está errado nesta lição?",
+    "reportSend": "Enviar",
+    "reportThanks": "Obrigado. Vamos verificar.",
+    "reportFailed": "Não foi possível enviar. Tente de novo."
   },
   "editor": {
     "view": "Tamanho do texto e quebra de linha",
@@ -195,7 +202,7 @@
       "saving": "Salvando {done} de {total} páginas. Mantenha o app aberto.",
       "failed": "Não foi possível salvar tudo. Verifique a internet e o espaço livre e tente de novo.",
       "unsupported": "Funciona no site publicado, em um navegador que consegue salvar páginas.",
-      "all": "Todas as aulas estão salvas. Executar código React, Python e SQL ainda precisa de internet.",
+      "all": "Todas as aulas estão salvas. Executar código React, Python, SQL e Tailwind ainda precisa de internet.",
       "some": "{saved} de {total} aulas salvas.",
       "save": "Salvar aulas",
       "saveAgain": "Salvar de novo",
@@ -219,6 +226,16 @@
       "restore": "Restaurar de um arquivo",
       "done": "Progresso restaurado.",
       "invalid": "Esse arquivo não é um backup do Learning Hub."
+    },
+    "reminder": {
+      "title": "Lembrete diário",
+      "off": "Receba uma notificação à noite nos dias em que não estudou.",
+      "on": "Os lembretes estão ativados neste aparelho.",
+      "blocked": "As notificações estão bloqueadas para este site. Permita-as primeiro nas configurações do navegador.",
+      "unsupported": "Este navegador não consegue mostrar lembretes. No iPhone, instale o aplicativo primeiro.",
+      "failed": "Não foi possível ativar o lembrete. Tente de novo.",
+      "turnOn": "Ativar",
+      "turnOff": "Desativar"
     }
   },
   "account": {
@@ -251,6 +268,9 @@
     "deleteButton": "Excluir minha conta",
     "deleted": "Sua conta foi excluída.",
     "privacy": "Política de privacidade",
+    "google": "Continuar com o Google",
+    "or": "ou",
+    "deleteConfirmEmail": "Digite seu endereço de e-mail para confirmar.",
     "errors": {
       "invalid": "Confira seus dados e tente de novo.",
       "email": "Digite um e-mail válido.",
@@ -260,7 +280,10 @@
       "taken": "Já existe uma conta com este e-mail.",
       "wrong": "O e-mail ou a senha não está certo.",
       "tooMany": "Muitas tentativas. Espere alguns minutos e tente de novo.",
-      "network": "Não foi possível falar com o servidor. Tente de novo."
+      "network": "Não foi possível falar com o servidor. Tente de novo.",
+      "google": "Não foi possível entrar com o Google. Tente de novo.",
+      "googleExists": "Este e-mail já tem uma conta com senha. Entre com a sua senha.",
+      "confirm": "Esse não é o endereço de e-mail desta conta."
     }
   },
   "notFound": {
@@ -283,12 +306,15 @@
     "howLabel": "Como funciona",
     "featuresLabel": "Recursos",
     "dashboard": "Painel",
+    "about": "Sobre",
+    "faq": "Perguntas frequentes",
+    "contact": "Contato",
     "privacy": "Política de privacidade",
     "heroLine1": "Aprenda a programar.",
     "heroLine2": "Execute aqui mesmo.",
     "heroText": "Aulas curtas de HTML, CSS, JavaScript, React, Python, SQL, DSA e Git, com códigos que você pode mudar e executar no navegador. Nada para instalar.",
     "coursesTitle": "Escolha por onde começar",
-    "coursesText": "Oito cursos, da sua primeira tag até estruturas de dados, algoritmos e Git.",
+    "coursesText": "Onze cursos, da sua primeira tag até estruturas de dados, algoritmos e Git.",
     "lessonsCount": "{count} aulas",
     "allCourses": "Todos os {count} cursos",
     "start": "Começar",
@@ -379,5 +405,19 @@
     "putBack": "Restaurar",
     "noWebgl": "Seu navegador não consegue mostrar esta imagem 3D.",
     "loading": "Carregando a imagem…"
+  },
+  "leaderboard": {
+    "title": "Classificação",
+    "intro": "Os melhores alunos desta semana. Você ganha {lesson} pontos por cada lição que termina e {challenge} por cada desafio que resolve. Recomeça toda segunda-feira.",
+    "login": "Entre para ver a classificação e participar.",
+    "you": "Você",
+    "points": "{count} pontos",
+    "yourPlace": "Sua posição: {place}",
+    "join": "Você ainda não tem pontos esta semana. Termine uma lição para entrar na lista.",
+    "empty": "Ninguém tem pontos ainda esta semana. Termine uma lição e seja o primeiro."
+  },
+  "reminder": {
+    "title": "Hora de aprender",
+    "body": "Você não estudou hoje. Uma lição curta mantém a sua sequência."
   }
 }

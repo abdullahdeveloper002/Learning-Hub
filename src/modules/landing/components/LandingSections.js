@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Fragment } from "react";
 import { ArrowRight, Check, CircleHelp, Flame, Play, SquareTerminal, TrendingUp } from "lucide-react";
-import { SECTIONS } from "@/modules/landing/components/LandingHeader";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { COURSES } from "@/modules/learn/data/courses";
 import { courseHref } from "@/modules/learn/data/paths";
@@ -194,9 +193,12 @@ export async function FinalCta() {
 
 export async function LandingFooter() {
   const t = await getTranslations("landing");
+  // The header already jumps to the parts of this page; down here are the other pages.
   const links = [
-    ...SECTIONS.map((section) => ({ href: `#${section.id}`, label: t(section.key) })),
     { href: "/dashboard", label: t("dashboard") },
+    { href: "/about", label: t("about") },
+    { href: "/faq", label: t("faq") },
+    { href: "/contact", label: t("contact") },
     { href: "/privacy", label: t("privacy") },
   ];
 
@@ -210,12 +212,14 @@ export async function LandingFooter() {
           </span>
           <span>{t("copyright", { year: new Date().getFullYear() })}</span>
         </div>
-        {/* A dot between neighbours; the links stay a plain row. */}
-        <nav aria-label={t("footer")} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-3">
+        {/* A dot between neighbours; the links stay a plain row. On a phone the
+            row wraps, and a dot would be left hanging at the end of a line, so
+            space alone separates the links there. */}
+        <nav aria-label={t("footer")} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:gap-x-3">
           {links.map((link, i) => (
             <Fragment key={link.href}>
               {i > 0 && (
-                <span aria-hidden="true" className="select-none max-[379px]:hidden">
+                <span aria-hidden="true" className="hidden select-none sm:inline">
                   ·
                 </span>
               )}

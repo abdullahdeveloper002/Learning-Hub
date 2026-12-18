@@ -113,7 +113,9 @@ export async function countSaved(courses) {
 
 export async function removeLessons() {
   const registration = await navigator.serviceWorker.getRegistration("/");
-  await registration?.unregister();
+  // The daily reminder arrives through the same service worker: keep it if that is on.
+  const reminding = await registration?.pushManager?.getSubscription().catch(() => null);
+  if (!reminding) await registration?.unregister();
   await Promise.all([caches.delete(PAGES), caches.delete(FILES)]);
 }
 

@@ -41,6 +41,8 @@ import socialPreviewsLesson from "@/content/html/social-previews";
 import templateElementLesson from "@/content/html/template-element";
 import webComponentsLesson from "@/content/html/web-components";
 import htmlApisLesson from "@/content/html/html-apis";
+import cheatSheetLesson from "@/content/html/cheat-sheet";
+import interviewQuestionsLesson from "@/content/html/interview-questions";
 
 // The HTML course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -93,6 +95,10 @@ const course = {
     {
       title: "Projects",
       lessons: [projectArticleLesson, projectBookmarksLesson, projectScoreboardLesson, projectTravelFormLesson],
+    },
+    {
+      title: "Review",
+      lessons: [cheatSheetLesson, interviewQuestionsLesson],
     },
   ],
 };

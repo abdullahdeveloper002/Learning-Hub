@@ -9,7 +9,8 @@ import { CODE_SIZES, setEditorView, useEditorView } from "@/modules/learn/lib/ed
 import { KIND_LANGUAGE } from "@/modules/learn/lib/highlight";
 import { pythonLoaded, runPython } from "@/modules/learn/lib/python";
 import { reactDocument } from "@/modules/learn/lib/react";
-import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, webDocument } from "@/modules/learn/lib/runner";
+import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, tailwindDocument, webDocument } from "@/modules/learn/lib/runner";
+import { toJavaScript } from "@/modules/learn/lib/typescript";
 import { sqlProgram } from "@/modules/learn/lib/sql";
 import { useTheme } from "@/modules/theme/lib/theme";
 import { Button } from "@/shared/components/ui/button";
@@ -25,12 +26,14 @@ const MIN_LINES = 10;
 const MAX_LINES = 22;
 const MAX_REM = 36; // for a big text size
 
-const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js", py: "main.py", sql: "query.sql", react: "App.jsx" };
+const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js", ts: "main.ts", py: "main.py", sql: "query.sql", react: "App.jsx", tailwind: "index.html" };
 // Signs that are slow to find on a phone's keyboard, the most used first.
 const SYMBOLS = {
   web: ["<", ">", "/", "=", '"', "{", "}", ":", ";", "(", ")", "'", "#", "."],
   css: ["{", "}", ":", ";", "#", ".", "(", ")", "-", "%", "*"],
   js: ["(", ")", "{", "}", ";", "=", '"', "`", "[", "]", ">", "<", "+", "$", "'"],
+  ts: ["(", ")", "{", "}", ":", ";", "=", '"', "<", ">", "|", "[", "]", "?", "`", "'"],
+  tailwind: ["<", ">", "/", "=", '"', "-", ":", "[", "]", "(", ")", "#", "."],
   py: [":", "(", ")", '"', "=", "[", "]", "_", "#", "'", "{", "}", "+"],
   sql: ["*", ",", "(", ")", "'", "=", "<", ">", ";", "-"],
   react: ["<", ">", "/", "{", "}", "(", ")", "=", '"', ";", "[", "]", "'"],
@@ -79,7 +82,8 @@ export default function CodeEditor({
   const inPython = kind === "py" || kind === "sql"; // SQL runs inside Python
   const [running, setRunning] = useState(inPython);
   const [preview, setPreview] = useState(null); // the built React page
-  const prints = inPython || kind === "js";
+  const script = kind === "js" || kind === "ts"; // TypeScript runs as JavaScript, once its types are out
+  const prints = inPython || script;
   const stopPython = useRef(null);
   // The frames are only made in the browser, so their load event can't be missed.
   const inBrowser = useInBrowser();
@@ -110,7 +114,7 @@ export default function CodeEditor({
 
   // What a JavaScript run prints.
   useEffect(() => {
-    if (kind !== "js") return;
+    if (!script) return;
     function onMessage(event) {
       if (event.source !== frameRef.current?.contentWindow || event.data.run !== runId.current) return;
       if (event.data.type === "done") setRunning(false);
@@ -118,7 +122,24 @@ export default function CodeEditor({
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [kind]);
+  }, [script]);
+
+  // Hands `source` to the hidden runner page. TypeScript is turned into JavaScript
+  // first; code that can't be read (a missing bracket) is reported like an error it printed.
+  async function send(source, id) {
+    let code = source;
+    if (kind === "ts") {
+      try {
+        code = await toJavaScript(source);
+      } catch (error) {
+        if (id !== runId.current) return;
+        setOutput([{ level: "error", text: error.message }]);
+        return setRunning(false);
+      }
+      if (id !== runId.current) return; // Run was pressed again meanwhile
+    }
+    frameRef.current?.contentWindow?.postMessage({ code, run: id }, "*");
+  }
 
   // What a Python or SQL run prints. `listen` also runs the code once when the page opens.
   function listen(source) {
@@ -153,7 +174,7 @@ export default function CodeEditor({
     setOutput([]);
     setRunning(true);
     if (inPython) listen(source);
-    else frameRef.current?.contentWindow?.postMessage({ code: source, run: runId.current }, "*");
+    else send(source, runId.current);
   }
 
   function edit(next) {
@@ -197,7 +218,7 @@ export default function CodeEditor({
 
   const resultName = prints ? t("console") : t("result");
   // HTML with nothing in it yet makes a blank page: say what to do instead.
-  const blank = kind === "web" && !run.code.replace(/<!--[\s\S]*?(?:-->|$)/g, "").trim();
+  const blank = (kind === "web" || kind === "tailwind") && !run.code.replace(/<!--[\s\S]*?(?:-->|$)/g, "").trim();
   // Beside the title or the toolbar; a challenge has neither, so there it joins the other buttons.
   const hasTopBar = !fill || Boolean(toolbar);
   const runButton = (
@@ -317,7 +338,7 @@ export default function CodeEditor({
         </PaneBar>
 
         <div
-          className={`min-h-0 min-w-0 ${view === "result" ? "" : "@max-lg:hidden"} ${fill ? "" : kind === "react" ? "@lg:h-72" : "@lg:h-56"} ${
+          className={`min-h-0 min-w-0 ${view === "result" ? "" : "@max-lg:hidden"} ${fill ? "" : kind === "react" || kind === "tailwind" ? "@lg:h-72" : "@lg:h-56"} ${
             split ? "border-border @2xl:col-start-2 @2xl:border-l" : ""
           }`}
         >
@@ -341,7 +362,7 @@ export default function CodeEditor({
                       : t("running")}
                 </p>
               )}
-              {kind === "js" && inBrowser && (
+              {script && inBrowser && (
                 <iframe
                   ref={frameRef}
                   title={t("codeRunner")}
@@ -362,7 +383,15 @@ export default function CodeEditor({
                   key={kind === "react" ? preview.id : `${run.id}-${theme}`}
                   title={t("resultOfCode")}
                   sandbox={WEB_SANDBOX}
-                  srcDoc={kind === "react" ? preview.doc : kind === "css" ? cssDocument(run.code, theme) : webDocument(run.code, theme)}
+                  srcDoc={
+                    kind === "react"
+                      ? preview.doc
+                      : kind === "css"
+                        ? cssDocument(run.code, theme)
+                        : kind === "tailwind"
+                          ? tailwindDocument(run.code, theme)
+                          : webDocument(run.code, theme)
+                  }
                   className="size-full"
                 />
               )}

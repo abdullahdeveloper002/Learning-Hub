@@ -1,6 +1,7 @@
-// The service worker: it lets saved lessons open without internet. It is only
-// installed when someone presses "Save lessons" in Settings (see
-// src/modules/offline/lib/offline.js, which uses the same two names).
+// The service worker: it lets saved lessons open without internet, and shows
+// the daily reminder. It is only installed when someone presses "Save lessons"
+// in Settings (see src/modules/offline/lib/offline.js, which uses the same two
+// names) or turns the reminder on there (src/modules/reminder/lib/reminder.js).
 const PAGES = "hub-pages-v1";
 const FILES = "hub-files-v1";
 
@@ -13,6 +14,9 @@ const ANY = { ignoreSearch: true, ignoreVary: true };
 const NOT_SAVED = `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>No internet</title><style>body{font:16px/1.6 system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;color-scheme:light dark}</style>
 <h1>No internet</h1><p>This page is not saved on this device.</p><p><a href="/dashboard">Go to the dashboard</a></p>`;
+
+// Shown if the reminder's words can't be fetched.
+const REMINDER = { title: "Time to learn", body: "You have not studied today. One short lesson keeps your streak going." };
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
@@ -60,3 +64,27 @@ async function networkFirst(event, path) {
     return new Response(NOT_SAVED, { headers: { "content-type": "text/html; charset=utf-8" } });
   }
 }
+
+// The daily reminder. The push itself carries no text: the words are fetched, in
+// the learner's language. One reminder replaces the last (same tag).
+self.addEventListener("push", (event) => {
+  const words = fetch("/api/push/message", { cache: "no-store" })
+    .then((response) => (response.ok ? response.json() : REMINDER))
+    .catch(() => REMINDER);
+  event.waitUntil(
+    words.then(({ title, body }) =>
+      self.registration.showNotification(title, { body, icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", tag: "study-reminder" }),
+    ),
+  );
+});
+
+// Tapping it opens the dashboard: in a window that is already open, if there is one.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+      const open = windows.find((client) => new URL(client.url).origin === self.location.origin);
+      return open ? open.focus() : self.clients.openWindow("/dashboard");
+    }),
+  );
+});

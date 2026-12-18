@@ -46,6 +46,50 @@ export function getDb() {
       data TEXT NOT NULL,
       updated_at INTEGER NOT NULL
     );
+    -- Leaderboard: each learner's points for one week ("week" is its Monday).
+    CREATE TABLE IF NOT EXISTS scores (
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      week TEXT NOT NULL,
+      points INTEGER NOT NULL,
+      PRIMARY KEY (user_id, week)
+    );
+    CREATE INDEX IF NOT EXISTS scores_week ON scores (week, points);
+    -- How often each lesson was opened on each day. A number only, never who.
+    CREATE TABLE IF NOT EXISTS views (
+      lesson TEXT NOT NULL,
+      day TEXT NOT NULL,
+      n INTEGER NOT NULL,
+      PRIMARY KEY (lesson, day)
+    );
+    -- "Report a mistake" messages from lesson pages, for the admin page.
+    CREATE TABLE IF NOT EXISTS reports (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      lesson TEXT NOT NULL,
+      text TEXT NOT NULL,
+      user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      at INTEGER NOT NULL
+    );
+    -- Messages sent from the contact page, for the admin page. The email is only
+    -- there if the writer gave one, to be answered.
+    CREATE TABLE IF NOT EXISTS messages (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT,
+      text TEXT NOT NULL,
+      at INTEGER NOT NULL
+    );
+    -- Devices that asked for the daily reminder. "reminded" is the learner's own
+    -- date of the last one, so nobody gets two in a day.
+    CREATE TABLE IF NOT EXISTS push (
+      endpoint TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      zone TEXT NOT NULL,
+      reminded TEXT
+    );
   `);
+
+  // Databases made before "Log in with Google" have no column for it.
+  const columns = db.prepare("PRAGMA table_info(users)").all().map((column) => column.name);
+  if (!columns.includes("google_id")) db.exec("ALTER TABLE users ADD COLUMN google_id TEXT");
+  db.exec("CREATE UNIQUE INDEX IF NOT EXISTS users_google ON users (google_id) WHERE google_id IS NOT NULL");
   return db;
 }

@@ -44,7 +44,9 @@
     "switchToDark": "Switch to dark theme",
     "challenges": "Challenges",
     "practice": "Practice",
-    "saved": "Saved"
+    "saved": "Saved",
+    "leaderboard": "Leaderboard",
+    "admin": "Admin"
   },
   "bell": {
     "label": "Notifications",
@@ -92,7 +94,12 @@
     "continue": "Continue",
     "definition": "Definition",
     "tip": "Tip",
-    "output": "Output"
+    "output": "Output",
+    "report": "Report a mistake",
+    "reportLabel": "What is wrong in this lesson?",
+    "reportSend": "Send",
+    "reportThanks": "Thank you. We will check it.",
+    "reportFailed": "Could not send it. Try again."
   },
   "editor": {
     "view": "Text size and wrapping",
@@ -195,7 +202,7 @@
       "saving": "Saving {done} of {total} pages. Please keep the app open.",
       "failed": "Could not save everything. Check your internet and free space, then try again.",
       "unsupported": "Works on the published website, in a browser that can save pages.",
-      "all": "All lessons are saved. Running React, Python and SQL code still needs internet.",
+      "all": "All lessons are saved. Running React, Python, SQL and Tailwind code still needs internet.",
       "some": "{saved} of {total} lessons are saved.",
       "save": "Save lessons",
       "saveAgain": "Save again",
@@ -219,6 +226,16 @@
       "restore": "Restore from file",
       "done": "Progress restored.",
       "invalid": "That file is not a Learning Hub backup."
+    },
+    "reminder": {
+      "title": "Daily reminder",
+      "off": "Get a notification in the evening on days you have not studied.",
+      "on": "Reminders are on for this device.",
+      "blocked": "Notifications are blocked for this site. Allow them in your browser settings first.",
+      "unsupported": "This browser cannot show reminders. On an iPhone, install the app first.",
+      "failed": "Could not turn the reminder on. Try again.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off"
     }
   },
   "account": {
@@ -251,6 +268,9 @@
     "deleteButton": "Delete my account",
     "deleted": "Your account has been deleted.",
     "privacy": "Privacy policy",
+    "google": "Continue with Google",
+    "or": "or",
+    "deleteConfirmEmail": "Type your email address to confirm.",
     "errors": {
       "invalid": "Check your details and try again.",
       "email": "Enter a valid email address.",
@@ -260,7 +280,10 @@
       "taken": "An account with this email already exists.",
       "wrong": "The email or password is not right.",
       "tooMany": "Too many tries. Wait a few minutes and try again.",
-      "network": "Could not reach the server. Try again."
+      "network": "Could not reach the server. Try again.",
+      "google": "Logging in with Google did not work. Try again.",
+      "googleExists": "This email already has an account with a password. Log in with your password.",
+      "confirm": "That is not the email address of this account."
     }
   },
   "notFound": {
@@ -283,12 +306,15 @@
     "howLabel": "How it works",
     "featuresLabel": "Features",
     "dashboard": "Dashboard",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
     "privacy": "Privacy policy",
     "heroLine1": "Learn to code.",
     "heroLine2": "Run it right here.",
     "heroText": "Short lessons in HTML, CSS, JavaScript, React, Python, SQL, DSA and Git, with code you can change and run in your browser. Nothing to install.",
     "coursesTitle": "Pick where to start",
-    "coursesText": "Eight courses, from your first tag to data structures, algorithms and Git.",
+    "coursesText": "Eleven courses, from your first tag to data structures, algorithms and Git.",
     "lessonsCount": "{count} lessons",
     "allCourses": "All {count} courses",
     "start": "Start",
@@ -379,5 +405,19 @@
     "putBack": "Put back",
     "noWebgl": "Your browser cannot show this 3D picture.",
     "loading": "Loading the picture…"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "intro": "This week's top learners. You get {lesson} points for each lesson you finish and {challenge} for each challenge you solve. It starts again every Monday.",
+    "login": "Log in to see the leaderboard and join it.",
+    "you": "You",
+    "points": "{count} points",
+    "yourPlace": "Your place: {place}",
+    "join": "You have no points yet this week. Finish a lesson to join the list.",
+    "empty": "Nobody has points yet this week. Finish a lesson to be the first."
+  },
+  "reminder": {
+    "title": "Time to learn",
+    "body": "You have not studied today. One short lesson keeps your streak going."
   }
 }

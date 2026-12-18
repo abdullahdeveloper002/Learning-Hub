@@ -5,6 +5,7 @@ import { getLocale } from "next-intl/server";
 import { directionOf } from "@/i18n/locales";
 import { installScript } from "@/modules/install/lib/install-script";
 import { themeScript } from "@/modules/theme/lib/theme-script";
+import { siteUrl } from "@/shared/lib/site";
 import Splash from "@/shared/components/Splash";
 import TooltipHost from "@/shared/components/ui/tooltip-host";
 import "./globals.css";
@@ -75,11 +76,17 @@ const droidSansMono = localFont({
 const FONTS = [poppins, dmMono, dmSans, inter, openSans, nunito, jetbrainsMono, firaCode, sourceCodePro, droidSansMono];
 
 export const metadata = {
+  // Share cards need full addresses for their picture (see shared/lib/site.js).
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "Learning Hub",
     template: "%s – Learning Hub",
   },
-  description: "Learn HTML, CSS, JavaScript, React, Python, SQL, DSA and Git with lessons and code you can run in your browser.",
+  // The card WhatsApp, Facebook and others show for a shared link. The title and
+  // text are each page's own; the picture is app/opengraph-image.js (lessons have theirs).
+  openGraph: { siteName: "Learning Hub", type: "website" },
+  twitter: { card: "summary_large_image" },
+  description: "Learn HTML, CSS, JavaScript, TypeScript, React, Node.js, Python, SQL and more with lessons and code you can run in your browser.",
 };
 
 export default async function RootLayout({ children }) {

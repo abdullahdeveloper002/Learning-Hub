@@ -44,7 +44,9 @@
     "switchToDark": "Dark theme lagayein",
     "challenges": "Challenges",
     "practice": "Mashq",
-    "saved": "Mehfooz"
+    "saved": "Mehfooz",
+    "leaderboard": "Leaderboard",
+    "admin": "Admin"
   },
   "bell": {
     "label": "Notifications",
@@ -92,7 +94,12 @@
     "continue": "Jari rakhein",
     "definition": "Tareef",
     "tip": "Mashwara",
-    "output": "Output"
+    "output": "Output",
+    "report": "Ghalti ki ittila dein",
+    "reportLabel": "Is sabaq mein kya ghalat hai?",
+    "reportSend": "Bhejein",
+    "reportThanks": "Shukriya. Hum ise dekhenge.",
+    "reportFailed": "Bheja nahin ja saka. Dobara koshish karein."
   },
   "editor": {
     "view": "Text ka size aur line wrap",
@@ -195,7 +202,7 @@
       "saving": "{total} mein se {done} pages mehfooz ho rahe hain. Meherbani karke app khuli rakhein.",
       "failed": "Sab kuch mehfooz nahi ho saka. Internet aur khali jagah check karein, phir dobara koshish karein.",
       "unsupported": "Yeh published website par chalta hai, aise browser mein jo pages mehfooz kar sake.",
-      "all": "Tamam lessons mehfooz hain. React, Python aur SQL code chalane ke liye abhi bhi internet chahiye.",
+      "all": "Tamam lessons mehfooz hain. React, Python, SQL aur Tailwind code chalane ke liye abhi bhi internet chahiye.",
       "some": "{total} mein se {saved} lessons mehfooz hain.",
       "save": "Lessons mehfooz karein",
       "saveAgain": "Dobara mehfooz karein",
@@ -219,6 +226,16 @@
       "restore": "File se bahal karein",
       "done": "Progress bahal ho gayi.",
       "invalid": "Yeh file Learning Hub ka backup nahi hai."
+    },
+    "reminder": {
+      "title": "Rozana yaad dehani",
+      "off": "Jis din aap ne parhai na ki ho, shaam ko ek notification payein.",
+      "on": "Is device par yaad dehaniyan chalu hain.",
+      "blocked": "Is site ke liye notifications band hain. Pehle apne browser ki settings mein in ki ijazat dein.",
+      "unsupported": "Yeh browser yaad dehaniyan nahin dikha sakta. iPhone par pehle app install karein.",
+      "failed": "Yaad dehani chalu nahin ho saki. Dobara koshish karein.",
+      "turnOn": "Chalu karein",
+      "turnOff": "Band karein"
     }
   },
   "account": {
@@ -251,6 +268,9 @@
     "deleteButton": "Mera account delete karein",
     "deleted": "Aap ka account delete kar diya gaya hai.",
     "privacy": "Privacy policy",
+    "google": "Google ke saath jari rakhein",
+    "or": "ya",
+    "deleteConfirmEmail": "Tasdeeq ke liye apna email pata likhein.",
     "errors": {
       "invalid": "Apni tafseel check karein aur dobara koshish karein.",
       "email": "Durust email address likhein.",
@@ -260,7 +280,10 @@
       "taken": "Is email se account pehle se maujood hai.",
       "wrong": "Email ya password durust nahi hai.",
       "tooMany": "Bohat zyada koshishein. Kuch minute ruk kar dobara koshish karein.",
-      "network": "Server se rabta nahi ho saka. Dobara koshish karein."
+      "network": "Server se rabta nahi ho saka. Dobara koshish karein.",
+      "google": "Google se log in nahin ho saka. Dobara koshish karein.",
+      "googleExists": "Is email ka password wala account pehle se mojood hai. Apne password se log in karein.",
+      "confirm": "Yeh is account ka email pata nahin hai."
     }
   },
   "notFound": {
@@ -283,12 +306,15 @@
     "howLabel": "Yeh kaise kaam karta hai",
     "featuresLabel": "Khususiyaat",
     "dashboard": "Dashboard",
+    "about": "Hamare baare mein",
+    "faq": "Aam sawalat",
+    "contact": "Rabta",
     "privacy": "Privacy policy",
     "heroLine1": "Coding seekhein.",
     "heroLine2": "Yahin chala kar dekhein.",
     "heroText": "HTML, CSS, JavaScript, React, Python, SQL, DSA aur Git ke mukhtasar lessons, aise code ke saath jisay aap badal kar apne browser mein chala sakte hain. Kuch install karne ki zaroorat nahi.",
     "coursesTitle": "Chunein kahan se shuru karna hai",
-    "coursesText": "Aath courses, pehle tag se le kar data structures, algorithms aur Git tak.",
+    "coursesText": "Gyarah courses, pehle tag se le kar data structures, algorithms aur Git tak.",
     "lessonsCount": "{count} lessons",
     "allCourses": "Tamam {count} courses",
     "start": "Shuru karein",
@@ -379,5 +405,19 @@
     "putBack": "Wapas rakhein",
     "noWebgl": "Aap ka browser yeh 3D tasveer nahin dikha sakta.",
     "loading": "Tasveer load ho rahi hai…"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "intro": "Is hafte ke behtareen seekhne wale. Har mukammal sabaq par {lesson} points aur har hal kiye gaye challenge par {challenge} points milte hain. Yeh har Peer ko dobara shuru hota hai.",
+    "login": "Leaderboard dekhne aur us mein shamil hone ke liye log in karein.",
+    "you": "Aap",
+    "points": "{count} points",
+    "yourPlace": "Aap ka number: {place}",
+    "join": "Is hafte abhi aap ke koi points nahin. List mein aane ke liye ek sabaq mukammal karein.",
+    "empty": "Is hafte abhi kisi ke points nahin. Ek sabaq mukammal karein aur pehle number par aayein."
+  },
+  "reminder": {
+    "title": "Seekhne ka waqt",
+    "body": "Aaj aap ne parhai nahin ki. Ek chhota sabaq aap ka silsila jari rakhta hai."
   }
 }

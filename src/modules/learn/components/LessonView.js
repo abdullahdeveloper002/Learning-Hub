@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { Bookmark, Check, Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
+import ReportMistake from "@/modules/community/components/ReportMistake";
+import { noteView } from "@/modules/community/lib/feedback";
 import CodeEditor from "@/modules/learn/components/CodeEditor";
 import NotesCard from "@/modules/learn/components/NotesCard";
 import Quiz from "@/modules/learn/components/Quiz";
@@ -44,6 +46,7 @@ export default function LessonView({
 
   useEffect(() => {
     visitLesson(key);
+    noteView(key);
   }, [key]);
 
   function completeAndContinue() {
@@ -127,6 +130,10 @@ export default function LessonView({
             </Button>
           )}
         </div>
+      </div>
+
+      <div dir="auto" className={`flex flex-col ${TEXT}`}>
+        <ReportMistake key={`report-${key}`} lessonKey={key} />
       </div>
     </article>
   );

@@ -55,6 +55,8 @@ import hackermanProject from "@/content/javascript/project-hackerman";
 import todoProject from "@/content/javascript/project-todo";
 import passwordProject from "@/content/javascript/project-password";
 import alarmProject from "@/content/javascript/project-alarm";
+import cheatSheetLesson from "@/content/javascript/cheat-sheet";
+import interviewQuestionsLesson from "@/content/javascript/interview-questions";
 
 // The JavaScript course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -95,6 +97,10 @@ const course = {
     {
       title: "Projects",
       lessons: [guessNumberProject, snakeWaterGunProject, jokeProject, clockProject, hackermanProject, todoProject, passwordProject, alarmProject],
+    },
+    {
+      title: "Review",
+      lessons: [cheatSheetLesson, interviewQuestionsLesson],
     },
   ],
 };

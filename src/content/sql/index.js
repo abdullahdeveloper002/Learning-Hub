@@ -31,6 +31,7 @@ import constraintsLesson from "@/content/sql/constraints";
 import indexesLesson from "@/content/sql/indexes";
 import sqlInjectionLesson from "@/content/sql/sql-injection";
 import cheatSheetLesson from "@/content/sql/cheat-sheet";
+import interviewQuestionsLesson from "@/content/sql/interview-questions";
 
 // The SQL course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -77,7 +78,7 @@ const course = {
     },
     {
       title: "Use it well",
-      lessons: [sqlInjectionLesson, cheatSheetLesson],
+      lessons: [sqlInjectionLesson, cheatSheetLesson, interviewQuestionsLesson],
     },
   ],
 };

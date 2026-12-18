@@ -36,12 +36,17 @@ export function buildIndex(courses) {
         minutes: lesson.minutes,
         inTitle: haystack(lesson.title),
         headings: lesson.body.filter((block) => block.heading).map(({ heading }) => [heading, haystack(heading)]),
+        // A cheat sheet or a page of interview questions has a heading for every
+        // topic of its course. That must not put it above the lesson on the topic.
+        review: REVIEW.test(lesson.id),
         inPlace: haystack(`${course.name} ${section.title}`),
         inText: haystack(textOf(lesson.body)),
       })),
     ),
   );
 }
+
+const REVIEW = /^(?:cheat-sheet|interview-questions)$/;
 
 // How well one word matches one lesson; 0 is not at all.
 function score(entry, word) {
@@ -50,7 +55,7 @@ function score(entry, word) {
   const short = word.length < 3;
   if (isNamed(entry.inTitle, word)) return 120;
   if (hasStart(entry.inTitle, word)) return short ? 6 : 80;
-  if (entry.headings.some(([, hay]) => (short ? hasWord : hasStart)(hay, word))) return 30;
+  if (!entry.review && entry.headings.some(([, hay]) => (short ? hasWord : hasStart)(hay, word))) return 30;
   if ((short ? hasWord : hasStart)(entry.inPlace, word)) return 15;
   if (hasWord(entry.inText, word)) return 8;
   return !short && hasStart(entry.inText, word) ? 5 : 0;

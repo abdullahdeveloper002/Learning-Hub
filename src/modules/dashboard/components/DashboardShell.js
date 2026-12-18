@@ -8,6 +8,7 @@ import { useState } from "react";
 import LanguageMenu from "@/i18n/LanguageMenu";
 import AccountButton from "@/modules/account/components/AccountButton";
 import ProgressSync from "@/modules/account/components/ProgressSync";
+import { useAccount } from "@/modules/account/lib/account";
 import NotificationBell from "@/modules/dashboard/components/NotificationBell";
 import Sidebar from "@/modules/dashboard/components/Sidebar";
 import { saveSidebarCollapsed } from "@/modules/dashboard/lib/sidebar";
@@ -24,13 +25,17 @@ const PAGES = {
   "/dashboard/playground": "playground",
   "/dashboard/challenges": "challenges",
   "/dashboard/practice": "practice",
+  "/dashboard/leaderboard": "leaderboard",
+  "/dashboard/admin": "admin",
   "/dashboard/saved": "saved",
   "/dashboard/settings": "settings",
 };
 
-function pageFor(pathname, courses, t) {
+function pageFor(pathname, courses, t, admin) {
   const HOME = { href: "/dashboard", title: t("dashboard") };
-  if (PAGES[pathname]) return { title: t(PAGES[pathname]), parents: [] };
+  // The admin page is "not found" for everyone but the site owner.
+  const known = pathname === "/dashboard/admin" ? admin : true;
+  if (PAGES[pathname] && known) return { title: t(PAGES[pathname]), parents: [] };
   // One challenge: /dashboard/challenges/<id>
   if (pathname.startsWith("/dashboard/challenges/")) {
     return { title: t("challenges"), parents: [HOME] };
@@ -53,6 +58,7 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
   const pathname = usePathname();
   const t = useTranslations("nav");
   const { courses } = useCatalog();
+  const admin = Boolean(useAccount().user?.admin);
   const [navOpen, setNavOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
 
@@ -89,7 +95,7 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
           collapsed ? "lg:ps-14" : "lg:ps-60"
         }`}
       >
-        <Header page={pageFor(pathname, courses, t)} navOpen={navOpen} onOpenNav={() => setNavOpen(true)} />
+        <Header page={pageFor(pathname, courses, t, admin)} navOpen={navOpen} onOpenNav={() => setNavOpen(true)} />
         <main id="content" tabIndex={-1} className="flex-1 outline-none">{children}</main>
       </div>
 

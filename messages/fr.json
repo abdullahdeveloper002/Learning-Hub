@@ -44,7 +44,9 @@
     "switchToDark": "Passer au thème sombre",
     "challenges": "Défis",
     "practice": "Entraînement",
-    "saved": "Enregistrés"
+    "saved": "Enregistrés",
+    "leaderboard": "Classement",
+    "admin": "Admin"
   },
   "bell": {
     "label": "Notifications",
@@ -92,7 +94,12 @@
     "continue": "Continuer",
     "definition": "Définition",
     "tip": "Astuce",
-    "output": "Résultat"
+    "output": "Résultat",
+    "report": "Signaler une erreur",
+    "reportLabel": "Qu'est-ce qui ne va pas dans cette leçon ?",
+    "reportSend": "Envoyer",
+    "reportThanks": "Merci. Nous allons vérifier.",
+    "reportFailed": "Envoi impossible. Réessayez."
   },
   "editor": {
     "view": "Taille du texte et retour à la ligne",
@@ -195,7 +202,7 @@
       "saving": "Enregistrement de {done} pages sur {total}. Garde l’appli ouverte.",
       "failed": "Impossible de tout enregistrer. Vérifie ta connexion et l’espace libre, puis réessaie.",
       "unsupported": "Fonctionne sur le site publié, dans un navigateur qui peut enregistrer des pages.",
-      "all": "Toutes les leçons sont enregistrées. Exécuter du code React, Python et SQL demande toujours internet.",
+      "all": "Toutes les leçons sont enregistrées. Exécuter du code React, Python, SQL et Tailwind demande toujours internet.",
       "some": "{saved} leçons sur {total} sont enregistrées.",
       "save": "Enregistrer les leçons",
       "saveAgain": "Enregistrer à nouveau",
@@ -219,6 +226,16 @@
       "restore": "Restaurer depuis un fichier",
       "done": "Progression restaurée.",
       "invalid": "Ce fichier n’est pas une sauvegarde de Learning Hub."
+    },
+    "reminder": {
+      "title": "Rappel quotidien",
+      "off": "Recevez une notification le soir les jours où vous n'avez pas étudié.",
+      "on": "Les rappels sont activés sur cet appareil.",
+      "blocked": "Les notifications sont bloquées pour ce site. Autorisez-les d'abord dans les réglages du navigateur.",
+      "unsupported": "Ce navigateur ne peut pas afficher de rappels. Sur iPhone, installez d'abord l'application.",
+      "failed": "Impossible d'activer le rappel. Réessayez.",
+      "turnOn": "Activer",
+      "turnOff": "Désactiver"
     }
   },
   "account": {
@@ -251,6 +268,9 @@
     "deleteButton": "Supprimer mon compte",
     "deleted": "Ton compte a été supprimé.",
     "privacy": "Politique de confidentialité",
+    "google": "Continuer avec Google",
+    "or": "ou",
+    "deleteConfirmEmail": "Saisissez votre adresse e-mail pour confirmer.",
     "errors": {
       "invalid": "Vérifie tes informations et réessaie.",
       "email": "Saisis une adresse e-mail valide.",
@@ -260,7 +280,10 @@
       "taken": "Un compte avec cet e-mail existe déjà.",
       "wrong": "L’e-mail ou le mot de passe est incorrect.",
       "tooMany": "Trop d’essais. Attends quelques minutes et réessaie.",
-      "network": "Impossible de joindre le serveur. Réessaie."
+      "network": "Impossible de joindre le serveur. Réessaie.",
+      "google": "La connexion avec Google n'a pas fonctionné. Réessayez.",
+      "googleExists": "Cette adresse e-mail a déjà un compte avec un mot de passe. Connectez-vous avec votre mot de passe.",
+      "confirm": "Ce n'est pas l'adresse e-mail de ce compte."
     }
   },
   "notFound": {
@@ -283,12 +306,15 @@
     "howLabel": "Comment ça marche",
     "featuresLabel": "Fonctionnalités",
     "dashboard": "Tableau de bord",
+    "about": "À propos",
+    "faq": "FAQ",
+    "contact": "Contact",
     "privacy": "Politique de confidentialité",
     "heroLine1": "Apprends à coder.",
     "heroLine2": "Lance ton code ici même.",
     "heroText": "De courtes leçons de HTML, CSS, JavaScript, React, Python, SQL, DSA et Git, avec du code que tu peux modifier et exécuter dans ton navigateur. Rien à installer.",
     "coursesTitle": "Choisis par où commencer",
-    "coursesText": "Huit cours, de ta première balise jusqu’aux structures de données, aux algorithmes et à Git.",
+    "coursesText": "Onze cours, de ta première balise jusqu’aux structures de données, aux algorithmes et à Git.",
     "lessonsCount": "{count} leçons",
     "allCourses": "Les {count} cours",
     "start": "Commencer",
@@ -379,5 +405,19 @@
     "putBack": "Remettre",
     "noWebgl": "Votre navigateur ne peut pas afficher cette image 3D.",
     "loading": "Chargement de l'image…"
+  },
+  "leaderboard": {
+    "title": "Classement",
+    "intro": "Les meilleurs apprenants de la semaine. Vous gagnez {lesson} points pour chaque leçon terminée et {challenge} pour chaque défi résolu. Il repart de zéro chaque lundi.",
+    "login": "Connectez-vous pour voir le classement et y participer.",
+    "you": "Vous",
+    "points": "{count} points",
+    "yourPlace": "Votre place : {place}",
+    "join": "Vous n'avez pas encore de points cette semaine. Terminez une leçon pour entrer dans la liste.",
+    "empty": "Personne n'a encore de points cette semaine. Terminez une leçon pour être le premier."
+  },
+  "reminder": {
+    "title": "C'est l'heure d'apprendre",
+    "body": "Vous n'avez pas étudié aujourd'hui. Une courte leçon suffit pour garder votre série."
   }
 }

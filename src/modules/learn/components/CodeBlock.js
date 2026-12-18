@@ -3,7 +3,7 @@ import ColouredCode from "@/modules/learn/components/ColouredCode";
 import { codeLanguage } from "@/modules/learn/lib/highlight";
 import CopyButton from "@/shared/components/ui/copy-button";
 
-const NAMES = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX", python: "Python", sql: "SQL", terminal: "Terminal", ignore: ".gitignore", text: "Text" };
+const NAMES = { html: "HTML", css: "CSS", js: "JavaScript", ts: "TypeScript", jsx: "JSX", python: "Python", sql: "SQL", terminal: "Terminal", ignore: ".gitignore", text: "Text" };
 
 const CODE = "overflow-x-auto px-4 py-3 sm:px-6 font-mono text-[0.8125rem] leading-6 text-foreground";
 

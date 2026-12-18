@@ -32,7 +32,21 @@ const DUMMY = hashPassword("not-a-real-password");
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const now = () => Math.floor(Date.now() / 1000);
 
-const publicUser = (row) => ({ id: row.id, name: row.name, email: row.email });
+// The site owner's addresses, from ADMIN_EMAILS ("a@x.com, b@y.com"). They see the Admin page.
+export function isAdmin(email) {
+  const list = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(",").map((item) => item.trim());
+  return Boolean(email) && list.includes(String(email).toLowerCase());
+}
+
+// What the browser may know. `hasPassword` is false for an account made with
+// "Continue with Google": it has no password to ask for.
+const publicUser = (row) => ({
+  id: row.id,
+  name: row.name,
+  email: row.email,
+  hasPassword: Boolean(row.password_hash),
+  admin: isAdmin(row.email),
+});
 
 // Passwords every guessing list starts with. (Not a full list: the rule is "not
 // the obvious ones", and length 8 is the other half.)
@@ -70,13 +84,32 @@ export async function signUp({ name, email, password }) {
     .prepare("INSERT INTO users (name, email, password_hash, created_at) VALUES (?, ?, ?, ?)")
     .run(name.trim(), address, await hashPassword(password), now());
   const id = Number(lastInsertRowid);
-  return { user: { id, name: name.trim(), email: address }, token: startSession(id) };
+  return { user: publicUser({ id, name: name.trim(), email: address, password_hash: "set" }), token: startSession(id) };
 }
 
 export async function logIn({ email, password }) {
   const row = getDb().prepare("SELECT * FROM users WHERE email = ?").get(email.trim().toLowerCase());
-  const ok = await checkPassword(password, row ? row.password_hash : await DUMMY);
-  if (!row || !ok) return { error: "wrong" };
+  // An account made with Google has no password: nothing typed here opens it.
+  const ok = await checkPassword(password, row?.password_hash || (await DUMMY));
+  if (!row || !row.password_hash || !ok) return { error: "wrong" };
+  return { user: publicUser(row), token: startSession(row.id) };
+}
+
+// "Continue with Google": `profile` is { id, email, name }, already checked with
+// Google (google.js). The first time it makes the account. An email that already
+// has a password account is NOT joined to it: anyone can sign up with an address
+// they don't own, so joining would hand them the real owner's account.
+export function enterWithGoogle({ id, email, name }) {
+  const db = getDb();
+  const address = email.trim().toLowerCase();
+  let row = db.prepare("SELECT * FROM users WHERE google_id = ?").get(id);
+  if (!row) {
+    if (db.prepare("SELECT 1 FROM users WHERE email = ?").get(address)) return { error: "googleExists" };
+    if (signupsFull()) return { error: "tooMany" };
+    const shown = String(name ?? "").trim().slice(0, 60) || address.split("@")[0].slice(0, 60);
+    db.prepare("INSERT INTO users (name, email, password_hash, created_at, google_id) VALUES (?, ?, '', ?, ?)").run(shown, address, now(), id);
+    row = db.prepare("SELECT * FROM users WHERE google_id = ?").get(id);
+  }
   return { user: publicUser(row), token: startSession(row.id) };
 }
 
@@ -84,7 +117,16 @@ export async function logIn({ email, password }) {
 // (the tables are linked with ON DELETE CASCADE). The password is asked again.
 export async function deleteAccount(userId, password) {
   const row = getDb().prepare("SELECT * FROM users WHERE id = ?").get(userId);
-  if (!row || !(await checkPassword(password, row.password_hash))) return { error: "wrong" };
+  if (!row || !row.password_hash || !(await checkPassword(password, row.password_hash))) return { error: "wrong" };
+  getDb().prepare("DELETE FROM users WHERE id = ?").run(userId);
+  return { ok: true };
+}
+
+// The same for an account made with Google, which has no password: the learner
+// types their email address instead.
+export function deleteGoogleAccount(userId, email) {
+  const row = getDb().prepare("SELECT * FROM users WHERE id = ?").get(userId);
+  if (!row || row.password_hash || String(email).trim().toLowerCase() !== row.email) return { error: "confirm" };
   getDb().prepare("DELETE FROM users WHERE id = ?").run(userId);
   return { ok: true };
 }
@@ -94,8 +136,10 @@ export function logOut(token) {
 }
 
 // The user for the session cookie of `request`, or null.
-export function userFor(request) {
-  const token = readCookie(request, SESSION_COOKIE);
+export const userFor = (request) => userForToken(readCookie(request, SESSION_COOKIE));
+
+// The same, for a page that has read the cookie itself.
+export function userForToken(token) {
   if (!token) return null;
   const row = getDb()
     .prepare("SELECT users.* FROM sessions JOIN users ON users.id = sessions.user_id WHERE sessions.token_hash = ? AND sessions.expires_at > ?")
@@ -146,6 +190,12 @@ function visitor(request) {
 // Too many tries from one place: wait.
 export function tooMany(request) {
   return hit(`ip:${visitor(request)}`, 10 * 60 * 1000) > 12;
+}
+
+// The same idea for other things one place can send (`what`: "report", "view"...):
+// more than `max` in ten minutes is refused.
+export function tooManyOf(request, what, max) {
+  return hit(`${what}:${visitor(request)}`, 10 * 60 * 1000) > max;
 }
 
 // Wrong passwords for one ACCOUNT, whatever address they come from. Guessing one

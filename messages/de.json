@@ -44,7 +44,9 @@
     "switchToDark": "Zum dunklen Design wechseln",
     "challenges": "Aufgaben",
     "practice": "Üben",
-    "saved": "Gespeichert"
+    "saved": "Gespeichert",
+    "leaderboard": "Bestenliste",
+    "admin": "Admin"
   },
   "bell": {
     "label": "Benachrichtigungen",
@@ -92,7 +94,12 @@
     "continue": "Weiter",
     "definition": "Definition",
     "tip": "Tipp",
-    "output": "Ausgabe"
+    "output": "Ausgabe",
+    "report": "Fehler melden",
+    "reportLabel": "Was stimmt in dieser Lektion nicht?",
+    "reportSend": "Senden",
+    "reportThanks": "Danke. Wir sehen es uns an.",
+    "reportFailed": "Senden nicht möglich. Versuche es noch einmal."
   },
   "editor": {
     "view": "Textgröße und Umbruch",
@@ -195,7 +202,7 @@
       "saving": "{done} von {total} Seiten werden gespeichert. Lass die App bitte geöffnet.",
       "failed": "Es konnte nicht alles gespeichert werden. Prüfe dein Internet und den freien Speicher und versuche es dann nochmal.",
       "unsupported": "Funktioniert auf der veröffentlichten Website, in einem Browser, der Seiten speichern kann.",
-      "all": "Alle Lektionen sind gespeichert. Für React-, Python- und SQL-Code brauchst du weiterhin Internet.",
+      "all": "Alle Lektionen sind gespeichert. Für React-, Python-, SQL- und Tailwind-Code brauchst du weiterhin Internet.",
       "some": "{saved} von {total} Lektionen sind gespeichert.",
       "save": "Lektionen speichern",
       "saveAgain": "Nochmal speichern",
@@ -219,6 +226,16 @@
       "restore": "Aus Datei wiederherstellen",
       "done": "Fortschritt wiederhergestellt.",
       "invalid": "Diese Datei ist keine Learning Hub-Sicherung."
+    },
+    "reminder": {
+      "title": "Tägliche Erinnerung",
+      "off": "Erhalte abends eine Benachrichtigung an Tagen, an denen du nicht gelernt hast.",
+      "on": "Erinnerungen sind auf diesem Gerät eingeschaltet.",
+      "blocked": "Benachrichtigungen sind für diese Website blockiert. Erlaube sie zuerst in den Browser-Einstellungen.",
+      "unsupported": "Dieser Browser kann keine Erinnerungen anzeigen. Installiere auf dem iPhone zuerst die App.",
+      "failed": "Die Erinnerung konnte nicht eingeschaltet werden. Versuche es noch einmal.",
+      "turnOn": "Einschalten",
+      "turnOff": "Ausschalten"
     }
   },
   "account": {
@@ -251,6 +268,9 @@
     "deleteButton": "Mein Konto löschen",
     "deleted": "Dein Konto wurde gelöscht.",
     "privacy": "Datenschutzerklärung",
+    "google": "Weiter mit Google",
+    "or": "oder",
+    "deleteConfirmEmail": "Gib zur Bestätigung deine E-Mail-Adresse ein.",
     "errors": {
       "invalid": "Prüfe deine Angaben und versuche es nochmal.",
       "email": "Gib eine gültige E-Mail-Adresse ein.",
@@ -260,7 +280,10 @@
       "taken": "Es gibt schon ein Konto mit dieser E-Mail-Adresse.",
       "wrong": "E-Mail oder Passwort stimmt nicht.",
       "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuche es nochmal.",
-      "network": "Der Server ist nicht erreichbar. Versuche es nochmal."
+      "network": "Der Server ist nicht erreichbar. Versuche es nochmal.",
+      "google": "Die Anmeldung mit Google hat nicht geklappt. Versuche es noch einmal.",
+      "googleExists": "Für diese E-Mail gibt es schon ein Konto mit Passwort. Melde dich mit deinem Passwort an.",
+      "confirm": "Das ist nicht die E-Mail-Adresse dieses Kontos."
     }
   },
   "notFound": {
@@ -283,12 +306,15 @@
     "howLabel": "So funktioniert’s",
     "featuresLabel": "Funktionen",
     "dashboard": "Übersicht",
+    "about": "Über uns",
+    "faq": "FAQ",
+    "contact": "Kontakt",
     "privacy": "Datenschutzerklärung",
     "heroLine1": "Lerne Programmieren.",
     "heroLine2": "Führe den Code gleich hier aus.",
     "heroText": "Kurze Lektionen zu HTML, CSS, JavaScript, React, Python, SQL, DSA und Git, mit Code, den du in deinem Browser ändern und ausführen kannst. Nichts zu installieren.",
     "coursesTitle": "Such dir deinen Start aus",
-    "coursesText": "Acht Kurse, vom ersten Tag bis zu Datenstrukturen, Algorithmen und Git.",
+    "coursesText": "Elf Kurse, vom ersten Tag bis zu Datenstrukturen, Algorithmen und Git.",
     "lessonsCount": "{count} Lektionen",
     "allCourses": "Alle {count} Kurse",
     "start": "Starten",
@@ -379,5 +405,19 @@
     "putBack": "Zurücksetzen",
     "noWebgl": "Dein Browser kann dieses 3D-Bild nicht zeigen.",
     "loading": "Bild wird geladen…"
+  },
+  "leaderboard": {
+    "title": "Bestenliste",
+    "intro": "Die besten Lernenden dieser Woche. Du bekommst {lesson} Punkte für jede abgeschlossene Lektion und {challenge} für jede gelöste Aufgabe. Jeden Montag beginnt sie von vorn.",
+    "login": "Melde dich an, um die Bestenliste zu sehen und mitzumachen.",
+    "you": "Du",
+    "points": "{count} Punkte",
+    "yourPlace": "Dein Platz: {place}",
+    "join": "Du hast diese Woche noch keine Punkte. Schließe eine Lektion ab, um auf die Liste zu kommen.",
+    "empty": "Diese Woche hat noch niemand Punkte. Schließe eine Lektion ab und sei der Erste."
+  },
+  "reminder": {
+    "title": "Zeit zu lernen",
+    "body": "Du hast heute noch nicht gelernt. Eine kurze Lektion hält deine Serie am Laufen."
   }
 }

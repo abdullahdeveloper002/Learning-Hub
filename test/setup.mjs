@@ -12,7 +12,10 @@ registerHooks({
     if (specifier === "server-only") return { url: "data:text/javascript,", shortCircuit: true };
     if (!specifier.startsWith("@/")) return nextResolve(specifier, context);
     const file = new URL(specifier.slice(2), src);
-    return nextResolve(fs.existsSync(`${fileURLToPath(file)}.js`) ? `${file.href}.js` : file.href, context);
+    const place = fileURLToPath(file);
+    // "@/x" is the file x.js, or the folder x with an index.js in it.
+    const found = fs.existsSync(`${place}.js`) ? `${file.href}.js` : fs.existsSync(`${place}/index.js`) ? `${file.href}/index.js` : file.href;
+    return nextResolve(found, context);
   },
   load(url, context, nextLoad) {
     const ours = url.startsWith(src.href) || url.startsWith(tests.href);

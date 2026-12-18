@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import AuthForm from "@/modules/account/components/AuthForm";
 import { returnPath } from "@/modules/account/lib/return-path";
+import { googleReady } from "@/modules/account/server/google";
 import ThemeCorner from "@/shared/components/ThemeCorner";
 import Wordmark from "@/shared/components/Wordmark";
 
@@ -17,7 +18,7 @@ export default async function SignupPage({ searchParams }) {
       <Link href="/" aria-label="Learning Hub, home page">
         <Wordmark className="text-xl" />
       </Link>
-      <AuthForm mode="signup" from={from} />
+      <AuthForm mode="signup" from={from} google={googleReady()} />
       <Link href="/dashboard" className="py-2 text-sm text-fg-muted hover:text-foreground">
         {t("backHome")}
       </Link>

@@ -42,6 +42,8 @@ import testingLesson from "@/content/python/testing";
 import concurrencyLesson from "@/content/python/concurrency";
 import packagesPipLesson from "@/content/python/packages-pip";
 import loggingLesson from "@/content/python/logging";
+import cheatSheetLesson from "@/content/python/cheat-sheet";
+import interviewQuestionsLesson from "@/content/python/interview-questions";
 
 // The Python course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -90,6 +92,10 @@ const course = {
     {
       title: "Projects",
       lessons: [snakeWaterGunLesson, perfectGuessLesson, studentLibraryLesson],
+    },
+    {
+      title: "Review",
+      lessons: [cheatSheetLesson, interviewQuestionsLesson],
     },
   ],
 };

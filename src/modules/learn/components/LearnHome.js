@@ -19,7 +19,7 @@ import SegmentedControl from "@/shared/components/ui/segmented";
 const SHOW_START_HERE = false;
 
 // The order a beginner should take the courses in.
-const PATH = ["html", "css", "javascript", "react", "python", "sql", "dsa", "git"];
+const PATH = ["html", "css", "tailwind", "javascript", "typescript", "react", "nodejs", "python", "sql", "dsa", "git"];
 
 const LAYOUTS = [
   { value: "cards", key: "cards", icon: <LayoutGrid />, iconOnly: true },

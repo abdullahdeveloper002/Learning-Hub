@@ -46,6 +46,8 @@ import minimumSpanningTreeLesson from "@/content/dsa/minimum-spanning-tree";
 import bellmanFordLesson from "@/content/dsa/bellman-ford";
 import bitManipulationLesson from "@/content/dsa/bit-manipulation";
 import interviewPatternsLesson from "@/content/dsa/interview-patterns";
+import cheatSheetLesson from "@/content/dsa/cheat-sheet";
+import interviewQuestionsLesson from "@/content/dsa/interview-questions";
 
 // The DSA course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -127,6 +129,10 @@ const course = {
         bitManipulationLesson,
         interviewPatternsLesson,
       ],
+    },
+    {
+      title: "Review",
+      lessons: [cheatSheetLesson, interviewQuestionsLesson],
     },
   ],
 };

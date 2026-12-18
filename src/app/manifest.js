@@ -5,7 +5,7 @@ export default function manifest() {
     id: "/dashboard",
     name: "Learning Hub",
     short_name: "Learning Hub",
-    description: "Learn HTML, CSS, JavaScript, React, Python, SQL, DSA and Git with lessons and code you can run in your browser.",
+    description: "Learn HTML, CSS, JavaScript, TypeScript, React, Node.js, Python, SQL and more with lessons and code you can run in your browser.",
     start_url: "/dashboard",
     scope: "/",
     display: "standalone",

@@ -44,7 +44,9 @@
     "switchToDark": "Cambiar al tema oscuro",
     "challenges": "Retos",
     "practice": "Práctica",
-    "saved": "Guardado"
+    "saved": "Guardado",
+    "leaderboard": "Clasificación",
+    "admin": "Admin"
   },
   "bell": {
     "label": "Notificaciones",
@@ -92,7 +94,12 @@
     "continue": "Continuar",
     "definition": "Definición",
     "tip": "Consejo",
-    "output": "Salida"
+    "output": "Salida",
+    "report": "Informar de un error",
+    "reportLabel": "¿Qué está mal en esta lección?",
+    "reportSend": "Enviar",
+    "reportThanks": "Gracias. Lo revisaremos.",
+    "reportFailed": "No se pudo enviar. Inténtalo de nuevo."
   },
   "editor": {
     "view": "Tamaño del texto y ajuste de línea",
@@ -195,7 +202,7 @@
       "saving": "Guardando {done} de {total} páginas. Mantén la app abierta, por favor.",
       "failed": "No se pudo guardar todo. Revisa tu internet y el espacio libre, y vuelve a intentarlo.",
       "unsupported": "Funciona en el sitio publicado, en un navegador que pueda guardar páginas.",
-      "all": "Todas las lecciones están guardadas. Ejecutar código de React, Python y SQL sigue necesitando internet.",
+      "all": "Todas las lecciones están guardadas. Ejecutar código de React, Python, SQL y Tailwind sigue necesitando internet.",
       "some": "{saved} de {total} lecciones están guardadas.",
       "save": "Guardar lecciones",
       "saveAgain": "Guardar de nuevo",
@@ -219,6 +226,16 @@
       "restore": "Restaurar desde archivo",
       "done": "Progreso restaurado.",
       "invalid": "Ese archivo no es una copia de seguridad de Learning Hub."
+    },
+    "reminder": {
+      "title": "Recordatorio diario",
+      "off": "Recibe una notificación por la tarde los días que no hayas estudiado.",
+      "on": "Los recordatorios están activados en este dispositivo.",
+      "blocked": "Las notificaciones están bloqueadas para este sitio. Permítelas primero en los ajustes del navegador.",
+      "unsupported": "Este navegador no puede mostrar recordatorios. En un iPhone, instala primero la aplicación.",
+      "failed": "No se pudo activar el recordatorio. Inténtalo de nuevo.",
+      "turnOn": "Activar",
+      "turnOff": "Desactivar"
     }
   },
   "account": {
@@ -251,6 +268,9 @@
     "deleteButton": "Eliminar mi cuenta",
     "deleted": "Tu cuenta se ha eliminado.",
     "privacy": "Política de privacidad",
+    "google": "Continuar con Google",
+    "or": "o",
+    "deleteConfirmEmail": "Escribe tu correo electrónico para confirmar.",
     "errors": {
       "invalid": "Revisa tus datos e inténtalo de nuevo.",
       "email": "Escribe un correo electrónico válido.",
@@ -260,7 +280,10 @@
       "taken": "Ya existe una cuenta con este correo.",
       "wrong": "El correo o la contraseña no son correctos.",
       "tooMany": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
-      "network": "No se pudo conectar con el servidor. Inténtalo de nuevo."
+      "network": "No se pudo conectar con el servidor. Inténtalo de nuevo.",
+      "google": "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
+      "googleExists": "Este correo ya tiene una cuenta con contraseña. Inicia sesión con tu contraseña.",
+      "confirm": "Ese no es el correo electrónico de esta cuenta."
     }
   },
   "notFound": {
@@ -283,12 +306,15 @@
     "howLabel": "Cómo funciona",
     "featuresLabel": "Características",
     "dashboard": "Panel",
+    "about": "Acerca de",
+    "faq": "Preguntas frecuentes",
+    "contact": "Contacto",
     "privacy": "Política de privacidad",
     "heroLine1": "Aprende a programar.",
     "heroLine2": "Ejecútalo aquí mismo.",
     "heroText": "Lecciones cortas de HTML, CSS, JavaScript, React, Python, SQL, DSA y Git, con código que puedes cambiar y ejecutar en tu navegador. Sin instalar nada.",
     "coursesTitle": "Elige por dónde empezar",
-    "coursesText": "Ocho cursos, desde tu primera etiqueta hasta estructuras de datos, algoritmos y Git.",
+    "coursesText": "Once cursos, desde tu primera etiqueta hasta estructuras de datos, algoritmos y Git.",
     "lessonsCount": "{count} lecciones",
     "allCourses": "Los {count} cursos",
     "start": "Empezar",
@@ -379,5 +405,19 @@
     "putBack": "Restablecer",
     "noWebgl": "Tu navegador no puede mostrar esta imagen 3D.",
     "loading": "Cargando la imagen…"
+  },
+  "leaderboard": {
+    "title": "Clasificación",
+    "intro": "Los mejores estudiantes de esta semana. Ganas {lesson} puntos por cada lección que terminas y {challenge} por cada reto que resuelves. Empieza de nuevo cada lunes.",
+    "login": "Inicia sesión para ver la clasificación y participar.",
+    "you": "Tú",
+    "points": "{count} puntos",
+    "yourPlace": "Tu puesto: {place}",
+    "join": "Todavía no tienes puntos esta semana. Termina una lección para entrar en la lista.",
+    "empty": "Nadie tiene puntos todavía esta semana. Termina una lección y sé el primero."
+  },
+  "reminder": {
+    "title": "Hora de aprender",
+    "body": "Hoy no has estudiado. Una lección corta mantiene tu racha."
   }
 }

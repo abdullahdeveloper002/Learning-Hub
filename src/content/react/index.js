@@ -29,6 +29,8 @@ import stateLibrariesLesson from "@/content/react/state-libraries";
 import typescriptWithReactLesson from "@/content/react/typescript-with-react";
 import testingReactLesson from "@/content/react/testing-react";
 import nextjsIntroLesson from "@/content/react/nextjs-intro";
+import cheatSheetLesson from "@/content/react/cheat-sheet";
+import interviewQuestionsLesson from "@/content/react/interview-questions";
 
 // The React course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -65,6 +67,10 @@ const course = {
     {
       title: "Advanced",
       lessons: [performanceLesson, transitionsLesson, suspenseLazyLesson, react19ActionsLesson, stateLibrariesLesson, typescriptWithReactLesson, testingReactLesson, nextjsIntroLesson],
+    },
+    {
+      title: "Review",
+      lessons: [cheatSheetLesson, interviewQuestionsLesson],
     },
   ],
 };

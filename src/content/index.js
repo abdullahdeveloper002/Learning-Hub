@@ -5,9 +5,12 @@ import dsa from "@/content/dsa";
 import git from "@/content/git";
 import html from "@/content/html";
 import javascript from "@/content/javascript";
+import nodejs from "@/content/nodejs";
 import python from "@/content/python";
 import react from "@/content/react";
 import sql from "@/content/sql";
+import tailwind from "@/content/tailwind";
+import typescript from "@/content/typescript";
 
 // Every course, in the order they are offered. To add one: make a folder like
 // the others and list it here (and give it an icon in CourseIcon.js).
@@ -16,6 +19,8 @@ import sql from "@/content/sql";
 // show as code); { heading }, { definition: "..." }, { syntax: "..." } (the general
 // shape), { code, output } (an example; `output` is optional), { list: [...] },
 // { note: "..." } and { table: [head, ...rows] } do what they say. Quiz text takes `backticks` too.
+// { qa: [["Question?", "Short answer."]] } is a list of questions whose answers open on a click
+// (the "Interview questions" page at the end of each course).
 //
 // Pictures (modules/learn/components/Diagram.js), each with an optional `caption`:
 //   { flow: ["HTML", "CSS"] }            boxes joined by arrows
@@ -53,6 +58,7 @@ import sql from "@/content/sql";
 //
 // A lesson reads: definition, short explanation, syntax with its parts, usage,
 // examples, reference table, common mistakes, tip.
-const courses = [html, css, javascript, react, python, sql, dsa, git];
+// The home page shows the first eight; the rest are behind its "All courses" link.
+const courses = [html, css, javascript, react, python, sql, dsa, git, typescript, nodejs, tailwind];
 
 export default courses;

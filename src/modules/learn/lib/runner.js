@@ -19,7 +19,13 @@ export const CODE_FONT = "'DM Mono',ui-monospace,monospace";
 // A dark page has no background of its own: the frame is see-through, so the
 // app's dark surface shows behind it. `color-scheme` makes the browser's own
 // parts dark too: buttons, inputs, links, scrollbars.
-function baseStyle(theme) {
+//
+// `bare` is for a page styled with Tailwind: only the theme's text colour. Tailwind
+// resets margins and fonts itself, in CSS layers, and any rule out here would beat
+// its classes (`font-mono` on a button would do nothing). See tailwindDocument.
+function baseStyle(theme, bare = false) {
+  const colour = theme === "dark" ? ":root{color-scheme:dark}:where(body){color:#e9edeb}" : ":where(body){color:#161b18}";
+  if (bare) return colour;
   return (
     (theme === "dark" ? ":root{color-scheme:dark}:where(body){color:#e9edeb}" : "body{color:#161b18}") +
     "body{font-family:Poppins,system-ui,sans-serif;margin:16px}" +
@@ -136,15 +142,15 @@ addEventListener("resize", later);
 })()</script>`;
 
 // What goes at the top of every preview: its look, for this theme.
-export function baseHead(theme = "light") {
-  return `<style>${baseStyle(theme)}</style>${theme === "dark" ? DARK_BOXES : ""}`;
+export function baseHead(theme = "light", bare = false) {
+  return `<style>${baseStyle(theme, bare)}</style>${theme === "dark" ? DARK_BOXES : ""}`;
 }
 
 // Wraps HTML code in a small base page. <base> keeps "#" links inside the
 // preview (they would otherwise load this app into it).
 // `first` is put before everything else in it.
-export function webDocument(code, theme = "light", first = "") {
-  const base = `${first}<meta charset="utf-8"><base href="about:srcdoc">${FONTS}${baseHead(theme)}`;
+export function webDocument(code, theme = "light", first = "", bare = false) {
+  const base = `${first}<meta charset="utf-8"><base href="about:srcdoc">${FONTS}${baseHead(theme, bare)}`;
   // A real <head> tag, not <header>.
   const head = /<head(\s[^>]*)?>/i;
   return head.test(code)
@@ -170,13 +176,28 @@ export function cssDocument(code, theme) {
   return webDocument(`<style>${code}</style>${CSS_SAMPLE}`, theme);
 }
 
+// The Tailwind course: the same page with Tailwind's own browser build in it,
+// which makes the CSS for the classes it finds (and reads <style type="text/tailwindcss">).
+// It comes over the internet. Keep the version in step with package.json.
+//
+// The page looks as a real Tailwind page does (no margin round it), in the app's
+// fonts: they are given to Tailwind as its own theme, so `font-sans` and
+// `font-mono` use them and a learner's own @theme can still replace them.
+const TAILWIND =
+  '<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>' +
+  `<style type="text/tailwindcss">@theme{--font-sans:Poppins,system-ui,sans-serif;--font-mono:${CODE_FONT}}</style>`;
+
+export function tailwindDocument(code, theme) {
+  return webDocument(code, theme, TAILWIND, true);
+}
+
 export const TIME_LIMIT_MS = 4000;
 export const TIME_LIMIT_TEXT = "Stopped: the code ran for too long. Is there an endless loop?";
 const LINE_LIMIT = 200;
 export const LINE_LIMIT_TEXT = "More output was left out.";
 
 // How a printed value looks. Used inside the worker and inside the playground's page.
-const FORMAT = `
+export const FORMAT = `
 const format = (value) => {
   if (typeof value === "string") return value;
   if (value instanceof Error) return value.name + ": " + value.message;

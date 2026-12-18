@@ -1,10 +1,14 @@
-import { Lightbulb } from "lucide-react";
+import { ChevronDown, Lightbulb } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import CodeBlock from "@/modules/learn/components/CodeBlock";
 import Diagram from "@/modules/learn/components/Diagram";
 import Rich from "@/modules/learn/components/Rich";
 import { DIAGRAM_KINDS } from "@/modules/learn/lib/diagram";
 import { INSET, TEXT } from "@/modules/learn/lib/inset";
+
+// For the question of a { qa } pair: no word in it is marked as a hard word, so a
+// tap on the question only opens it. The word is marked in the answer instead.
+const NO_TERMS = { has: () => true, add: () => {} };
 
 // The text of a lesson (the block kinds are described in content/index.js).
 export default async function LessonBody({ courseId, blocks }) {
@@ -55,6 +59,26 @@ export default async function LessonBody({ courseId, blocks }) {
                   </li>
                 ))}
               </ul>
+            );
+          }
+          if (block.qa) {
+            // Each answer stays closed until it is asked for, so you can try your own first.
+            return (
+              <div key={i} className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
+                {block.qa.map(([question, answer], n) => (
+                  <details key={n} className="group">
+                    <summary className={`flex cursor-pointer list-none items-start gap-3 py-3 font-medium text-foreground hover:bg-muted/60 [&::-webkit-details-marker]:hidden ${INSET}`}>
+                      <span className="min-w-0 flex-1">
+                        <Rich text={question} seen={NO_TERMS} />
+                      </span>
+                      <ChevronDown className="mt-1.5 size-4 shrink-0 text-fg-subtle transition-transform group-open:rotate-180" />
+                    </summary>
+                    <p className={`pb-4 text-pretty ${INSET}`}>
+                      <Rich text={answer} seen={seen} />
+                    </p>
+                  </details>
+                ))}
+              </div>
             );
           }
           if (block.note) {

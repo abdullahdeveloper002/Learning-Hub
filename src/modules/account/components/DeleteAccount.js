@@ -20,10 +20,10 @@ export default function DeleteAccount() {
 
   async function submit(event) {
     event.preventDefault();
-    const password = new FormData(event.currentTarget).get("password");
+    const proof = Object.fromEntries(new FormData(event.currentTarget));
     setPending(true);
     setError(null);
-    const result = await deleteAccount(password);
+    const result = await deleteAccount(proof);
     setPending(false);
     if (result.error) setError(result.error);
     else setDone(true);
@@ -44,11 +44,20 @@ export default function DeleteAccount() {
             {user.email}
           </p>
           <form onSubmit={submit} className="mt-4 flex flex-col gap-4" noValidate>
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-foreground">
-              {t("password")}
-              <input name="password" type="password" autoComplete="current-password" required className={INPUT} dir="ltr" />
-              <span className="text-xs font-normal text-fg-subtle">{t("deleteConfirm")}</span>
-            </label>
+            {/* An account made with Google has no password: its email is typed instead. */}
+            {user.hasPassword ? (
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-foreground">
+                {t("password")}
+                <input name="password" type="password" autoComplete="current-password" required className={INPUT} dir="ltr" />
+                <span className="text-xs font-normal text-fg-subtle">{t("deleteConfirm")}</span>
+              </label>
+            ) : (
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-foreground">
+                {t("email")}
+                <input name="email" type="email" inputMode="email" autoComplete="off" required className={INPUT} dir="ltr" />
+                <span className="text-xs font-normal text-fg-subtle">{t("deleteConfirmEmail")}</span>
+              </label>
+            )}
             {error && (
               <p role="alert" className="rounded-(--radius-control) border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
                 {t(`errors.${error}`)}

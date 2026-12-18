@@ -44,7 +44,9 @@
     "switchToDark": "Koyu temaya geç",
     "challenges": "Görevler",
     "practice": "Alıştırma",
-    "saved": "Kaydedilenler"
+    "saved": "Kaydedilenler",
+    "leaderboard": "Liderlik tablosu",
+    "admin": "Yönetici"
   },
   "bell": {
     "label": "Bildirimler",
@@ -92,7 +94,12 @@
     "continue": "Devam et",
     "definition": "Tanım",
     "tip": "İpucu",
-    "output": "Çıktı"
+    "output": "Çıktı",
+    "report": "Hata bildir",
+    "reportLabel": "Bu derste yanlış olan ne?",
+    "reportSend": "Gönder",
+    "reportThanks": "Teşekkürler. Kontrol edeceğiz.",
+    "reportFailed": "Gönderilemedi. Tekrar dene."
   },
   "editor": {
     "view": "Yazı boyutu ve satır kaydırma",
@@ -195,7 +202,7 @@
       "saving": "{total} sayfadan {done} tanesi kaydediliyor. Lütfen uygulamayı açık tut.",
       "failed": "Her şey kaydedilemedi. İnternetini ve boş alanı kontrol et, sonra tekrar dene.",
       "unsupported": "Yayınlanmış sitede, sayfa kaydedebilen bir tarayıcıda çalışır.",
-      "all": "Tüm dersler kaydedildi. React, Python ve SQL kodunu çalıştırmak için yine de internet gerekir.",
+      "all": "Tüm dersler kaydedildi. React, Python, SQL ve Tailwind kodunu çalıştırmak için yine de internet gerekir.",
       "some": "{total} dersten {saved} tanesi kaydedildi.",
       "save": "Dersleri kaydet",
       "saveAgain": "Tekrar kaydet",
@@ -219,6 +226,16 @@
       "restore": "Dosyadan geri yükle",
       "done": "İlerleme geri yüklendi.",
       "invalid": "Bu dosya bir Learning Hub yedeği değil."
+    },
+    "reminder": {
+      "title": "Günlük hatırlatma",
+      "off": "Çalışmadığın günlerde akşam bir bildirim al.",
+      "on": "Hatırlatmalar bu cihazda açık.",
+      "blocked": "Bu site için bildirimler engellenmiş. Önce tarayıcı ayarlarından izin ver.",
+      "unsupported": "Bu tarayıcı hatırlatma gösteremiyor. iPhone'da önce uygulamayı yükle.",
+      "failed": "Hatırlatma açılamadı. Tekrar dene.",
+      "turnOn": "Aç",
+      "turnOff": "Kapat"
     }
   },
   "account": {
@@ -251,6 +268,9 @@
     "deleteButton": "Hesabımı sil",
     "deleted": "Hesabın silindi.",
     "privacy": "Gizlilik politikası",
+    "google": "Google ile devam et",
+    "or": "veya",
+    "deleteConfirmEmail": "Onaylamak için e-posta adresini yaz.",
     "errors": {
       "invalid": "Bilgilerini kontrol et ve tekrar dene.",
       "email": "Geçerli bir e-posta adresi gir.",
@@ -260,7 +280,10 @@
       "taken": "Bu e-postayla zaten bir hesap var.",
       "wrong": "E-posta veya şifre doğru değil.",
       "tooMany": "Çok fazla deneme yapıldı. Birkaç dakika bekle ve tekrar dene.",
-      "network": "Sunucuya ulaşılamadı. Tekrar dene."
+      "network": "Sunucuya ulaşılamadı. Tekrar dene.",
+      "google": "Google ile giriş yapılamadı. Tekrar dene.",
+      "googleExists": "Bu e-postanın zaten şifreli bir hesabı var. Şifrenle giriş yap.",
+      "confirm": "Bu, bu hesabın e-posta adresi değil."
     }
   },
   "notFound": {
@@ -283,12 +306,15 @@
     "howLabel": "Nasıl çalışır",
     "featuresLabel": "Özellikler",
     "dashboard": "Panel",
+    "about": "Hakkında",
+    "faq": "SSS",
+    "contact": "İletişim",
     "privacy": "Gizlilik politikası",
     "heroLine1": "Kod yazmayı öğren.",
     "heroLine2": "Tam burada çalıştır.",
     "heroText": "HTML, CSS, JavaScript, React, Python, SQL, DSA ve Git için kısa dersler; tarayıcında değiştirip çalıştırabileceğin kodlarla. Kurulacak hiçbir şey yok.",
     "coursesTitle": "Nereden başlayacağını seç",
-    "coursesText": "İlk etiketten veri yapıları, algoritmalar ve Git’e kadar sekiz kurs.",
+    "coursesText": "İlk etiketten veri yapıları, algoritmalar ve Git’e kadar on bir kurs.",
     "lessonsCount": "{count} ders",
     "allCourses": "Tüm {count} kurs",
     "start": "Başla",
@@ -379,5 +405,19 @@
     "putBack": "Sıfırla",
     "noWebgl": "Tarayıcınız bu 3B görüntüyü gösteremiyor.",
     "loading": "Görsel yükleniyor…"
+  },
+  "leaderboard": {
+    "title": "Liderlik tablosu",
+    "intro": "Bu haftanın en iyi öğrencileri. Bitirdiğin her ders için {lesson}, çözdüğün her görev için {challenge} puan kazanırsın. Her pazartesi yeniden başlar.",
+    "login": "Liderlik tablosunu görmek ve katılmak için giriş yap.",
+    "you": "Sen",
+    "points": "{count} puan",
+    "yourPlace": "Sıran: {place}",
+    "join": "Bu hafta henüz puanın yok. Listeye girmek için bir ders bitir.",
+    "empty": "Bu hafta henüz kimsenin puanı yok. Bir ders bitir ve ilk sen ol."
+  },
+  "reminder": {
+    "title": "Öğrenme zamanı",
+    "body": "Bugün çalışmadın. Kısa bir ders serini sürdürür."
   }
 }

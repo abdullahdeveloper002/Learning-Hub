@@ -17,7 +17,10 @@ export const SECTIONS = [
 // section links in the middle (the two outer groups share the space equally,
 // so the links are truly centered), actions on the right. What fits depends on the
 // width measured in letters (a container query), so a bigger text size hides more.
-export default async function LandingHeader() {
+//
+// `home`: false on the other public pages (About, FAQ ...), where a section
+// link has to go to the home page first.
+export default async function LandingHeader({ home = true }) {
   const t = await getTranslations("landing");
   const common = await getTranslations("common");
 
@@ -32,7 +35,7 @@ export default async function LandingHeader() {
           {SECTIONS.map((s) => (
             <a
               key={s.id}
-              href={`#${s.id}`}
+              href={`${home ? "" : "/"}#${s.id}`}
               className="rounded-md px-3 py-1.5 text-sm text-fg-muted transition-colors hover:bg-muted hover:text-foreground"
             >
               {t(s.key)}

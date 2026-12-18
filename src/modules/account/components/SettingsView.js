@@ -4,6 +4,7 @@ import AppearanceCard from "@/modules/account/components/AppearanceCard";
 import InstallCard from "@/modules/account/components/InstallCard";
 import OfflineCard from "@/modules/account/components/OfflineCard";
 import ProgressCard from "@/modules/account/components/ProgressCard";
+import ReminderCard from "@/modules/account/components/ReminderCard";
 import { getTranslations } from "next-intl/server";
 import { Container, PageHeader } from "@/shared/components/ui/layout";
 
@@ -27,6 +28,7 @@ export default async function SettingsView() {
             <LanguageCard />
             <InstallCard />
             <OfflineCard />
+            <ReminderCard />
           </div>
         </div>
       </Container>

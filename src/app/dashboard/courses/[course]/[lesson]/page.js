@@ -1,13 +1,20 @@
 import { notFound } from "next/navigation";
 import LessonBody from "@/modules/learn/components/LessonBody";
 import LessonView from "@/modules/learn/components/LessonView";
-import { findCourse, neighbours, runKind } from "@/modules/learn/data/courses";
+import { findCourse, findLesson, lessonSummary, neighbours, runKind } from "@/modules/learn/data/courses";
 
-const findLesson = (courseId, lessonId) => findCourse(courseId)?.lessons.find((lesson) => lesson.id === lessonId);
-
+// The tab title, and what a search result or a shared link says about this lesson.
+// "Forms" alone says little outside the site, so the share card adds the course.
 export async function generateMetadata({ params }) {
   const { course, lesson } = await params;
-  return { title: findLesson(course, lesson)?.title ?? "Page not found" };
+  const found = findLesson(course, lesson);
+  if (!found) return { title: "Page not found" };
+  const description = lessonSummary(found);
+  return {
+    title: found.title,
+    description,
+    openGraph: { title: `${found.title} – ${findCourse(course).name}`, description, siteName: "Learning Hub", type: "article" },
+  };
 }
 
 export default async function LessonPage({ params }) {
