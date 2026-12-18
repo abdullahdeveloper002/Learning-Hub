@@ -11,6 +11,7 @@ import { pythonLoaded, runPython } from "@/modules/learn/lib/python";
 import { reactDocument } from "@/modules/learn/lib/react";
 import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, webDocument } from "@/modules/learn/lib/runner";
 import { sqlProgram } from "@/modules/learn/lib/sql";
+import { useTheme } from "@/modules/theme/lib/theme";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 import CopyButton from "@/shared/components/ui/copy-button";
@@ -82,6 +83,8 @@ export default function CodeEditor({
   const stopPython = useRef(null);
   // The frames are only made in the browser, so their load event can't be missed.
   const inBrowser = useInBrowser();
+  // The result page is light or dark like the app. Changing the theme draws it again.
+  const theme = useTheme();
   const frameRef = useRef(null);
   const boxRef = useRef(null);
   const gutterRef = useRef(null);
@@ -137,11 +140,11 @@ export default function CodeEditor({
   useEffect(() => {
     if (kind !== "react") return;
     let current = true;
-    reactDocument(run.code).then((doc) => current && setPreview({ id: run.id, doc }));
+    reactDocument(run.code, theme).then((doc) => current && setPreview({ id: `${run.id}-${theme}`, doc }));
     return () => {
       current = false;
     };
-  }, [kind, run]);
+  }, [kind, run, theme]);
 
   function start(source) {
     runId.current += 1;
@@ -350,16 +353,16 @@ export default function CodeEditor({
               )}
             </div>
           ) : wholePage && !blank ? (
-            inBrowser && <PagePreview key={run.id} code={run.code} opening={run.id === 0} />
+            inBrowser && <PagePreview key={`${run.id}-${theme}`} code={run.code} theme={theme} opening={run.id === 0} />
           ) : (
-            <div className={`h-full ${blank ? "flex items-center justify-center bg-surface p-6" : "bg-white"}`}>
+            <div className={`h-full ${blank ? "flex items-center justify-center bg-surface p-6" : "bg-white dark:bg-surface"}`}>
               {blank && <p dir="auto" className="text-center text-sm text-fg-subtle">{t("blank")}</p>}
               {!blank && inBrowser && (kind !== "react" || preview) && (
                 <iframe
-                  key={kind === "react" ? preview.id : run.id}
+                  key={kind === "react" ? preview.id : `${run.id}-${theme}`}
                   title={t("resultOfCode")}
                   sandbox={WEB_SANDBOX}
-                  srcDoc={kind === "react" ? preview.doc : kind === "css" ? cssDocument(run.code) : webDocument(run.code)}
+                  srcDoc={kind === "react" ? preview.doc : kind === "css" ? cssDocument(run.code, theme) : webDocument(run.code, theme)}
                   className="size-full"
                 />
               )}

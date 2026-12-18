@@ -2,7 +2,7 @@
 // JavaScript here, then runs inside the same sandboxed <iframe> as HTML code,
 // with React loaded from a public CDN.
 
-import { CODE_FONT, FONTS } from "@/modules/learn/lib/runner";
+import { CODE_FONT, FONTS, baseStyle } from "@/modules/learn/lib/runner";
 
 // Keep in step with the app's own React (package.json).
 const REACT = "19.3.1";
@@ -20,13 +20,16 @@ const IMPORTS = {
   "react-router": `${CDN}/react-router@${ROUTER}?dev&external=react,react-dom`,
 };
 
-const HEAD = `<!DOCTYPE html><meta charset="utf-8">${FONTS}<style>
-body{font-family:Poppins,system-ui,sans-serif;margin:16px;color:#161b18}
-:where(button,input,select,textarea){font-family:inherit}
-:where(code,pre,kbd,samp){font-family:${CODE_FONT}}
+// The error and console boxes, in the colours of the app's theme.
+const BOXES = {
+  light: "#preview-error{background:#fdecec;color:#a31616}#preview-log{background:#f1f4f2}",
+  dark: "#preview-error{background:#3a1b1b;color:#f8b4b4}#preview-log{background:#1c2220}",
+};
+
+const head = (theme) => `<!DOCTYPE html><meta charset="utf-8">${FONTS}<style>
+${baseStyle(theme)}
 #preview-error,#preview-log{white-space:pre-wrap;font:13px/1.6 ${CODE_FONT};border-radius:8px;padding:10px 12px;margin:12px 0 0}
-#preview-error{background:#fdecec;color:#a31616}
-#preview-log{background:#f1f4f2}
+${BOXES[theme]}
 </style>`;
 
 // Shows errors and console.log under the result: there is no dev tools window here.
@@ -45,7 +48,8 @@ console.log = (...args) => {
 
 const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-export async function reactDocument(code) {
+export async function reactDocument(code, theme = "light") {
+  const HEAD = head(theme);
   // Babel is large, so it is only downloaded when someone opens a React editor.
   let transform;
   try {

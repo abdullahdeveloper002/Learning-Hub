@@ -11,16 +11,26 @@ export const FONTS =
   '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Droid+Sans+Mono&display=swap">';
 export const CODE_FONT = "'Droid Sans Mono',ui-monospace,monospace";
 
+// How a preview looks before the learner's own CSS: the app's fonts, and the
+// page and text colours of the app's theme ("light" or "dark", the surface and
+// foreground of globals.css). In the dark theme `color-scheme` also makes the
+// browser's own parts dark: buttons, inputs, links, scrollbars.
+// The learner's CSS still wins over these defaults; :where() gives the code and
+// form control rule no weight at all.
+export function baseStyle(theme = "light") {
+  const colours = theme === "dark" ? "color:#e9edeb;background:#141917" : "color:#161b18";
+  return (
+    (theme === "dark" ? ":root{color-scheme:dark}" : "") +
+    `body{font-family:Poppins,system-ui,sans-serif;margin:16px;${colours}}` +
+    `:where(button,input,select,textarea){font-family:inherit}:where(code,pre,kbd,samp){font-family:${CODE_FONT}}`
+  );
+}
+
 // Wraps HTML code in a small base page. <base> keeps "#" links inside the
-// preview (they would otherwise load this app into it). The learner's own CSS
-// still wins over these defaults; :where() gives the code and form control
-// rule no weight at all.
+// preview (they would otherwise load this app into it).
 // `first` is put before everything else in it.
-export function webDocument(code, first = "") {
-  const base =
-    `${first}<meta charset="utf-8"><base href="about:srcdoc">${FONTS}` +
-    "<style>body{font-family:Poppins,system-ui,sans-serif;margin:16px;color:#161b18}" +
-    `:where(button,input,select,textarea){font-family:inherit}:where(code,pre,kbd,samp){font-family:${CODE_FONT}}</style>`;
+export function webDocument(code, theme = "light", first = "") {
+  const base = `${first}<meta charset="utf-8"><base href="about:srcdoc">${FONTS}<style>${baseStyle(theme)}</style>`;
   // A real <head> tag, not <header>.
   const head = /<head(\s[^>]*)?>/i;
   return head.test(code)
@@ -42,8 +52,8 @@ const CSS_SAMPLE = `<h1>Sample page</h1>
   <li>Third item</li>
 </ul>`;
 
-export function cssDocument(code) {
-  return webDocument(`<style>${code}</style>${CSS_SAMPLE}`);
+export function cssDocument(code, theme) {
+  return webDocument(`<style>${code}</style>${CSS_SAMPLE}`, theme);
 }
 
 export const TIME_LIMIT_MS = 4000;
@@ -152,9 +162,9 @@ addEventListener("DOMContentLoaded", () => tell("ready"));
 })()</script>`;
 
 // A page of the playground, with its console.
-export function pageDocument(code) {
+export function pageDocument(code, theme) {
   // Scripts wait for style files, so here the fonts load on the side: slow
   // internet must not look like code that never ends.
   const fonts = FONTS.replace("<link ", `<link media="print" onload="this.media='all'" `);
-  return webDocument(code, PAGE_CONSOLE).replace(FONTS, () => fonts);
+  return webDocument(code, theme, PAGE_CONSOLE).replace(FONTS, () => fonts);
 }

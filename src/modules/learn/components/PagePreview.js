@@ -15,7 +15,8 @@ const LEVELS = { error: "text-danger", warn: "text-warning", log: "text-foregrou
 
 // One run of a page in the playground (`code` is its HTML), and what it prints
 // under it. Give every run its own key; `opening` is for the run nobody asked for.
-export default function PagePreview({ code, opening }) {
+// `theme` is the app's: "light" or "dark".
+export default function PagePreview({ code, theme, opening }) {
   const t = useTranslations("editor");
   const frameRef = useRef(null);
   const [lines, setLines] = useState([]);
@@ -53,10 +54,10 @@ export default function PagePreview({ code, opening }) {
 
   return (
     <div className="flex h-full flex-col bg-surface">
-      <div className={`min-h-0 flex-1 ${state === "on" ? "bg-white" : "flex items-center justify-center p-6"}`}>
+      <div className={`min-h-0 flex-1 ${state === "on" ? "bg-white dark:bg-surface" : "flex items-center justify-center p-6"}`}>
         {waiting && <p dir="auto" className="text-center text-sm text-fg-subtle">{t("blank")}</p>}
         {state === "on" && (
-          <iframe ref={frameRef} title={t("resultOfCode")} sandbox={WEB_SANDBOX} srcDoc={pageDocument(code)} className="size-full" />
+          <iframe ref={frameRef} title={t("resultOfCode")} sandbox={WEB_SANDBOX} srcDoc={pageDocument(code, theme)} className="size-full" />
         )}
       </div>
       {lines.length > 0 && (

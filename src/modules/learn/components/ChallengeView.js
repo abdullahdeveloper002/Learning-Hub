@@ -12,6 +12,7 @@ import { checkChallenge, testCases } from "@/modules/learn/lib/challenge";
 import { KIND_LANGUAGE } from "@/modules/learn/lib/highlight";
 import { solveChallenge } from "@/modules/learn/lib/progress";
 import { cssDocument, webDocument } from "@/modules/learn/lib/runner";
+import { useTheme } from "@/modules/theme/lib/theme";
 import { Button, ButtonLink } from "@/shared/components/ui/button";
 
 // One challenge: what to make on one side, the code and its result on the other
@@ -110,6 +111,7 @@ function Task({ challenge, challenges, children }) {
 // What to make: the finished page, or the text the code should print.
 function Goal({ challenge }) {
   const t = useTranslations("challenges");
+  const theme = useTheme();
   const { kind, solution, expect } = challenge;
   if (expect) {
     return (
@@ -123,12 +125,12 @@ function Goal({ challenge }) {
   return (
     <Panel title={t("goal")}>
       {/* Drawn at two thirds of its size, so more of the page fits. Only to look at: nothing in it can be clicked. */}
-      <div dir="ltr" className={`overflow-hidden bg-white ${kind === "css" ? "h-64" : "h-28"}`}>
+      <div dir="ltr" className={`overflow-hidden bg-white dark:bg-surface ${kind === "css" ? "h-64" : "h-28"}`}>
         <iframe
           title={t("goal")}
           sandbox=""
           tabIndex={-1}
-          srcDoc={kind === "css" ? cssDocument(solution) : webDocument(solution)}
+          srcDoc={kind === "css" ? cssDocument(solution, theme) : webDocument(solution, theme)}
           className="pointer-events-none size-[150%] origin-top-left scale-[0.6667]"
         />
       </div>
