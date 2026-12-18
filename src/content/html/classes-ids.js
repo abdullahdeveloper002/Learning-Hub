@@ -108,7 +108,7 @@ const lesson = {
     { note: "Name things by what they are, such as `warning`, not by how they look, such as `red-text`." },
   ],
   code: `<style>
-  .note { color: #2f6b4f; }
+  .note { color: #2e8b57; }
   #title { text-transform: uppercase; }
   .big { font-size: 1.4rem; }
 </style>

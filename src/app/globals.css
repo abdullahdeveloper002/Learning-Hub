@@ -45,7 +45,9 @@
   little denser: its controls are 4px shorter. Only things that are truly
   round stay `rounded-full`: avatars, status dots, step markers and bars.
 
-  Type: Poppins for text, numbers and headings, Droid Sans Mono for code.
+  Type: Poppins for text, numbers and headings, DM Mono for code. A visitor can
+  pick other fonts in Settings (--text-font and --code-font, see
+  modules/theme/lib/fonts.js), so never name a font in a component.
   `font-mono` marks code (anything you could type or copy).
   Write code as <code> (or <Code> from ui/code inside a sentence) and don't
   give it its own text size: it follows the text around it.
@@ -172,9 +174,9 @@
   --color-code-name: var(--code-name);
   --color-code-string: var(--code-string);
   --color-code-number: var(--code-number);
-  --font-heading: var(--font-poppins), system-ui, sans-serif;
-  --font-sans: var(--font-poppins), system-ui, sans-serif;
-  --font-mono: var(--font-droid-sans-mono), ui-monospace, monospace;
+  --font-heading: var(--text-font, var(--font-poppins)), system-ui, sans-serif;
+  --font-sans: var(--text-font, var(--font-poppins)), system-ui, sans-serif;
+  --font-mono: var(--code-font, var(--font-dm-mono)), ui-monospace, monospace;
 }
 
 /* Entrance animations for menus, the search dialog, and the mobile navigation drawer. */

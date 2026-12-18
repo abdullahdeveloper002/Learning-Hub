@@ -75,7 +75,7 @@ const lesson = {
   }
 
   @layer components {
-    p { color: #2f6b4f; font-weight: 600; }
+    p { color: #2e8b57; font-weight: 600; }
   }
   body { font-family: system-ui, sans-serif; }
 </style>

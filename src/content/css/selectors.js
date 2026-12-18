@@ -84,7 +84,7 @@ const lesson = {
   code: `<style>
   p { color: gray; }
   .highlight { color: darkorange; }
-  #title { color: navy; }
+  #title { color: royalblue; }
   a:hover { background: gold; }
 </style>
 

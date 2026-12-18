@@ -77,10 +77,10 @@ const lesson = {
     { note: "Name variables by their job, such as `--brand` or `--text`, not by the colour. Then a name stays true when the colour changes." },
   ],
   code: `<style>
-  :root { --brand: #2f6b4f; --space: 12px; }
+  :root { --brand: #2e8b57; --space: 12px; }
   h2 { color: var(--brand); }
   button { background: var(--brand); color: white; border: 0; padding: var(--space); }
-  .warm { --brand: #8a3b12; }
+  .warm { --brand: #c2570c; }
 </style>
 
 <h2>Green section</h2>

@@ -67,7 +67,7 @@ const lesson = {
     { note: "Use a link to go somewhere and a `button` to do something, even if they look the same." },
   ],
   code: `<style>
-  a { color: #2f6b4f; text-underline-offset: 3px; }
+  a { color: #2e8b57; text-underline-offset: 3px; }
   a:visited { color: #5b4a8a; }
   a:hover { text-decoration-thickness: 3px; }
   a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }

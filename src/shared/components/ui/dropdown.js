@@ -10,8 +10,10 @@ const ITEM =
   "aria-checked:font-medium aria-checked:text-foreground";
 
 // A button showing what is picked; clicking it lists the choices.
-// `options`: [{ value, label, icon }]. `label` says what is being chosen.
-export default function Dropdown({ label, options, value, onChange }) {
+// `options`: [{ value, label, icon, style }]. `label` says what is being chosen.
+// `style` is for the option's own words (a font's name in that font).
+// `width` is for long choices: the picked one always stays on one line.
+export default function Dropdown({ label, options, value, onChange, width = "w-[9.75rem] sm:w-44" }) {
   const [open, setOpen] = useState(false);
   const boxRef = useRef(null);
   const buttonRef = useRef(null);
@@ -40,7 +42,7 @@ export default function Dropdown({ label, options, value, onChange }) {
   }
 
   return (
-    <div ref={boxRef} onKeyDown={onKeyDown} className="relative">
+    <div ref={boxRef} onKeyDown={onKeyDown} className="relative min-w-0">
       <button
         ref={buttonRef}
         type="button"
@@ -49,13 +51,15 @@ export default function Dropdown({ label, options, value, onChange }) {
         aria-expanded={open}
         aria-label={`${label}: ${current.label}`}
         // Its own style, not the Button one: nothing here moves or shrinks on click.
-        className="flex h-(--h-md) w-[9.75rem] items-center gap-2 rounded-(--radius-control) border border-border bg-surface px-3 sm:w-44 sm:px-4 text-sm font-medium text-foreground transition-colors hover:border-border-strong hover:bg-muted"
+        className={`flex h-(--h-md) max-w-full items-center gap-2 rounded-(--radius-control) border border-border bg-surface px-3 text-sm font-medium text-foreground transition-colors hover:border-border-strong hover:bg-muted sm:px-4 ${width}`}
       >
-        <span className="me-auto flex items-center gap-2 [&_svg]:text-brand-fg">
+        <span className="me-auto flex min-w-0 items-center gap-2 [&_svg]:shrink-0 [&_svg]:text-brand-fg">
           {current.icon}
-          {current.label}
+          <span className="truncate" style={current.style}>
+            {current.label}
+          </span>
         </span>
-        <ChevronDown className={`text-fg-subtle transition-transform ${open ? "rotate-180" : ""}`} />
+        <ChevronDown className={`shrink-0 text-fg-subtle transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
@@ -77,8 +81,10 @@ export default function Dropdown({ label, options, value, onChange }) {
               className={ITEM}
             >
               {option.icon}
-              {option.label}
-              {option.value === value && <Check className="ms-auto text-brand-fg" />}
+              <span className="min-w-0 truncate" style={option.style}>
+                {option.label}
+              </span>
+              {option.value === value && <Check className="ms-auto shrink-0 text-brand-fg" />}
             </button>
           ))}
         </div>

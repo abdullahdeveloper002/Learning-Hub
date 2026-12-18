@@ -12,33 +12,40 @@ import { Card } from "@/shared/components/ui/card";
 import { Container, PageHeader } from "@/shared/components/ui/layout";
 
 // Practice: the quiz questions you got wrong, asked again. A right answer clears
-// the question. The list is taken once when the page opens, so a cleared one
-// stays on the page (marked) instead of jumping away.
+// the question. A question stays on the page once it is there, so a cleared one
+// is marked instead of jumping away. Questions that turn up later (the account's
+// progress arrives after the page opens) are added under the others.
 export default function PracticeView() {
   const t = useTranslations("practice");
   const progress = useProgress();
-  const [items, setItems] = useState(null); // null: loading; "error"
+  const [items, setItems] = useState([]);
+  const [asked, setAsked] = useState([]); // the ids the server has answered for
+  const [failed, setFailed] = useState(false);
   const [choices, setChoices] = useState({});
-  const [round, setRound] = useState(0);
 
   const ready = progress.ready;
   const missedIds = ready
     ? Object.entries(progress.scores).flatMap(([key, score]) => score.missed.map((n) => `${key}:${n}`))
     : null;
+  // The missed questions whose text isn't here yet.
+  const wanted = missedIds?.filter((id) => !asked.includes(id)).join(",") ?? "";
 
   useEffect(() => {
-    if (!ready || items !== null || missedIds.length === 0) return;
+    if (!wanted) return;
     let current = true;
-    fetch(`/api/review?items=${encodeURIComponent(missedIds.join(","))}`)
+    fetch(`/api/review?items=${encodeURIComponent(wanted)}`)
       .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then((data) => current && setItems(data.items))
-      .catch(() => current && setItems("error"));
+      .then((data) => {
+        if (!current) return;
+        setItems((all) => [...all, ...data.items.filter((item) => !all.some((old) => old.id === item.id))]);
+        setAsked((all) => [...all, ...wanted.split(",")]);
+        setFailed(false);
+      })
+      .catch(() => current && setFailed(true));
     return () => {
       current = false;
     };
-    // Only the first time the progress is known.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready]);
+  }, [wanted]);
 
   function answer(item, n) {
     setChoices((all) => ({ ...all, [item.id]: n }));
@@ -48,8 +55,10 @@ export default function PracticeView() {
     }
   }
 
-  const shown = items ?? (ready && missedIds.length === 0 ? [] : null);
-  const left = Array.isArray(shown) ? shown.filter((item) => choices[item.id] !== item.q.answer && missedIds?.includes(item.id)).length : 0;
+  // Nothing is shown as "empty" while questions are still on their way.
+  const loading = !ready || (Boolean(wanted) && !failed);
+  const shown = items.length > 0 || !loading ? items : null;
+  const left = items.filter((item) => choices[item.id] !== item.q.answer && missedIds?.includes(item.id)).length;
 
   return (
     <>
@@ -58,8 +67,8 @@ export default function PracticeView() {
         <p className="max-w-2xl text-sm text-fg-muted">{t("intro")}</p>
 
         {shown === null && <p className="text-sm text-fg-subtle">{t("loading")}</p>}
-        {items === "error" && <p className="text-sm text-danger">{t("failed")}</p>}
-        {Array.isArray(shown) && shown.length === 0 && (
+        {failed && <p className="text-sm text-danger">{t("failed")}</p>}
+        {Array.isArray(shown) && shown.length === 0 && !failed && (
           <Card>
             <div className="flex flex-col items-center gap-4 px-6 py-8 text-center text-sm text-fg-muted">
               <p>{t("empty")}</p>
@@ -78,7 +87,7 @@ export default function PracticeView() {
                 const choice = choices[item.id];
                 const cleared = choice === item.q.answer;
                 return (
-                  <li key={`${item.id}-${round}`}>
+                  <li key={item.id}>
                     <Card>
                       <div dir="auto" className="px-6 py-5 max-sm:px-4">
                         <p className="mb-1 text-xs text-fg-subtle">

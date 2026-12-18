@@ -63,12 +63,12 @@ const lesson = {
   ],
   code: `<style>
   /* This is a CSS comment */
-  p { color: #2f6b4f; }
+  p { color: #2e8b57; }
   p { font-weight: bold; }
 </style>
 
 <p>I am green and bold.</p>
-<p style="color: #8a3b12">My inline style wins.</p>`,
+<p style="color: #c2570c">My inline style wins.</p>`,
   quiz: [
     ask("Which part chooses the elements?", ["The selector", "The value"], 0, "The selector comes before the braces."),
     ask("How is a CSS comment written?", ["`// like this`", "`/* like this */`"], 1, "CSS only has the `/* */` form."),

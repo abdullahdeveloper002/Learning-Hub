@@ -128,7 +128,7 @@ function Goal({ challenge }) {
       <div dir="ltr" className={`overflow-hidden bg-white dark:bg-surface ${kind === "css" ? "h-64" : "h-28"}`}>
         <iframe
           title={t("goal")}
-          sandbox=""
+          sandbox="allow-scripts"
           tabIndex={-1}
           srcDoc={kind === "css" ? cssDocument(solution, theme) : webDocument(solution, theme)}
           className="pointer-events-none size-[150%] origin-top-left scale-[0.6667]"

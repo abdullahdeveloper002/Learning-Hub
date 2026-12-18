@@ -62,8 +62,8 @@ const lesson = {
     { note: "Avoid `!important`. It beats normal rules, even strong ones, and makes bugs hard to find." },
   ],
   code: `<style>
-  #special { color: #8a3b12; }
-  .note { color: #2f6b4f; }
+  #special { color: #c2570c; }
+  .note { color: #2e8b57; }
   p { color: gray; }
 </style>
 

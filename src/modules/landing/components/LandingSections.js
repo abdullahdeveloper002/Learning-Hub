@@ -16,6 +16,10 @@ import { ButtonLink } from "@/shared/components/ui/button";
 // The words are in messages/*.json ("landing": step1Title, f1Text ...).
 const STEPS = [1, 2, 3];
 
+// The course cards stand four in a row on a wide screen, and never in more than
+// two rows: a new course does not make the page longer. The rest are behind a link.
+const COURSES_SHOWN = 8;
+
 const FEATURES = [
   { icon: SquareTerminal, key: "f1" },
   { icon: Play, key: "f2" },
@@ -39,6 +43,7 @@ function SectionIntro({ eyebrow, title, text }) {
 
 export async function Courses() {
   const t = await getTranslations("landing");
+  const shown = COURSES.slice(0, COURSES_SHOWN);
 
   return (
     <section id="courses" className="scroll-mt-20 border-y border-border bg-surface/60">
@@ -48,8 +53,8 @@ export async function Courses() {
           title={t("coursesTitle")}
           text={t("coursesText")}
         />
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {COURSES.map((course, i) => (
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {shown.map((course, i) => (
             <li key={course.id} className="reveal" style={{ "--reveal-i": i }}>
               <Link
                 href={courseHref(course.id)}
@@ -71,6 +76,14 @@ export async function Courses() {
             </li>
           ))}
         </ul>
+        {COURSES.length > shown.length && (
+          <p className="reveal mt-8 text-center">
+            <ButtonLink href="/dashboard">
+              {t("allCourses", { count: COURSES.length })}
+              <ArrowRight className="rtl:rotate-180" />
+            </ButtonLink>
+          </p>
+        )}
       </div>
     </section>
   );

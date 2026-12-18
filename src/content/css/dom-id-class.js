@@ -53,7 +53,7 @@ const lesson = {
   code: `<style>
   #first { background: #e8f1ec; padding: 12px; }
   .big { font-size: 1.5rem; }
-  .green { color: #2f6b4f; }
+  .green { color: #2e8b57; }
   .bold { font-weight: bold; }
 </style>
 

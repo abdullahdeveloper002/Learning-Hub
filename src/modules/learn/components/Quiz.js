@@ -4,7 +4,7 @@ import { Check, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import Rich from "@/modules/learn/components/Rich";
-import { recordQuiz, useProgress } from "@/modules/learn/lib/progress";
+import { addMissed, clearMissed, recordQuiz, useProgress } from "@/modules/learn/lib/progress";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardHeader } from "@/shared/components/ui/card";
 import { INSET } from "@/modules/learn/lib/inset";
@@ -57,8 +57,8 @@ export function QuestionOptions({ id, q, choice, onPick }) {
 }
 
 // A few questions at the end of a lesson. Picking an option shows right or
-// wrong at once, with a line of why. Answering them all saves the score, and
-// the missed questions go to Practice.
+// wrong at once, with a line of why. Answering them all saves the score. A
+// question answered wrong goes to Practice at once.
 export default function Quiz({ questions, lessonKey }) {
   const t = useTranslations("quiz");
   const progress = useProgress();
@@ -70,10 +70,12 @@ export default function Quiz({ questions, lessonKey }) {
   function pick(i, n) {
     const next = { ...picked, [i]: n };
     setPicked(next);
-    if (lessonKey && Object.keys(next).length === questions.length) {
+    if (!lessonKey) return;
+    if (Object.keys(next).length === questions.length) {
       const missed = questions.map((q, index) => (next[index] === q.answer ? -1 : index)).filter((index) => index >= 0);
       recordQuiz(lessonKey, questions.length - missed.length, questions.length, missed);
-    }
+    } else if (n === questions[i].answer) clearMissed(lessonKey, i);
+    else addMissed(lessonKey, i, questions.length);
   }
 
   return (
@@ -84,7 +86,8 @@ export default function Quiz({ questions, lessonKey }) {
         description={
           answered === questions.length
             ? t("score", { right, total: questions.length })
-            : last && last.total === questions.length
+            : // Only a quiz that was answered to the end has a score.
+              last && last.total === questions.length && last.right + last.missed.length === last.total
               ? t("lastScore", { right: last.right, total: last.total })
               : t("questions", { count: questions.length })
         }

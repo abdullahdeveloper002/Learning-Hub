@@ -123,7 +123,7 @@ const lesson = {
     },
     { note: "Choose a few colours and use them everywhere. A small set looks calmer and is easier to change." },
   ],
-  code: `<h2 style="color: #1f6f50">Colour practice</h2>
+  code: `<h2 style="color: #2e8b57">Colour practice</h2>
 
 <p style="background-color: gold; padding: 8px">Named colour</p>
 <p style="background-color: #14452f; color: white; padding: 8px">Hex code</p>

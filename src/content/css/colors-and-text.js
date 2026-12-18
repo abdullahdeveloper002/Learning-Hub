@@ -120,7 +120,7 @@ const lesson = {
   code: `<style>
   body { font-family: system-ui, sans-serif; line-height: 1.6; }
   h2 { color: #c2410c; font-size: 2rem; text-align: center; }
-  p  { color: hsl(25, 10%, 35%); font-weight: 500; }
+  p  { color: hsl(25, 10%, 48%); font-weight: 500; }
 </style>
 
 <h2>Warm and readable</h2>

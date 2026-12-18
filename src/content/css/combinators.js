@@ -63,7 +63,7 @@ const lesson = {
   h3, p { margin: 4px 0; }
   .card > p { background: #e8f1ec; }
   h3 + p { font-weight: bold; }
-  h3 ~ p { color: #2f6b4f; }
+  h3 ~ p { color: #2e8b57; }
 </style>
 
 <div class="card">

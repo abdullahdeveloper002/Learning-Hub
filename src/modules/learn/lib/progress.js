@@ -41,12 +41,22 @@ function read() {
 
   let value = EMPTY;
   try {
-    if (raw) value = { ...EMPTY, ...JSON.parse(raw) };
+    if (raw) value = withMissed({ ...EMPTY, ...JSON.parse(raw) });
   } catch {
     // A damaged record is treated as empty.
   }
   cache = { raw, value };
   return value;
+}
+
+// Scores saved before Practice existed have no list of missed questions.
+function withMissed(progress) {
+  const scores = Object.entries(progress.scores ?? {}).filter(([, score]) => score && typeof score === "object");
+  if (scores.length === Object.keys(progress.scores ?? {}).length && scores.every(([, score]) => Array.isArray(score.missed))) return progress;
+  return {
+    ...progress,
+    scores: Object.fromEntries(scores.map(([key, score]) => [key, Array.isArray(score.missed) ? score : { ...score, missed: [] }])),
+  };
 }
 
 function write(value) {
@@ -92,6 +102,18 @@ export function setLessonDone(key, done) {
 export function recordQuiz(key, right, total, missed) {
   const progress = read();
   write({ ...progress, scores: { ...progress.scores, [key]: { right, total, missed } }, days: withToday(progress.days) });
+}
+
+// A wrong answer in a quiz that isn't finished yet: the question goes to Practice
+// at once, also when the learner leaves the lesson before the last question.
+export function addMissed(key, question, total) {
+  const progress = read();
+  const score = progress.scores[key];
+  if (score?.missed.includes(question)) return;
+  const missed = [...(score?.missed ?? []), question].sort((a, b) => a - b);
+  // No finished quiz yet: `right` stays 0, and Quiz.js doesn't show it as a score.
+  const next = score ? { ...score, right: Math.min(score.right, score.total - missed.length), missed } : { right: 0, total, missed };
+  write({ ...progress, scores: { ...progress.scores, [key]: next }, days: withToday(progress.days) });
 }
 
 // Practice: a missed question answered right is cleared.

@@ -8,29 +8,143 @@ export const WEB_SANDBOX = "allow-scripts allow-forms allow-modals";
 // The preview is a page of its own and can't use the app's font files, so it
 // asks Google Fonts for the same two. Offline it falls back to system fonts.
 export const FONTS =
-  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Droid+Sans+Mono&display=swap">';
-export const CODE_FONT = "'Droid Sans Mono',ui-monospace,monospace";
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">';
+export const CODE_FONT = "'DM Mono',ui-monospace,monospace";
 
-// How a preview looks before the learner's own CSS: the app's fonts, and the
-// page and text colours of the app's theme ("light" or "dark", the surface and
-// foreground of globals.css). In the dark theme `color-scheme` also makes the
-// browser's own parts dark: buttons, inputs, links, scrollbars.
-// The learner's CSS still wins over these defaults; :where() gives the code and
-// form control rule no weight at all.
-export function baseStyle(theme = "light") {
-  const colours = theme === "dark" ? "color:#e9edeb;background:#141917" : "color:#161b18";
+// How a preview looks before the learner's own CSS: the app's fonts and the text
+// colour of the app's theme ("light" or "dark", the foreground of globals.css).
+// The learner's CSS still wins over these defaults; :where() gives a rule no
+// weight at all.
+//
+// A dark page has no background of its own: the frame is see-through, so the
+// app's dark surface shows behind it. `color-scheme` makes the browser's own
+// parts dark too: buttons, inputs, links, scrollbars.
+function baseStyle(theme) {
   return (
-    (theme === "dark" ? ":root{color-scheme:dark}" : "") +
-    `body{font-family:Poppins,system-ui,sans-serif;margin:16px;${colours}}` +
+    (theme === "dark" ? ":root{color-scheme:dark}:where(body){color:#e9edeb}" : "body{color:#161b18}") +
+    "body{font-family:Poppins,system-ui,sans-serif;margin:16px}" +
     `:where(button,input,select,textarea){font-family:inherit}:where(code,pre,kbd,samp){font-family:${CODE_FONT}}`
   );
+}
+
+// Lessons are written for a white page: "background: lightblue" and nothing else
+// gives dark text there. On the dark page the same box would get light text that
+// nobody can read. So this script, in the dark page only, gives every box with a
+// light background the dark text (and the light buttons and links) it has on a
+// white page. It never changes a colour the learner wrote: its rules have no
+// weight (:where), and it adds nothing to the page's HTML (the rules live in a
+// style sheet of its own, and find each box by its place in the page).
+const DARK_BOXES = String.raw`<script>(() => {
+const LIGHT = "rgb(233, 237, 235)", DARK = "rgb(22, 27, 24)";
+const PAGE = [20, 25, 23, 1]; // the app's dark surface, behind the frame
+const sheet = new CSSStyleSheet();
+document.adoptedStyleSheets = [sheet];
+const canvas = document.createElement("canvas");
+canvas.width = canvas.height = 1;
+const ink = canvas.getContext("2d", { willReadFrequently: true });
+const known = new Map();
+// Any CSS colour as [red, green, blue, alpha].
+const read = (text) => {
+  if (known.size > 500) known.clear();
+  if (!known.has(text)) {
+    ink.clearRect(0, 0, 1, 1);
+    ink.fillStyle = "#000";
+    ink.fillStyle = text;
+    ink.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = ink.getImageData(0, 0, 1, 1).data;
+    known.set(text, [r, g, b, a / 255]);
+  }
+  return known.get(text);
+};
+const over = (top, under) => [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3])).concat(1);
+const part = (v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+const light = (c) => 0.2126 * part(c[0]) + 0.7152 * part(c[1]) + 0.0722 * part(c[2]);
+const contrast = (a, b) => (Math.max(light(a), light(b)) + 0.05) / (Math.min(light(a), light(b)) + 0.05);
+const TEXT = { light: read(DARK), dark: read(LIGHT) };
+const root = document.documentElement;
+// The browser paints buttons and inputs itself, dark or light. Those backgrounds
+// are not the learner's, so they don't count. Asked now, before the page's own
+// CSS is read, and taken out again at once.
+const CONTROLS = "button,input,select,textarea";
+const ownPaint = new Set();
+const probe = document.createElement("div");
+probe.innerHTML = ["dark", "light"]
+  .map((scheme) => '<div style="color-scheme:' + scheme + '"><button></button><input><input type="submit"><input type="checkbox"><select></select><textarea></textarea></div>')
+  .join("");
+root.appendChild(probe);
+for (const el of probe.querySelectorAll(CONTROLS)) ownPaint.add(getComputedStyle(el).backgroundColor);
+probe.remove();
+let last = "";
+let queued = false;
+const later = () => {
+  if (queued) return;
+  queued = true;
+  setTimeout(check, 60);
+};
+function check() {
+  queued = false;
+  // A colour on its way to another one says nothing yet.
+  if (document.getAnimations().some((a) => /color/.test(a.transitionProperty || ""))) return later();
+  const rules = [];
+  let count = 0;
+  // behind: the colour under this element (null when a picture hides it).
+  // scheme: "dark" or "light" around it. text: the text colour it gets from its
+  // parent when nobody chose one (null when somebody did).
+  const visit = (el, behind, scheme, text, path) => {
+    if (++count > 4000) return;
+    const style = getComputedStyle(el);
+    const fill = read(style.backgroundColor);
+    const picture = style.backgroundImage;
+    let here = behind;
+    if (fill[3] > 0) here = fill[3] === 1 ? fill : behind && over(fill, behind);
+    if (picture !== "none") {
+      // A gradient counts as the middle of its colours. A photo could be anything.
+      const stops = picture.includes("url(") ? null : picture.match(/(rgba?|color|oklch|oklab|lab|lch|hsla?)\([^()]*\)/g);
+      if (stops && here) {
+        const all = stops.map((stop) => over(read(stop), here));
+        here = [0, 1, 2].map((i) => all.reduce((sum, c) => sum + c[i], 0) / all.length).concat(1);
+      } else here = null;
+    }
+    const set = [];
+    const painted = picture !== "none" || (fill[3] > 0 && !(el.matches(CONTROLS) && ownPaint.has(style.backgroundColor)));
+    if (painted && here) {
+      const fits = contrast(here, TEXT.light) > contrast(here, TEXT.dark) ? "light" : "dark";
+      if (fits !== scheme) set.push("color-scheme:" + fits);
+      scheme = fits;
+    }
+    if (style.color === LIGHT || style.color === DARK) {
+      const want = scheme === "light" ? DARK : LIGHT;
+      if (want !== text) set.push("color:" + want);
+      text = want;
+    } else if (el !== root) text = null;
+    if (set.length) rules.push(":where(" + path + "){" + set.join(";") + "}");
+    let place = 0;
+    for (const child of el.children) {
+      place += 1;
+      if (child instanceof HTMLElement) visit(child, here, scheme, text, path + ">:nth-child(" + place + ")");
+    }
+  };
+  visit(root, PAGE, "dark", LIGHT, "html");
+  const css = rules.join("");
+  if (css !== last) sheet.replaceSync(css);
+  last = css;
+}
+new MutationObserver(later).observe(root, { subtree: true, childList: true, attributes: true });
+addEventListener("DOMContentLoaded", check);
+addEventListener("load", check);
+addEventListener("resize", later);
+})()</script>`;
+
+// What goes at the top of every preview: its look, for this theme.
+export function baseHead(theme = "light") {
+  return `<style>${baseStyle(theme)}</style>${theme === "dark" ? DARK_BOXES : ""}`;
 }
 
 // Wraps HTML code in a small base page. <base> keeps "#" links inside the
 // preview (they would otherwise load this app into it).
 // `first` is put before everything else in it.
 export function webDocument(code, theme = "light", first = "") {
-  const base = `${first}<meta charset="utf-8"><base href="about:srcdoc">${FONTS}<style>${baseStyle(theme)}</style>`;
+  const base = `${first}<meta charset="utf-8"><base href="about:srcdoc">${FONTS}${baseHead(theme)}`;
   // A real <head> tag, not <header>.
   const head = /<head(\s[^>]*)?>/i;
   return head.test(code)

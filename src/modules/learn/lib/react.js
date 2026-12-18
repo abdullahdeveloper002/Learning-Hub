@@ -2,7 +2,7 @@
 // JavaScript here, then runs inside the same sandboxed <iframe> as HTML code,
 // with React loaded from a public CDN.
 
-import { CODE_FONT, FONTS, baseStyle } from "@/modules/learn/lib/runner";
+import { CODE_FONT, FONTS, baseHead } from "@/modules/learn/lib/runner";
 
 // Keep in step with the app's own React (package.json).
 const REACT = "19.3.1";
@@ -26,8 +26,7 @@ const BOXES = {
   dark: "#preview-error{background:#3a1b1b;color:#f8b4b4}#preview-log{background:#1c2220}",
 };
 
-const head = (theme) => `<!DOCTYPE html><meta charset="utf-8">${FONTS}<style>
-${baseStyle(theme)}
+const head = (theme) => `<!DOCTYPE html><meta charset="utf-8">${FONTS}${baseHead(theme)}<style>
 #preview-error,#preview-log{white-space:pre-wrap;font:13px/1.6 ${CODE_FONT};border-radius:8px;padding:10px 12px;margin:12px 0 0}
 ${BOXES[theme]}
 </style>`;

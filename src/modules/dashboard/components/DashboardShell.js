@@ -13,7 +13,6 @@ import Sidebar from "@/modules/dashboard/components/Sidebar";
 import { saveSidebarCollapsed } from "@/modules/dashboard/lib/sidebar";
 import { useCatalog } from "@/modules/learn/components/CatalogProvider";
 import { courseHref, lessonHref, parseCoursePath } from "@/modules/learn/data/paths";
-import TextSizeMenu from "@/modules/theme/components/TextSizeMenu";
 import ThemeToggle from "@/modules/theme/components/ThemeToggle";
 import { IconButton } from "@/shared/components/ui/button";
 import { useModalDialog } from "@/shared/hooks/useModalDialog";
@@ -131,7 +130,6 @@ function Header({ page, navOpen, onOpenNav }) {
 
       <NotificationBell />
       <LanguageMenu />
-      <TextSizeMenu />
       {/* Settings has it too, so it makes room on a narrow phone or with big text. */}
       <div className="@max-[18.5rem]:hidden">
         <ThemeToggle />

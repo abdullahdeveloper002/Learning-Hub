@@ -136,7 +136,7 @@ h1 { color: green; }`,
   p { font-family: sans-serif; }
 </style>
 
-<h2 style="color:#2f6b4f">Styled with an attribute</h2>
+<h2 style="color:#2e8b57">Styled with an attribute</h2>
 <p>Styled with a style block.</p>`,
   quiz: [
     ask("Which way styles a whole website?", ["The `style` attribute", "A linked CSS file"], 1, "Every page can link the same file."),
